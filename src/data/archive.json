@@ -1,0 +1,1471 @@
+{
+  "years": {
+    "2011": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring",
+    "2012": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring",
+    "2013": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring",
+    "2014": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring",
+    "2015": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring",
+    "2016": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring",
+    "2017": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring",
+    "2018": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa",
+    "2019": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring",
+    "2020": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring",
+    "2021": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring",
+    "2022": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring",
+    "2023": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring",
+    "2024": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring",
+    "2025": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring",
+    "2026": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring"
+  },
+  "reports": [
+    {
+      "year": 2026,
+      "title": "Ethiopia: Parliamentary Elections 2026",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring/12430-ethiopia-parliamentary-elections-2026",
+      "k": "ET",
+      "date": "2026-12-20"
+    },
+    {
+      "year": 2026,
+      "title": "Benin: Parliamentary, local and presidential elections, 2026",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring/12429-benin-parliamentary-local-and-presidential-elections-2026",
+      "k": "BJ",
+      "date": "2026-12-13"
+    },
+    {
+      "year": 2026,
+      "title": "Zambia: General Elections 2026",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring/12428-zambia-general-elections-2026",
+      "k": "ZM",
+      "date": "2026-12-07"
+    },
+    {
+      "year": 2026,
+      "title": "Algeria: Parliamentary Elections 2026",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring/12427-algeria-parliamentary-elections-2026",
+      "k": "DZ",
+      "date": "2026-11-09"
+    },
+    {
+      "year": 2026,
+      "title": "Republic of Congo: Presidential election, 2026",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring/12426-republic-of-congo-presidential-election-2026",
+      "k": "CG",
+      "date": "2026-11-02"
+    },
+    {
+      "year": 2026,
+      "title": "Djibouti: Presidential Elections 2026",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring/12425-djibouti-presidential-elections-2026",
+      "k": "DJ",
+      "date": "2026-07-28"
+    },
+    {
+      "year": 2025,
+      "title": "Overview of Elections in Africa in 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12424-overview-of-elections-in-africa-in-2025",
+      "k": "",
+      "date": "2026-06-28"
+    },
+    {
+      "year": 2025,
+      "title": "Gabon: Presidential Election 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12422-gabon-presidential-election-2025",
+      "k": "GA",
+      "date": "2026-06-26"
+    },
+    {
+      "year": 2025,
+      "title": "Côte d’Ivoire: Presidential and Parliamentary Elections 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12421-cote-d-ivoire-presidential-and-parliamentary-elections-2025",
+      "k": "CI",
+      "date": "2026-06-26"
+    },
+    {
+      "year": 2025,
+      "title": "Cameroon: Presidential Election 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12420-cameroon-presidential-election-2025",
+      "k": "CM",
+      "date": "2026-06-25"
+    },
+    {
+      "year": 2025,
+      "title": "Egypt: Parliamentary Elections 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12419-egypt-parliamentary-elections-2025",
+      "k": "EG",
+      "date": "2026-06-25"
+    },
+    {
+      "year": 2025,
+      "title": "Seychelles: Presidential and parliamentary elections 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12418-seychelles-presidential-and-parliamentary-elections-2025",
+      "k": "SC",
+      "date": "2026-06-24"
+    },
+    {
+      "year": 2025,
+      "title": "Burundi: Parliamentary Elections 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12417-burundi-parliamentary-elections-2025",
+      "k": "BI",
+      "date": "2026-06-24"
+    },
+    {
+      "year": 2025,
+      "title": "Central African Republic: General Elections 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12416-central-african-republic-general-elections-2025",
+      "k": "CF",
+      "date": "2026-06-24"
+    },
+    {
+      "year": 2025,
+      "title": "Niger: Overview of developments and suspension of the general elections scheduled for May 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12415-niger-overview-of-developments-and-suspension-of-the-general-elections-scheduled-for-may-2025",
+      "k": "NE",
+      "date": "2026-06-22"
+    },
+    {
+      "year": 2025,
+      "title": "Togo: Presidential Elections 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12414-togo-presidential-elections-2025",
+      "k": "TG",
+      "date": "2026-06-22"
+    },
+    {
+      "year": 2025,
+      "title": "Malawi: Presidential & Parliamentary Elections 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12413-malawi-presidential-parliamentary-elections-2025",
+      "k": "MW",
+      "date": "2026-06-21"
+    },
+    {
+      "year": 2025,
+      "title": "The United Republic of Tanzania: General Elections 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12412-the-united-republic-of-tanzania-general-elections-2025",
+      "k": "TZ",
+      "date": "2026-06-19"
+    },
+    {
+      "year": 2025,
+      "title": "Guinea: Presidential election 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12411-guinea-presidential-election-2025",
+      "k": "GN",
+      "date": "2026-06-19"
+    },
+    {
+      "year": 2025,
+      "title": "Togo: Senatorial Elections 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12410-togo-senatorial-elections-2025",
+      "k": "TG",
+      "date": "2026-06-18"
+    },
+    {
+      "year": 2025,
+      "title": "Comoros: Parliamentary Elections 2025",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12409-comoros-parliamentary-elections-2025",
+      "k": "KM",
+      "date": "2026-06-18"
+    },
+    {
+      "year": 2024,
+      "title": "Overview of Elections in Africa in 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12423-overview-of-elections-in-africa-in-2024",
+      "k": "",
+      "date": "2026-06-27"
+    },
+    {
+      "year": 2024,
+      "title": "Chad: Parliamentary Elections 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12408-chad-parliamentary-elections-20",
+      "k": "TD",
+      "date": "2025-12-17"
+    },
+    {
+      "year": 2024,
+      "title": "Namibia: General Elections 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12407-namibia-general-elections-2024",
+      "k": "NA",
+      "date": "2025-12-15"
+    },
+    {
+      "year": 2024,
+      "title": "Mozambique: Parliamentary and Presidential Elections 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12406-mozambique-parliamentary-and-presidential-elections-2024",
+      "k": "MZ",
+      "date": "2025-12-15"
+    },
+    {
+      "year": 2024,
+      "title": "Tunisia: Presidential Elections 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12405-tunisia-presidential-elections-2024",
+      "k": "TN",
+      "date": "2025-12-15"
+    },
+    {
+      "year": 2024,
+      "title": "Senegal: Parliamentary election 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12398-senegal-parliamentary-election-2024",
+      "k": "SN",
+      "date": "2025-01-09"
+    },
+    {
+      "year": 2024,
+      "title": "Mauritius: Parliamentary election 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12397-mauritius-parliamentary-election-2024",
+      "k": "MU",
+      "date": "2025-01-03"
+    },
+    {
+      "year": 2024,
+      "title": "Ghana: Presidential and Parliamentary Elections",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12396-ghana-presidential-and-parliamentary-elections",
+      "k": "GH",
+      "date": "2024-12-29"
+    },
+    {
+      "year": 2024,
+      "title": "Botswana: Parliamentary elections 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12395-botswana-parliamentary-elections-2024",
+      "k": "BW",
+      "date": "2024-12-29"
+    },
+    {
+      "year": 2024,
+      "title": "Algeria: Presidential Election 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12394-algeria-presidential-election-2024",
+      "k": "DZ",
+      "date": "2024-12-27"
+    },
+    {
+      "year": 2024,
+      "title": "Rwanda: Presidential and parliamentary elections 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12393-rwanda-presidential-and-parliamentary-elections-2024",
+      "k": "RW",
+      "date": "2024-12-22"
+    },
+    {
+      "year": 2024,
+      "title": "Madagascar Parliamentary Elections 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12392-madagascar-parliamentary-elections-2024",
+      "k": "MG",
+      "date": "2024-12-20"
+    },
+    {
+      "year": 2024,
+      "title": "Chad Presidential Election 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12391-chad-presidential-election-2024",
+      "k": "TD",
+      "date": "2024-12-18"
+    },
+    {
+      "year": 2024,
+      "title": "Togo: Parliamentary elections 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12390-togo-parliamentary-elections-2024",
+      "k": "TG",
+      "date": "2024-12-06"
+    },
+    {
+      "year": 2024,
+      "title": "Islamic Republic of Mauritania Presidential Election 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12388-mauritania-presidential-election-2024",
+      "k": "MR",
+      "date": "2024-11-28"
+    },
+    {
+      "year": 2024,
+      "title": "The Republic of South Africa: Parliamentary Elections 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12387-the-republic-of-south-africa-parliamentary-elections-2024",
+      "k": "ZA",
+      "date": "2024-11-25"
+    },
+    {
+      "year": 2024,
+      "title": "SENEGAL: Presidential election 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12335-senegal-presidential-election-2023",
+      "k": "SN",
+      "date": "2024-05-12"
+    },
+    {
+      "year": 2024,
+      "title": "COMOROS: Presidential election 2024",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12327-comoros-presidential-election-2024",
+      "k": "KM",
+      "date": "2024-04-22"
+    },
+    {
+      "year": 2023,
+      "title": "Overview of Elections in Africa in 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12301-overview-of-elections-in-africa-in-2023",
+      "k": "",
+      "date": "2024-02-27"
+    },
+    {
+      "year": 2023,
+      "title": "MADAGASCAR: Presidential Election 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12297-madagascar-presidential-election-2023",
+      "k": "MG",
+      "date": "2024-02-12"
+    },
+    {
+      "year": 2023,
+      "title": "DEMOCRATIC REPUBLIC OF CONGO: Presidential and parliamentary elections 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12296-democratic-republic-of-congo-presidential-and-parliamentary-elections-2023",
+      "k": "CD",
+      "date": "2024-02-08"
+    },
+    {
+      "year": 2023,
+      "title": "LIBERIA: Presidential and parliamentary elections 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12295-liberia-presidential-and-parliamentary-elections-2023",
+      "k": "LR",
+      "date": "2024-02-07"
+    },
+    {
+      "year": 2023,
+      "title": "GABON: Overview of developments following the Presidential and Parliamentary elections 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12293-gabon-overview-of-developments-following-the-presidential-and-parliamentary-elections-2023",
+      "k": "GA",
+      "date": "2024-02-06"
+    },
+    {
+      "year": 2023,
+      "title": "EGYPT: Presidential election 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12292-egypt-presidential-election-2023",
+      "k": "EG",
+      "date": "2024-02-05"
+    },
+    {
+      "year": 2023,
+      "title": "ESWATINI: Parliamentary Elections 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12286-eswatini-parliamentary-elections-2023",
+      "k": "SZ",
+      "date": "2023-12-14"
+    },
+    {
+      "year": 2023,
+      "title": "ZIMBABWE: Presidential and Parliamentary Elections 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12279-zimbabwe-presidential-and-parliamentary-elections-2023",
+      "k": "ZW",
+      "date": "2023-11-14"
+    },
+    {
+      "year": 2023,
+      "title": "SIERRA LEONE: Presidential and parliamentary elections 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12266-sierra-leone-presidential-and-parliamentary-elections-2023",
+      "k": "SL",
+      "date": "2023-10-30"
+    },
+    {
+      "year": 2023,
+      "title": "MAURITANIA: Parliamentary Election 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12255-mauritania-parliamentary-election-2023",
+      "k": "MR",
+      "date": "2023-10-15"
+    },
+    {
+      "year": 2023,
+      "title": "GUINEA- BISSAU: Parliamentary Elections 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12253-guinea-bissau-parliamentary-elections-2023",
+      "k": "GW",
+      "date": "2023-10-11"
+    },
+    {
+      "year": 2023,
+      "title": "DJIBOUTI: Parliamentary Elections 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12199-djibouti-national-assembly-elections-2023",
+      "k": "DJ",
+      "date": "2023-07-24"
+    },
+    {
+      "year": 2023,
+      "title": "TUNISIA: Parliamentary Elections 2022-2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12184-tunisia-parliamentary-elections-2022-2023",
+      "k": "TN",
+      "date": "2023-07-07"
+    },
+    {
+      "year": 2023,
+      "title": "NIGERIA: PRESIDENTIAL AND PARLIAMENTARY ELECTIONS 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12180-nigeria-presidential-and-parliamentary-elections-2023",
+      "k": "NG",
+      "date": "2023-06-29"
+    },
+    {
+      "year": 2023,
+      "title": "BENIN: Parliamentary Election 2023",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12167-benin-national-assembly-election-2023",
+      "k": "BJ",
+      "date": "2023-06-13"
+    },
+    {
+      "year": 2022,
+      "title": "Overview of Elections in Africa in 2022",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12191-overview-of-elections-in-africa-in-2022",
+      "k": "",
+      "date": "2023-07-15"
+    },
+    {
+      "year": 2022,
+      "title": "São Tomé and Príncipe: Legislative Elections 2022",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12104-sao-tome-and-principe-legislative-elections-2022",
+      "k": "ST",
+      "date": "2023-03-05"
+    },
+    {
+      "year": 2022,
+      "title": "EQUATORIAL GUINEA: Presidential and Parliamentary elections 2022",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12097-equatorial-guinea-presidential-and-parliamentary-elections-2022",
+      "k": "GQ",
+      "date": "2023-02-27"
+    },
+    {
+      "year": 2022,
+      "title": "LESOTHO: General Elections 2022",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12092-lesotho-general-elections-2022",
+      "k": "LS",
+      "date": "2023-02-20"
+    },
+    {
+      "year": 2022,
+      "title": "ANGOLA: Presidential and Parliamentary Elections 2022",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12087-angola-presidential-and-parliamentary-elections-2022",
+      "k": "AO",
+      "date": "2023-02-16"
+    },
+    {
+      "year": 2022,
+      "title": "Congo-Brazzaville: Parliamentary Elections 2022",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12070-congo-brazzaville-parliamentary-elections-2022",
+      "k": "CG",
+      "date": "2022-11-19"
+    },
+    {
+      "year": 2022,
+      "title": "Kenya: Parliamentary and Presidential Elections 2022",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12069-kenya-parliamentary-and-presidential-elections-2022",
+      "k": "KE",
+      "date": "2022-11-19"
+    },
+    {
+      "year": 2022,
+      "title": "SENEGAL: Parliamentary Elections 2022",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12043-senegal-parliamentary-elections-2022",
+      "k": "SN",
+      "date": "2022-09-29"
+    },
+    {
+      "year": 2022,
+      "title": "SOMALIA: Parliamentary and Presidential Elections 2022",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12029-somalia-parliamentary-and-presidential-elections-2022",
+      "k": "SO",
+      "date": "2022-08-28"
+    },
+    {
+      "year": 2022,
+      "title": "THE GAMBIA: National Assembly Election 2022",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/11976-the-gambia-national-assembly-election-2022",
+      "k": "GM",
+      "date": "2022-05-30"
+    },
+    {
+      "year": 2021,
+      "title": "CABO VERDE: Presidential Election 2021",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11949-cabo-verde-presidential-election-2021",
+      "k": "CV",
+      "date": "2022-05-10"
+    },
+    {
+      "year": 2021,
+      "title": "SOMALILAND*: Parliamentary Elections 2021",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11947-somaliland-parliamentary-electiosn-2021",
+      "k": "",
+      "date": "2022-05-09"
+    },
+    {
+      "year": 2021,
+      "title": "REPUBLIC OF CONGO: Presidential Election 2021",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11786-republic-of-congo-presidential-election-2021",
+      "k": "CG",
+      "date": "2021-12-08"
+    },
+    {
+      "year": 2021,
+      "title": "GABON: Senate Election 2021",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11790-gabon-senate-election-2021",
+      "k": "GA",
+      "date": "2021-12-08"
+    },
+    {
+      "year": 2021,
+      "title": "CHAD: Presidential Election 2021",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11789-chad-presidential-election-2021",
+      "k": "TD",
+      "date": "2021-12-08"
+    },
+    {
+      "year": 2021,
+      "title": "BENIN: Presidential Election 2021",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11788-benin-presidential-election-2021",
+      "k": "BJ",
+      "date": "2021-12-08"
+    },
+    {
+      "year": 2021,
+      "title": "CÔTE D’IVOIRE: National Assembly Election 2021",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11787-cote-d-ivoire-national-assembly-election-2021",
+      "k": "CI",
+      "date": "2021-12-08"
+    },
+    {
+      "year": 2021,
+      "title": "CAR: Presidential Election 2020-2021",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11785-car-presidential-election-2020-2021",
+      "k": "CF",
+      "date": "2021-12-08"
+    },
+    {
+      "year": 2021,
+      "title": "DJIBOUTI: Presidential Election 2021",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11784-djibouti-presidential-election-2021",
+      "k": "DJ",
+      "date": "2021-12-08"
+    },
+    {
+      "year": 2021,
+      "title": "UGANDA: General Election 2021",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11783-uganda-general-election",
+      "k": "UG",
+      "date": "2021-12-08"
+    },
+    {
+      "year": 2020,
+      "title": "Burundi: Presidential Elections 2020",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11503-burundi-presidential-elections-2020",
+      "k": "BI",
+      "date": "2021-01-12"
+    },
+    {
+      "year": 2020,
+      "title": "Egypt: Senate Elections 2020",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11502-egypt-senate-elections-2020",
+      "k": "EG",
+      "date": "2021-01-12"
+    },
+    {
+      "year": 2020,
+      "title": "Seychelles: Presidential Elections 2020",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11494-seychelles-presidential-elections-2020",
+      "k": "SC",
+      "date": "2020-12-03"
+    },
+    {
+      "year": 2020,
+      "title": "GUINEA BISSAU: Presidential Elections 2019/20",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11489-guinea-bissau-presidential-elections-2019-20",
+      "k": "GW",
+      "date": "2020-11-23"
+    },
+    {
+      "year": 2020,
+      "title": "CÔTE D'IVOIRE: Presidential Elections 2020",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11488-cote-d-ivoire-presidential-elections-2020",
+      "k": "CI",
+      "date": "2020-11-23"
+    },
+    {
+      "year": 2020,
+      "title": "Malawi: Presidential Election 2020",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11447-malawi-presidential-election-2020",
+      "k": "MW",
+      "date": "2020-09-06"
+    },
+    {
+      "year": 2020,
+      "title": "Togo: Presidential Election 2020",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11377-togo-presidential-election-2020",
+      "k": "TG",
+      "date": "2020-05-10"
+    },
+    {
+      "year": 2020,
+      "title": "Cameroon: Parliamentary elections 2020",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11376-cameroon-parliamentary-elections-2020",
+      "k": "CM",
+      "date": "2020-05-10"
+    },
+    {
+      "year": 2020,
+      "title": "Comoros: Legislative Elections 2020",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11375-comoros-legislative-elections-2020",
+      "k": "KM",
+      "date": "2020-05-10"
+    },
+    {
+      "year": 2019,
+      "title": "Namibia: General Elections 2019",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11374-namibia-general-elections-2019",
+      "k": "NA",
+      "date": "2020-05-10"
+    },
+    {
+      "year": 2019,
+      "title": "Guinea-Bissau : Legislative elections 2019",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11373-guinea-bissau-legislative-elections-2019",
+      "k": "GW",
+      "date": "2020-05-10"
+    },
+    {
+      "year": 2019,
+      "title": "TUNISIA: Presidential and Parliamentary elections 2019",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11372-tunisia-presidential-and-parliamentary-elections-2019",
+      "k": "TN",
+      "date": "2020-05-10"
+    },
+    {
+      "year": 2019,
+      "title": "Botswana: Presidential Election 2019",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11371-botswana-presidential-election-2019",
+      "k": "BW",
+      "date": "2020-05-10"
+    },
+    {
+      "year": 2019,
+      "title": "Algeria: Presidential Elections 2019",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11370-algeria-presidential-elections-2020",
+      "k": "DZ",
+      "date": "2020-05-10"
+    },
+    {
+      "year": 2019,
+      "title": "Mozambique: General Elections 2019",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11227-mozambique-general-elections-2022",
+      "k": "MZ",
+      "date": "2019-12-18"
+    },
+    {
+      "year": 2019,
+      "title": "Mauritania: Presidential Elections 2019",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11195-mauritania-presidential-elections-2019",
+      "k": "MR",
+      "date": "2019-10-14"
+    },
+    {
+      "year": 2019,
+      "title": "Malawi: Tripartite Elections 2019",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11169-malawi-tripartite-elections-2019",
+      "k": "MW",
+      "date": "2019-07-17"
+    },
+    {
+      "year": 2019,
+      "title": "Comoros: Presidential Elections 2019",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11157-comoros-presidential-elections-2019",
+      "k": "KM",
+      "date": "2019-06-17"
+    },
+    {
+      "year": 2019,
+      "title": "South Africa: General Elections 2019",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11156-south-africa-general-elections-2019",
+      "k": "ZA",
+      "date": "2019-06-17"
+    },
+    {
+      "year": 2019,
+      "title": "Benin: Parliamentary Elections 2019",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11155-benin-parliamentary-elections-2019",
+      "k": "BJ",
+      "date": "2019-06-17"
+    },
+    {
+      "year": 2019,
+      "title": "Senegal: Presidential elections 2019",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11154-senegal-presidential-elections-2019",
+      "k": "SN",
+      "date": "2019-06-17"
+    },
+    {
+      "year": 2019,
+      "title": "Nigeria: General Elections 2019",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11153-nigeria-general-elections-2019",
+      "k": "NG",
+      "date": "2019-06-17"
+    },
+    {
+      "year": 2018,
+      "title": "Democratic Republic of Congo (DRC): Presidential Election 2018",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11152-democratic-republic-of-congo-drc-presidential-election-2018",
+      "k": "CD",
+      "date": "2019-06-17"
+    },
+    {
+      "year": 2018,
+      "title": "MADAGASCAR: Presidential Elections 2018",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11063-madagascar-presidential-elections-2018",
+      "k": "MG",
+      "date": "2019-02-05"
+    },
+    {
+      "year": 2018,
+      "title": "TOGO: Legislative Elections 2018",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11062-togo-legislative-elections-2018",
+      "k": "TG",
+      "date": "2019-02-05"
+    },
+    {
+      "year": 2018,
+      "title": "MAURITANIA: Parliamentary Elections 2018",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11061-mauritania-parliamentary-elections-2018",
+      "k": "MR",
+      "date": "2019-02-05"
+    },
+    {
+      "year": 2018,
+      "title": "CAMEROON: Presidential Elections 2018",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11060-cameroon-presidential-elections-2018",
+      "k": "CM",
+      "date": "2019-02-05"
+    },
+    {
+      "year": 2018,
+      "title": "SWAZILAND/ESWATINI: House of Assembly & Tinhundla Elections 2018",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11037-swaziland-eswatini-house-of-assembly-tinhundla-elections-2018",
+      "k": "SZ",
+      "date": "2018-11-21"
+    },
+    {
+      "year": 2018,
+      "title": "RWANDA: Parliamentary Election",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11034-rwanda-parliamentary-election",
+      "k": "RW",
+      "date": "2018-11-12"
+    },
+    {
+      "year": 2018,
+      "title": "São Tomé and Príncipe: Parliamentary Elections",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11033-sao-tome-and-principe-parliamentary-elecitons",
+      "k": "ST",
+      "date": "2018-11-12"
+    },
+    {
+      "year": 2018,
+      "title": "ZIMBABWE: Presidential Elections 2018",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11008-zimbabwe-presidential-elections-2018",
+      "k": "ZW",
+      "date": "2018-10-15"
+    },
+    {
+      "year": 2018,
+      "title": "EGYPT: Presidential Elections 2018",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11007-egypt-presidential-elections-2018",
+      "k": "EG",
+      "date": "2018-10-15"
+    },
+    {
+      "year": 2018,
+      "title": "MALI: Presidential Election 2018",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/10993-mali-presidential-election-2018",
+      "k": "ML",
+      "date": "2018-09-30"
+    },
+    {
+      "year": 2018,
+      "title": "SIERRA LEONE: General Elections 2018",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/10992-sierra-leone-general-elections-2018",
+      "k": "SL",
+      "date": "2018-09-30"
+    },
+    {
+      "year": 2018,
+      "title": "DJIBOUTI: National Assembly Elections 2018",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/10991-djibouti-national-assembly-elections-2018",
+      "k": "DJ",
+      "date": "2018-09-30"
+    },
+    {
+      "year": 2017,
+      "title": "Somaliland: Presidential Election 2017",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10807-somaliland-presidential-election-2017",
+      "k": "",
+      "date": "2018-01-29"
+    },
+    {
+      "year": 2017,
+      "title": "Liberia: General Election 2017",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10806-liberia-general-election-2017",
+      "k": "LR",
+      "date": "2018-01-29"
+    },
+    {
+      "year": 2017,
+      "title": "Kenya: Presidential Elections 2017",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10691-kenya-presidential-elections-2017",
+      "k": "KE",
+      "date": "2017-10-30"
+    },
+    {
+      "year": 2017,
+      "title": "Rwanda: Presidential Elections 2017",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10658-rwanda-presidential-elections-2017",
+      "k": "RW",
+      "date": "2017-10-05"
+    },
+    {
+      "year": 2017,
+      "title": "Algeria: Parliamentary Elections 2017",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10657-algeria-parliamentary-elections-2017",
+      "k": "DZ",
+      "date": "2017-10-05"
+    },
+    {
+      "year": 2017,
+      "title": "Senegal: General Assembly Elections 2017",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10622-senegal-general-assembly-elections-2017",
+      "k": "SN",
+      "date": "2017-09-16"
+    },
+    {
+      "year": 2017,
+      "title": "The Gambia: National Assembly Elections",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10495-the-gambia-national-assembly-elections",
+      "k": "GM",
+      "date": "2017-06-05"
+    },
+    {
+      "year": 2017,
+      "title": "Somalia: Presidential Elections 2017",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10298-somalia-presidential-elections-2017",
+      "k": "SO",
+      "date": "2017-03-01"
+    },
+    {
+      "year": 2016,
+      "title": "GHANA: PRESIDENTIAL AND PARLIAMENTARY ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10195-ghana-presidential-and-parliamentary-elections-2016",
+      "k": "GH",
+      "date": "2017-01-12"
+    },
+    {
+      "year": 2016,
+      "title": "COTE D’IVOIRE: PARLIAMENTARY ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10193-cote-d-ivoire-parliamentary-elections-2016",
+      "k": "CI",
+      "date": "2017-01-11"
+    },
+    {
+      "year": 2016,
+      "title": "THE GAMBIA: PRESIDENTIAL ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10188-the-gambia-presidential-elections-2016",
+      "k": "GM",
+      "date": "2017-01-10"
+    },
+    {
+      "year": 2016,
+      "title": "COMOROS: PRESIDENTIAL ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10134-comoros-presidential-elections-2016",
+      "k": "KM",
+      "date": "2016-11-30"
+    },
+    {
+      "year": 2016,
+      "title": "CENTRAL AFRICAN REPUBLIC: Presidential and Parliamentary Elections 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10103-central-african-republic-presidential-and-parliamentary-elections-2016",
+      "k": "CF",
+      "date": "2016-11-21"
+    },
+    {
+      "year": 2016,
+      "title": "SEYCHELLES: PARLIAMENTARY ElLECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10070-seychelles-parliamentary-ellections-2016",
+      "k": "SC",
+      "date": "2016-11-09"
+    },
+    {
+      "year": 2016,
+      "title": "MOROCCO: PARLIAMENTARY ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10069-morocco-parliamentary-elections-2016",
+      "k": "MA",
+      "date": "2016-11-09"
+    },
+    {
+      "year": 2016,
+      "title": "ZAMBIA: GENERAL ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10068-zambia-general-elections-2016",
+      "k": "ZM",
+      "date": "2016-11-09"
+    },
+    {
+      "year": 2016,
+      "title": "GABON: PRESIDENTIAL ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10067-gabon-presidential-elections-2016",
+      "k": "GA",
+      "date": "2016-11-09"
+    },
+    {
+      "year": 2016,
+      "title": "SÃO TOMÉ AND PRÍNCIPE: PRESIDENTIAL ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10057-sao-tome-and-principe-presidential-elections-2016",
+      "k": "ST",
+      "date": "2016-11-07"
+    },
+    {
+      "year": 2016,
+      "title": "EQUATORIAL GUINEA: PRESIDENTIAL ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10056-equatorial-guinea-presidential-elections-2016",
+      "k": "GQ",
+      "date": "2016-11-07"
+    },
+    {
+      "year": 2016,
+      "title": "DJIBOUTI: PRESIDENTIAL ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10055-djibouti-presidential-elections-2016",
+      "k": "DJ",
+      "date": "2016-11-07"
+    },
+    {
+      "year": 2016,
+      "title": "CHAD: PRESIDENTIAL ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10054-chad-presidential-elections-2016",
+      "k": "TD",
+      "date": "2016-11-07"
+    },
+    {
+      "year": 2016,
+      "title": "CONGO-BRAZZAVILLE: PRESIDENTIAL ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10047-congo-brazzaville-presidential-elections-2016",
+      "k": "CG",
+      "date": "2016-11-03"
+    },
+    {
+      "year": 2016,
+      "title": "NIGER: PRESIDENTIAL AND PARLIAMENTARY ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10046-niger-presidential-and-parliamentary-elections-2016",
+      "k": "NE",
+      "date": "2016-11-03"
+    },
+    {
+      "year": 2016,
+      "title": "UGANDA: PRESIDENTIAL ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10045-uganda-presidential-elections-2016",
+      "k": "UG",
+      "date": "2016-11-03"
+    },
+    {
+      "year": 2016,
+      "title": "CAPE VERDE: PARLIAMENTARY AND PRESIDENTIAL ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10044-cape-verde-parliamentary-elections-2016",
+      "k": "CV",
+      "date": "2016-11-03"
+    },
+    {
+      "year": 2016,
+      "title": "BENIN: PRESIDENTIAL ELECTIONS 2016",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10043-benin-presidential-elections-2015",
+      "k": "BJ",
+      "date": "2016-11-03"
+    },
+    {
+      "year": 2015,
+      "title": "BURUNDI: PRESIDENTIAL AND NATIONAL ASSEMBLY ELECTIONS 2015",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/10013-burundi-presidential-and-national-assembly-elections-2015",
+      "k": "BI",
+      "date": "2016-10-26"
+    },
+    {
+      "year": 2015,
+      "title": "SEYCHELLES: PRESIDENTIAL ELECTIONS 2015",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/10011-seychelles-presidential-elections-2015",
+      "k": "SC",
+      "date": "2016-10-26"
+    },
+    {
+      "year": 2015,
+      "title": "BURKINA FASO: PRESIDENTIAL AND LEGISLATIVE ELECTIONS 2015",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/10010-burkina-faso-presidential-and-legislative-elections-2015",
+      "k": "BF",
+      "date": "2016-10-26"
+    },
+    {
+      "year": 2015,
+      "title": "GUINEA: PRESIDENTIAL ELECTIONS 2015",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/10015-guinea-presidential-elections-2015",
+      "k": "GN",
+      "date": "2016-10-26"
+    },
+    {
+      "year": 2015,
+      "title": "ETHIOPIA: GENERAL ELECTIONS 2015",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/10014-ethiopia-general-elections-2015",
+      "k": "ET",
+      "date": "2016-10-26"
+    },
+    {
+      "year": 2015,
+      "title": "SUDAN: GENERAL ELECTIONS 2015",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/10012-sudan-general-elections-2015",
+      "k": "SD",
+      "date": "2016-10-26"
+    },
+    {
+      "year": 2015,
+      "title": "BENIN: PARLIAMENTARY ELECTIONS 2015",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/8808-benin-parliamentary-elections-2015",
+      "k": "BJ",
+      "date": "2015-04-25"
+    },
+    {
+      "year": 2015,
+      "title": "TOGO: PRESIDENTIAL ELECTIONS 2015",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/8807-togo-presidential-elections-2015",
+      "k": "TG",
+      "date": "2015-04-25"
+    },
+    {
+      "year": 2015,
+      "title": "LESOTHO: PARLIAMENTARY ELECTIONS 2015",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/8722-lesotho-parliamentary-elections-2015",
+      "k": "LS",
+      "date": "2015-04-08"
+    },
+    {
+      "year": 2015,
+      "title": "NIGERIA: PRESIDENTIAL & PARLIAMENTARY ELECTIONS 2015",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/9130-nigeria-presidential-a-parliamentary-elections-2015",
+      "k": "NG",
+      "date": "2015-04-01"
+    },
+    {
+      "year": 2015,
+      "title": "COMOROS: PARLIAMENTARY ELECTIONS 2015",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/8577-comoros-parliamentary-elections-2015",
+      "k": "KM",
+      "date": "2015-03-07"
+    },
+    {
+      "year": 2015,
+      "title": "ZAMBIA: PRESIDENTIAL BY-ELECTION 2015",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/9129-zambia-presidential-by-election-2015",
+      "k": "ZM",
+      "date": "2015-02-06"
+    },
+    {
+      "year": 2014,
+      "title": "NAMIBIA: PRESIDENTIAL & PARLIAMENTARY ELECTIONS 2014",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/8283-namibia-presidential-a-parliamentary-elections-2014",
+      "k": "NA",
+      "date": "2014-12-09"
+    },
+    {
+      "year": 2014,
+      "title": "SAO TOME AND PRINCIPE: PARLIAMENTARY ELECTIONS 2014",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/8199-sao-tome-and-principe-parliamentary-elections-2014",
+      "k": "ST",
+      "date": "2014-11-19"
+    },
+    {
+      "year": 2014,
+      "title": "MOZAMBIQUE: PRESIDENTIAL & PARLIAMENTARY ELECTIONS 2014",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/8005-mozambique-presidential-a-parliamentary-elections-2014",
+      "k": "MZ",
+      "date": "2014-10-15"
+    },
+    {
+      "year": 2014,
+      "title": "SOUTH AFRICA: PARLIAMENTARY ELECTIONS 2014",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7798-south-africa-parliamentary-elections-2014",
+      "k": "ZA",
+      "date": "2014-08-19"
+    },
+    {
+      "year": 2014,
+      "title": "MAURITANIA: PRESIDENTIAL ELECTIONS 2014",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7797-mauritania-presidential-elections-2014-1",
+      "k": "MR",
+      "date": "2014-08-19"
+    },
+    {
+      "year": 2014,
+      "title": "LIBYA: PARLIAMENTARY ELECTIONS 2014",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7762-libya-parliamentary-elections-2014",
+      "k": "LY",
+      "date": "2014-08-02"
+    },
+    {
+      "year": 2014,
+      "title": "GUINEA-BISSAU: PRESIDENTIAL & PARLIAMENTARY ELECTIONS 2014",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7761-guinea-bissau-presidential-elections-2014",
+      "k": "GW",
+      "date": "2014-08-02"
+    },
+    {
+      "year": 2014,
+      "title": "MALAWI: PRESIDENTIAL AND PARLIAMENTARY ELECTIONS 2014",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7472-malawi-presidential-and-parliamentary-elections-2014",
+      "k": "MW",
+      "date": "2014-06-03"
+    },
+    {
+      "year": 2014,
+      "title": "EGYPT: PRESIDENTIAL ELECTIONS 2014",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7426-egypt-presidential-elections-2014",
+      "k": "EG",
+      "date": "2014-05-25"
+    },
+    {
+      "year": 2014,
+      "title": "ALGERIA: PRESIDENTIAL ELECTIONS 2014",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7274-algeria-presidential-elections-2014",
+      "k": "DZ",
+      "date": "2014-04-16"
+    },
+    {
+      "year": 2013,
+      "title": "MALI: Parliamentary Elections 2013",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6598-mali-parliamentary-elections-2013",
+      "k": "ML",
+      "date": "2013-11-28"
+    },
+    {
+      "year": 2013,
+      "title": "MAURITANIA: Parliamentary Elections 2013",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6567-mauritania-parliamentary-elections-2013",
+      "k": "MR",
+      "date": "2013-11-23"
+    },
+    {
+      "year": 2013,
+      "title": "MADAGASCAR: Presidential Elections 2013",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6374-madagascar-presidential-and-parliamentary-elections",
+      "k": "MG",
+      "date": "2013-10-29"
+    },
+    {
+      "year": 2013,
+      "title": "RWANDA: Parliamentary Elections 2013",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6441-rwanda-rwanda-parliamentary-elections-2013-1",
+      "k": "RW",
+      "date": "2013-09-17"
+    },
+    {
+      "year": 2013,
+      "title": "ZIMBABWE: Parliamentary and Presidential Elections",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6249-zimbabwe-parliamentary-and-presidential-elections",
+      "k": "ZW",
+      "date": "2013-07-29"
+    },
+    {
+      "year": 2013,
+      "title": "MALI: Presidential Elections 2013",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6242-mali-presidential-elections-2013",
+      "k": "ML",
+      "date": "2013-07-26"
+    },
+    {
+      "year": 2013,
+      "title": "TOGO: Legislative Elections 2013",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6241-togo-legislative-elections-2013",
+      "k": "TG",
+      "date": "2013-07-26"
+    },
+    {
+      "year": 2013,
+      "title": "EQUATORIAL GUINEA: Legislative and Senatorial Elections 2013",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/5940-equatorial-guinea-legislative-and-senatorial-elections",
+      "k": "GQ",
+      "date": "2013-06-12"
+    },
+    {
+      "year": 2013,
+      "title": "CAMEROON: Senatorial Elections 2013",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/5486-cameroon-senatorial-elections-2013",
+      "k": "CM",
+      "date": "2013-04-13"
+    },
+    {
+      "year": 2013,
+      "title": "KENYA: Presidential and Parliamentary Elections 2013",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/5127-kenya-presidential-and-parliamentary-elections-2013",
+      "k": "KE",
+      "date": "2013-03-03"
+    },
+    {
+      "year": 2013,
+      "title": "DJIBOUTI: Djibouti National Assembly Elections 2013",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/5092-djibouti-djibouti-national-assembly-elections-2013",
+      "k": "DJ",
+      "date": "2013-02-25"
+    },
+    {
+      "year": 2012,
+      "title": "Ghana 2012 Presidential and Parliamentary Elections",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/4660-ghana-2012-presidential-and-parliamentary-elections",
+      "k": "GH",
+      "date": "2012-12-06"
+    },
+    {
+      "year": 2012,
+      "title": "SIERRA LEONE: 2012 Presidential and Parliamentary Elections",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/4556-sierra-leone-2012-presidential-and-parliamentary-elections",
+      "k": "SL",
+      "date": "2012-11-19"
+    },
+    {
+      "year": 2012,
+      "title": "SOMALIA: Legislative Elections-No Female Candidates",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/4303-somalia-legislative-elections-no-female-candidates-1",
+      "k": "SO",
+      "date": "2012-09-30"
+    },
+    {
+      "year": 2012,
+      "title": "ANGOLA: Legislative Elections - No Women Presidential Candidates",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/4173-angola-legislative-elections-no-women-presidential-candidates",
+      "k": "AO",
+      "date": "2012-09-04"
+    },
+    {
+      "year": 2012,
+      "title": "SOUTH SUDAN: South Sudan Marks First Year of Independence",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3997-south-sudan-south-sudan-marks-first-year-of-independence",
+      "k": "SS",
+      "date": "2012-07-22"
+    },
+    {
+      "year": 2012,
+      "title": "CONGO BRAZZAVILLE Legislative Elections July 15: 124 Women Candidates",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3960-congo-brazzaville-legislative-elections-july-15-124-women-candidates",
+      "k": "CG",
+      "date": "2012-07-15"
+    },
+    {
+      "year": 2012,
+      "title": "MALI Elections-Postponed to July: No Women Candidates",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3887-mali-elections-postponed-to-july-no-women-candidates",
+      "k": "ML",
+      "date": "2012-07-02"
+    },
+    {
+      "year": 2012,
+      "title": "LIBYA National Conference Elections: 625 Women Candidates",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3886-libya-national-conference-elections-625-women-candidates",
+      "k": "LY",
+      "date": "2012-07-02"
+    },
+    {
+      "year": 2012,
+      "title": "DRC: Elections originally scheduled for 13th of June, postponed or cancelled.",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3880-drc-elections-originally-scheduled-for-13th-of-june-postponed-or-cancelled",
+      "k": "CD",
+      "date": "2012-07-02"
+    },
+    {
+      "year": 2012,
+      "title": "SENEGAL Parliamentary Elections, July 1",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3879-senegal-parliamentary-elections-july-1",
+      "k": "SN",
+      "date": "2012-07-02"
+    },
+    {
+      "year": 2012,
+      "title": "EGYPT: 2nd Runoff Presidential Elections and what it means for women",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3807-egypt-2nd-runoff-presidential-elections-and-what-it-means-for-women",
+      "k": "EG",
+      "date": "2012-06-18"
+    },
+    {
+      "year": 2012,
+      "title": "LESOTHO: Parliarmentary Elections May 26th: No Female Candidates",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3689-lesotho-parliarmentary-elections-may-26th-no-female-candidates-1",
+      "k": "LS",
+      "date": "2012-06-01"
+    },
+    {
+      "year": 2012,
+      "title": "EGYPT: Presidential Election: One Female Candidate",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3583-egypt-presidential-election-may-2012",
+      "k": "EG",
+      "date": "2012-05-16"
+    },
+    {
+      "year": 2012,
+      "title": "ALGERIA Legislative Election 2012",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3570-algerian-parliamentary-elections-one-female-candidate",
+      "k": "DZ",
+      "date": "2012-05-15"
+    },
+    {
+      "year": 2012,
+      "title": "GAMBIA Legislative Elections 2012: Four Women Candidates",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3260-gambia-legislative-elections-2012-no-female-candidates",
+      "k": "GM",
+      "date": "2012-04-05"
+    },
+    {
+      "year": 2012,
+      "title": "GUINEA BISSAU Presidential Election 2012: No Women Candidates",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3170-guinea-bissau-presidential-elections-no-women-candidates",
+      "k": "GW",
+      "date": "2012-03-25"
+    },
+    {
+      "year": 2012,
+      "title": "SENEGAL Presidential Election 2012: Two Women Candidates",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/2893-senegal-presidential-election-2012",
+      "k": "SN",
+      "date": "2012-02-24"
+    },
+    {
+      "year": 2011,
+      "title": "GABON Legislative Election 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2341-gabon-legislative-election-2011",
+      "k": "GA",
+      "date": "2011-12-16"
+    },
+    {
+      "year": 2011,
+      "title": "COTE D'IVOIRE Legislative Election 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2269-cote-divoire-legislative-elections-2011",
+      "k": "CI",
+      "date": "2011-12-08"
+    },
+    {
+      "year": 2011,
+      "title": "EGYPT Parliamentary Election 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2239-egypt-parliamentary-election-2011-",
+      "k": "EG",
+      "date": "2011-11-30"
+    },
+    {
+      "year": 2011,
+      "title": "DRC Presidential & Parliamentary Elections 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2129-drc-presidential-election-2011",
+      "k": "CD",
+      "date": "2011-11-28"
+    },
+    {
+      "year": 2011,
+      "title": "GAMBIA Presidential Election 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2126-gambia-presidential-election-2011",
+      "k": "GM",
+      "date": "2011-11-26"
+    },
+    {
+      "year": 2011,
+      "title": "MOROCCO Parliamentary Election 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2124-morocco-parlamentary-elections-2011",
+      "k": "MA",
+      "date": "2011-11-25"
+    },
+    {
+      "year": 2011,
+      "title": "LIBERIA Presidential Election 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/1983-liberia-2011-election-the-first-african-country-to-elect-a-female-head-of-state-hits-a-rocky-road-in-this-years-elections",
+      "k": "LR",
+      "date": "2011-11-09"
+    },
+    {
+      "year": 2011,
+      "title": "RWANDA Parliamentary Election 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2800-rwanda-parliamentary-election-2011",
+      "k": "RW",
+      "date": "2011-11-01"
+    },
+    {
+      "year": 2011,
+      "title": "TUNISIA Constituent Assembly Elections 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/1982-tunisia-elections-2011",
+      "k": "TN",
+      "date": "2011-11-01"
+    },
+    {
+      "year": 2011,
+      "title": "CAMEROON Presidential Elections 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2005-cameroon-2011-presidential-election-for-the-first-time-two-women-were-candidates-in-the-2011-presidential-election",
+      "k": "CM",
+      "date": "2011-10-30"
+    },
+    {
+      "year": 2011,
+      "title": "CAPE VERDE: Presidential & Parliamentary Elections 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2795-cape-verde-presidential-a-parliamentary-elections-2011",
+      "k": "CV",
+      "date": "2011-08-07"
+    },
+    {
+      "year": 2011,
+      "title": "SAO TOME AND PRINCIPE Presidential Election 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2801-sao-tome-and-principe-presidential-election-2011",
+      "k": "ST",
+      "date": "2011-07-17"
+    },
+    {
+      "year": 2011,
+      "title": "SEYCHELLES Presidential & Parliamentary Elections 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2802-seychelles-presidential-a-parliamentary-elections-2011",
+      "k": "SC",
+      "date": "2011-05-16"
+    },
+    {
+      "year": 2011,
+      "title": "BENIN Legislative Election 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2794-benin-legislative-election-2011",
+      "k": "BJ",
+      "date": "2011-04-30"
+    },
+    {
+      "year": 2011,
+      "title": "NIGERIA Presidential & Parliamentary Elections 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2799-nigeria-presidential-a-parliamentary-elections-2011",
+      "k": "NG",
+      "date": "2011-04-09"
+    },
+    {
+      "year": 2011,
+      "title": "DJIBOUTI Presidential Election 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2806-djibouti-presidential-election-2011",
+      "k": "DJ",
+      "date": "2011-04-08"
+    },
+    {
+      "year": 2011,
+      "title": "ZAMBIA Parliamentary Election 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2805-zambia-parliamentary-election-2011",
+      "k": "ZM",
+      "date": "2011-02-20"
+    },
+    {
+      "year": 2011,
+      "title": "UGANDA Parliamentary Election 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2804-uganda-parliamentary-election-2011",
+      "k": "UG",
+      "date": "2011-02-18"
+    },
+    {
+      "year": 2011,
+      "title": "CHAD Parliamentary Election 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2797-chad-parliamentary-election-2011",
+      "k": "TD",
+      "date": "2011-02-13"
+    },
+    {
+      "year": 2011,
+      "title": "NIGER Presidential & Parliamentary Elections 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2798-niger-presidential-a-parliamentary-elections-2011",
+      "k": "NE",
+      "date": "2011-01-31"
+    },
+    {
+      "year": 2011,
+      "title": "Central African Republic Presidential & Parliamentary Elections 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2796-central-african-republic-presidential-a-parliamentary-elections-2011",
+      "k": "CF",
+      "date": "2011-01-23"
+    },
+    {
+      "year": 2011,
+      "title": "SOUTH SUDAN Referendum 2011",
+      "url": "https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2803-south-sudan-referendum-2011",
+      "k": "SS",
+      "date": "2011-01-09"
+    }
+  ]
+}

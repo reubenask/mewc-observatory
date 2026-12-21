@@ -1,0 +1,8 @@
+.env
+.env.*
+.openai/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+*.tmp
