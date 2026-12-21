@@ -1,8 +1,10 @@
 # MEWC Observatory
 
-[Open the public preview](https://mewc-observatory-preview.reubensey.chatgpt.site)
-
 An independent English and French website prototype for Make Every Woman Count. The opening portrait leads into a map of Africa. Choose a country to see its parliament, explore the evidence behind the figures, and compare countries.
+
+## GitHub Pages
+
+The site is ready to serve from the root of the `main` branch. In the repository's **Settings → Pages**, select **Deploy from a branch**, **main**, and **/ (root)**. The included `.nojekyll` file lets GitHub serve the prebuilt page directly. Each update to `index.html` on that branch will update the website once Pages is enabled.
 
 ## Run locally
 
