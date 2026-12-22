@@ -27,6 +27,9 @@
 #chatBox .mc-author{font-size:11px;font-weight:bold;gap:9px;letter-spacing:.14em;margin:0 0 9px}
 #chatBox .mc-author svg{width:26px;height:16px}
 #chatBox .mc-turn p{color:var(--paper)}
+#chatBox .mc-evidence{margin:3px 0 8px;color:var(--soft);font-size:14px}
+#chatBox .mc-evidence summary{padding:10px 0;color:var(--gold);cursor:pointer;min-height:44px}
+#chatBox .mc-evidence blockquote{border-left:2px solid var(--gold);margin:6px 0 10px;padding-left:12px;color:var(--paper)}
 #chatBox .mc-links,#chatBox .mc-controls{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center}
 #chatBox .mc-links a{display:inline;color:var(--gold);font-size:13px;min-height:26px;text-decoration:underline;text-decoration-color:#fec47e77;padding:4px 0;text-underline-offset:3px}
 #chatBox .mc-links a:hover{color:var(--paper)}

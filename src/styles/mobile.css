@@ -68,7 +68,7 @@
  #p3 h2,#p4 h2{margin:0 auto 6px}
  #views .row{font-size:3.1dvh;padding-block:1.15dvh}
  #text .actions{margin-top:5px}
- #p0 h1{font-size:min(13vw,7dvh)}
+ #p0 .atlasHeading{font-size:min(13vw,7dvh)}
  #lead .actions{gap:8px}
  #lead .pill{padding-inline:9px}
  .watch{gap:4px}.watch svg{width:24px}
@@ -114,7 +114,7 @@
  #text .actions,.dataLinks{margin-top:6px;gap:8px}
  #text .dataLinks{margin-top:0}
  #text .badge{font-size:9px}
- #p0 h1{font-size:14dvh;margin:.16em 0}
+ #p0 .atlasHeading{font-size:14dvh;margin:.16em 0}
  #p1 h2,#p2 h2,#p3 h2,#p4 h2{font-size:9dvh;margin:6px 0}
  #views .row{font-size:min(3.1vw,5.1dvh);padding-block:1.6dvh}
  #views .row small{margin-bottom:4px;font-size:10px}
@@ -136,13 +136,13 @@
  .watch{gap:5px}
  #text .badge:before{display:none}
  #p0 .badge{display:none}
- #p0 h1{font-size:min(7.3vw,12.5dvh)}
+ #p0 .atlasHeading{font-size:min(7.3vw,12.5dvh)}
  #text .dataLinks{gap:10px}
  #views>div{width:96%}
 }
 @media (orientation:landscape) and (max-height:310px){
  #p0 .badge{display:none}
- #p0 h1,#lead h1{font-size:12dvh}
+ #p0 .atlasHeading,#lead h1{font-size:12dvh}
  #lead h1{margin:0}
  #lead .actions{margin-top:6px}
  #p0 .actions{flex-wrap:nowrap}

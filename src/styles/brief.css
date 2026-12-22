@@ -1,0 +1,90 @@
+/* Printable campaign paper inside the existing dark research desk. */
+#abBuilder{display:grid;grid-template-columns:minmax(270px,.9fr) minmax(0,2fr);gap:24px clamp(24px,5vw,80px);align-items:start;grid-template-rows:auto 1fr}
+#abBuilder>*{min-width:0}
+#desk .abTitle .pageTitle{font-size:clamp(48px,5.6vw,88px)}
+#desk .abTitle p{font-size:16px;color:var(--soft)}
+#abControls{grid-column:1;display:grid;gap:14px}
+#abControls .selectText{width:100%;align-items:stretch;margin:0;gap:6px}
+#abControls select{height:44px;font-size:16px;color:var(--paper)}
+#abControls #abDate{background:#1e1919;border:1px solid #fff0d841;border-radius:10px;padding:0 13px;appearance:auto}
+.abChoice{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.abChoice .pickName{flex:auto;min-width:0}
+.abChoice .pickName strong{font-size:25px;min-height:44px;line-height:1.2}
+.abChoice select{position:absolute;inset:0;width:100%;height:100%!important;opacity:0;z-index:1}
+.abChoice option,.abChoice optgroup{background:var(--black)}
+.abChoice button{flex:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;font-size:22px}
+#abAdd{min-height:44px}
+.abFiles{display:flex;flex-wrap:wrap;gap:10px}
+.abFiles .pill{flex:1 0 auto;min-height:44px;max-width:100%}
+.abFiles .primary{flex-basis:100%}
+#abOutputs{grid-column:2;grid-row:1/3}
+#abSheet{background:#fff5e6;color:#26191a;padding:clamp(20px,3vw,46px);border-top:6px solid #ac4c35;overflow-wrap:anywhere;--accent:#81322c;--rule:#ccbbab}
+.abKicker,.abKicker span,.abByline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.abKicker{letter-spacing:.085em;text-transform:uppercase;color:var(--accent);font:600 12px/1.4 Arial}
+.abKicker svg{width:36px;height:36px}
+#desk #abTopic{margin:24px 0 6px;font-size:clamp(38px,4.3vw,68px);color:#26191a}
+.abStamp{font-size:15px;line-height:1.5;color:var(--accent)}
+#desk #abSheet p{max-width:none;font-size:16px;line-height:1.45;color:#26191a}
+#desk #abSheet .abLead{font:400 clamp(24px,2.4vw,36px)/1.14 var(--title);margin-block:20px 24px}
+.abUnit,.abLine small,#desk #abSheet .abNotes,.abByline{font:14px/1.45 Arial}
+.abUnit{margin-bottom:10px}
+.abLine{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) auto;gap:16px;align-items:center;border-block-start:1px solid var(--rule);padding:13px 0}
+.abLine strong{font:400 clamp(23px,1.9vw,32px)/1.1 var(--title)}
+.abLine small{display:block;margin-top:4px}
+.abLine svg{width:100%;display:block}
+.abHeld{fill:var(--accent);stroke:var(--accent)}
+.abOther{fill:none;stroke:#887668;stroke-width:1.2}
+.abLine div:last-child{text-align:right}
+.abLine b{font:400 36px/1 var(--title);color:var(--accent)}
+.abQuestion{margin:15px 0 8px;border-block-start:2px solid var(--accent);padding-block:16px 8px}
+.abQuestion strong{display:block;color:var(--accent);margin-bottom:6px}
+.abByline{padding-top:16px;margin-top:18px;border-top:1px solid var(--rule);font-size:13px}
+.abByline a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#abSheet a:focus-visible{outline-color:var(--accent)}
+.abCopy{margin-top:32px}
+.abCopy label{display:block;font:400 30px/1.1 var(--title)}
+.abCopy textarea{box-sizing:border-box;display:block;background:#241b1b;color:var(--paper);width:100%;font:16px/1.55 Arial;padding:14px;resize:vertical;border:1px solid var(--line);border-radius:8px;margin:14px 0}
+.abCopy .pill{display:inline-flex;min-height:44px}
+#abStatus{display:inline-block;margin:10px;color:var(--soft);font:14px/1.4 Arial}
+@media screen and (max-width:950px){
+ #abBuilder{display:block}
+ #abControls{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 24px}
+ #abControls .abPlaces,#abAdd,.abFiles{grid-column:1/-1}
+ #abControls .abFiles .primary{flex-basis:auto}
+}
+@media screen and (max-width:640px),screen and (min-width:951px) and (max-width:1100px){
+ .abLine{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .abLine>div:nth-child(2){grid-row:2;grid-column:1/-1}
+ .abLine small{font-size:13px}
+ .abByline{display:block}
+ .abByline span{display:block;margin-top:12px}
+}
+@media screen and (max-width:520px){
+ #abControls{display:block}
+ #abControls .selectText{margin:12px 0}
+ #abSheet{padding:18px}
+ .abChoice{padding-block:3px}
+ #abControls .abFiles .primary{flex-basis:100%}
+ .abLine{display:flex;flex-direction:column;align-items:stretch}
+ .abLine>div:nth-child(2){order:3}
+ .abLine>div:last-child{text-align:left;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+ .abLine b{font-size:28px}
+ .abLine small{margin:0}
+ .abLine strong+small{margin-top:4px}
+ .abLine div:last-child small{margin-left:auto}
+}
+@media print{
+ #abBuilder{display:block}
+ .abTitle,#abControls,.abCopy{display:none!important}
+ #abSheet{background:white;border-width:3px;padding:12px 0 0}
+ #desk #abTopic{margin-top:13px;font-size:34pt}
+ .abKicker svg{width:28px;height:28px}
+ #desk #abSheet .abLead{font-size:18pt;margin-block:12px}
+ .abLine{padding-block:7px;gap:12px;break-inside:avoid}
+ .abLine strong{font-size:17pt}
+ .abLine b{font-size:22pt}
+ #desk #abSheet p,.abStamp,.abLine{font-size:11pt}
+ .abQuestion{padding:10px 0 4px;margin:10px 0}
+ .abUnit,.abLine small,#desk #abSheet .abNotes,.abByline{font-size:9.5pt}
+ .abByline{margin-top:12px;padding-top:10px}
+}

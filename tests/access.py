@@ -1,0 +1,136 @@
+"""Private website workflows. Route every request to the local build."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from urllib.parse import urlsplit
+import os, gzip
+root=Path(__file__).resolve().parents[1]
+origin="https://mewc.test/"
+shots=os.environ.get("MEWC_QA_DIR")
+script=os.environ.get("MEWC_AXE_PATH")
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.environ.get("MEWC_CHROMIUM_PATH"))
+    page=browser.new_page(viewport={"width":390,"height":844},has_touch=True,is_mobile=True,reduced_motion="reduce")
+    page.set_default_timeout(4400)
+    errors=[]
+    seen=[]
+    page.on("pageerror",lambda e:errors.append(str(e)))
+    def route(r):
+        assert r.request.url.startswith(origin)
+        path=root/(urlsplit(r.request.url).path.lstrip("/") or "index.html")
+        seen.append(path)
+        r.fulfill(path=path)
+    page.route("**/*",route)
+    page.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{window.copied=t}}})")
+    if script:page.add_init_script(path=script)
+    def view(key):
+        page.evaluate("document.fonts.ready")
+        if shots:page.screenshot(path=Path(shots)/(key+".png"))
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),key
+        if script:
+            issues=page.evaluate("""async()=>{const scan=await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return scan.violations.map(v=>[v.id,v.nodes.length,v.nodes[0].target,v.nodes[0].failureSummary.slice(0,136)])}""")
+            print(key,issues[:4],flush=True)
+    page.goto(origin)
+    view("mobileHero")
+    page.keyboard.press("Tab")
+    assert page.evaluate("document.activeElement.id==='skipMain'")
+    page.keyboard.press("Enter")
+    assert page.evaluate("document.activeElement.id==='lead'")
+    page.locator("#lead .pill").click()
+    page.wait_for_function("active===0")
+    view("mobileAtlas")
+    assert page.locator("#hits path[aria-label][role=button]").count()==55
+    page.locator("#hits [tabindex='0']").focus()
+    page.keyboard.press("ArrowRight")
+    assert page.evaluate("active===0 && focusId!=='GH'")
+    page.keyboard.press("ArrowLeft")
+    page.keyboard.press("Enter")
+    page.wait_for_function("active===1 && selected==='GH'")
+    page.keyboard.press("Control+k")
+    page.locator("#lookup").fill("Ghana 2024")
+    view("mobileLookup")
+    page.locator("#lookupGroup").select_option("report")
+    page.locator("#lookup").press("Enter")
+    page.wait_for_function("routeNow==='report'")
+    page.locator(".citeThis").first.click()
+    assert "/12396-ghana" in page.evaluate("window.copied")
+    page.locator("#globalSearch").click()
+    page.locator("#lookupGroup").select_option("library")
+    page.locator("#lookupMore").click()
+    assert page.locator(".resultItem").count()==16
+    page.locator("#lookupGroup").select_option("report")
+    assert "207" in page.locator("#lookupCount").inner_text()
+    page.locator("#lookupGroup").select_option("")
+    page.locator("#lookup").fill("Sénégal")
+    page.locator("#lookup").press("ArrowDown")
+    page.keyboard.press("Enter")
+    page.wait_for_function("routeNow==='profile'&&argNow==='SN'")
+    page.locator(".citeThis").first.click()
+    assert "68/165" in page.evaluate("window.copied")
+    page.locator("#mast [lang=fr]").click()
+    page.keyboard.press("/")
+    page.locator("#lookup").fill("Ethiopie")
+    assert "Éthiopie" in page.locator(".resultItem").first.inner_text()
+    page.keyboard.press("Escape")
+    page.locator("#menuKey").click()
+    page.locator("#mobileNav .quickTools button").first.click()
+    assert "observatory" in page.url
+    page.goto(origin+"#archive?lang=fr&year=2026")
+    page.locator("#bookC").select_option("GH")
+    page.locator("#bookR").select_option("W")
+    page.locator("#bookY").select_option("2024")
+    page.locator("#bookT").select_option("7")
+    page.locator("#bookQ").fill("Ghana")
+    page.locator(".archiveShare button").first.click()
+    link=page.evaluate("copied")
+    assert all(part in link for part in ("q=Ghana","poll=2024","region=W","theme=7","country=GH","lang=fr")),link
+    page.reload()
+    assert page.locator("#bookTotal").inner_text().startswith("1 /")
+    page.locator("#mast [lang=en]").click()
+    assert page.locator("#bookC").input_value()=="GH" and page.locator("#bookT").input_value()=="7"
+    page.goto(origin+"#archive")
+    page.locator(".archiveSteps button").last.click()
+    page.reload()
+    assert "page=2" in page.url and "2 / " in page.locator(".archiveSteps").inner_text()
+    page.goto(origin)
+    page.evaluate("jump(3,true)")
+    page.locator("#views .row").first.click()
+    page.locator("#modal .close").click()
+    page.wait_for_timeout(120)
+    assert page.evaluate("active===3"),"story lost its place"
+    page.locator("#globalSearch").click()
+    page.locator(".lookupMeta button").click()
+    page.locator("#dataChoice").check()
+    page.locator("#readChoice").check()
+    page.locator("#applyChoices").click()
+    page.evaluate('jump(-1,true)')
+    seen.clear()
+    page.reload()
+    page.evaluate("document.fonts.ready")
+    view("lite")
+    page.locator("#lead .pill").click()
+    assert page.evaluate("savingData && ivory")
+    paths=[f.name for f in seen]
+    total=sum(len(gzip.compress(f.read_bytes(),6)) if f.name=="index.html" else f.stat().st_size for f in seen)
+    print("Low data load",total,paths)
+    assert not any(x in paths for x in ["weave.webp","face.webp","lids.webp"])
+    page.set_viewport_size({"width":1280,"height":900})
+    for viewkey in ["profile/GH","observatory","report/GH","archive","compare","parity","downloads","brief","about","news","publications","audio","contact"]:
+        page.goto(origin+"#"+viewkey+"?lang=fr")
+        page.wait_for_function("name=>routeNow===name",arg=viewkey.split("/")[0])
+        view("ivory-"+viewkey.split("/")[0])
+        assert page.evaluate("document.querySelector('#deskScroll').scrollWidth<=document.querySelector('#deskScroll').clientWidth+1"),viewkey
+    page.locator("#globalSearch").click()
+    page.locator(".lookupMeta button").click()
+    page.locator("#dataChoice").uncheck()
+    page.locator("#readChoice").uncheck()
+    page.locator("#applyChoices").click()
+    page.wait_for_function("eyeReady && !!closedPixels")
+    page.goto(origin+"?lang=fr")
+    for w,h in [(320,568),(390,844),(430,932),(768,1024),(932,430),(1024,768),(1200,780),(1366,900)]:
+        page.set_viewport_size({"width":w,"height":h})
+        page.evaluate("document.fonts.ready")
+        if shots:page.screenshot(path=Path(shots)/("nav"+str(w)+".png"))
+        assert page.evaluate("""()=>{let tools=document.querySelector('#mast .tools').getBoundingClientRect();return tools.right<=innerWidth+1&&tools.top<innerHeight*.15}"""),w
+    assert not errors,errors[:2]
+    print("Passed keyboard map, story position, search, archive links, citations, mobile controls, reading modes and low-data checks.")
+    browser.close()

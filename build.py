@@ -1,4 +1,4 @@
-"""Build the single-file, offline MEWC Observatory. No package installs required."""
+"""Build the mobile-first site, share cards, and optional single-file preview."""
 import base64
 import html
 import json
@@ -37,7 +37,28 @@ def render():
     return page.encode("utf-8")
 
 
+def standalone():
+    """Bundle the same experience for reviewers with no server or internet."""
+    def embed(m):
+        name = m.group(0)
+        mime = {'.webp':'image/webp','.jpg':'image/jpeg','.woff':'font/woff','.woff2':'font/woff2'}[Path(name).suffix]
+        return 'data:' + mime + ';base64,' + base64.b64encode((ROOT / name).read_bytes()).decode()
+    page = render().decode().replace('<html lang=en>', '<html lang=en data-standalone>')
+    return re.sub(r'assets/(?:images|web)/[\w.-]+\.(?:woff2?|webp|jpg)', embed, page).encode()
+
+
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--no-share', action='store_true', help='Omit standalone social landing pages')
+    parser.add_argument('--offline', type=Path, help='Also create a portable offline preview')
+    parser.add_argument('--base', default='https://reubenask.github.io/mewc-observatory/')
+    args = parser.parse_args()
     data = render()
     (ROOT / "index.html").write_bytes(data)
     print(f"Built index.html ({len(data):,} bytes)")
+    if args.offline:
+        args.offline.write_bytes(standalone())
+    if not args.no_share:
+        from cards import generate
+        generate(ROOT, args.base)

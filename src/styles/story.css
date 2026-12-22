@@ -1,5 +1,5 @@
-@font-face{font-family:IS;src:url(data:font/ttf;base64,@@base64:assets/fonts/InstrumentSerif-Regular.ttf@@)}
-@font-face{font-family:IS;font-style:italic;src:url(data:font/ttf;base64,@@base64:assets/fonts/InstrumentSerif-Italic.ttf@@)}
+@font-face{font-family:IS;src:url(assets/web/InstrumentSerif-Regular.woff2);font-display:swap}
+@font-face{font-family:IS;font-style:italic;src:url(assets/web/InstrumentSerif-Italic.woff2);font-display:swap}
 :root{color-scheme:dark;--gold:#ffc272;--soft:#d6cbbf;--paper:#fff3dd;--line:#ffffff30;--black:#0c0a0c;--title:IS,Georgia,serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--black);color:var(--paper);font:16px Arial,sans-serif}
@@ -31,7 +31,7 @@ nav button[aria-current=true]:after{content:"";position:absolute;left:calc(50% -
 h1,h2,h3,p{margin:0;font-weight:400}
 h1,h2{font:400 min(11.1vw,17vh)/.88 var(--title);letter-spacing:-.025em;margin:.21em 0 .23em}
 h1 em,h2 em{color:var(--gold);display:block;font-weight:400}
-h1{white-space:nowrap}#p1 p{max-width:24em}#p1 h2{overflow-wrap:break-word}
+h1,.atlasHeading{white-space:nowrap}#p1 p{max-width:24em}#p1 h2{overflow-wrap:break-word}
 #p0 p{max-width:23em}
 p{line-height:1.55;color:var(--soft);font-size:clamp(16px,1.32vw,24px);letter-spacing:-.01em}
 .actions{gap:clamp(10px,1.45vw,28px);margin-top:clamp(18px,3.8vh,54px);flex-wrap:wrap;font-size:14px}
@@ -95,7 +95,7 @@ header{align-content:space-between;flex-wrap:wrap;gap:2px;top:1.5%;height:auto}n
 .brand{font-size:8px;gap:6px}.brand svg{width:34px;height:34px}.tools{gap:14px;font-size:12px}.tools .line{gap:7px}.tools .pill{font-size:12px;padding:9px 12px;gap:6px}
 #text{inset:max(91px,12dvh) 4% auto;height:auto;display:block;text-align:center}
 .panel{position:relative}h1,h2{margin:.13em auto .16em;letter-spacing:-.035em}
-h1,h1 em{display:inline-block;font-size:min(13.7vw,7.8dvh);line-height:1}
+h1,h1 em,.atlasHeading,.atlasHeading em{display:inline-block;font-size:min(13.7vw,7.8dvh);line-height:1}
 .badge{font-size:10px;justify-content:center;letter-spacing:.12em}.badge:before{display:none}
 p{font-size:clamp(14px,1.85dvh,19px);line-height:1.33;max-width:35em;margin:auto}
 .actions,.dataLinks{justify-content:center;gap:15px;margin-top:1.7dvh}

@@ -11,28 +11,100 @@ const obs = (()=>{
  const num=x=>x.toLocaleString(fr?'fr-FR':'en-GB')
  const title=(first,last)=>`<h1 class="pageTitle">${first} <em>${last}</em></h1>`
  const indicator=()=>T('Women in parliament','Femmes au parlement')
- const dateLine=()=>`<div class="od-date">${indicator()} &nbsp; · &nbsp; ${date()}</div>`
- const textLink=(url,name)=>`<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>`
- const notes=()=>`<div class="od-source">${textLink(ipu,'IPU Parline')} &nbsp; · &nbsp; ${date()} &nbsp; · &nbsp; ${type()}<p>${T('Shares are calculated from filled seats and rounded to one decimal. Regional totals pool the available seats. Missing countries are excluded. Namibia’s count is provisional.','Les parts sont arrondies à une décimale. Les résultats régionaux regroupent les sièges pourvus dans les pays disposant de données. Le décompte namibien est provisoire.')}</p></div>`
+ const textLink=(url,name)=>`<a href="${url}" target="_blank" rel="noopener">${name} ↗︎</a>`
+ const notes=()=>`<div class="od-source">${textLink(snapshot().source,'IPU Parline')} &nbsp; · &nbsp; ${date()} &nbsp; · &nbsp; ${type()}<p>${T('Shares are calculated from filled seats and rounded to one decimal. Regional totals pool the available seats. Missing countries are excluded. Namibia’s December 2024 count is provisional.','Les parts sont arrondies à une décimale. Les résultats régionaux regroupent les sièges pourvus dans les pays disposant de données. Le décompte namibien de décembre 2024 est provisoire.')}</p></div>`
  const countryOpts=(ks,v,exclude='')=>ks.slice().sort(alphabetical).map(k=>`<option value="${k}" ${k===v?'selected':''} ${k===exclude?'disabled':''}>${nameOf(k)}</option>`).join('')
  const regs=(v,exclude='')=>reg.map(r=>`<option value="${r}" ${r===v?'selected':''} ${r===exclude?'disabled':''}>${regionName(r)}</option>`).join('')
  const filterRegions=v=>`<option value="">${T('All regions','Toutes les régions')}</option>${regs(v)}`
  const downloadIcon='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.55"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>'
  const print=()=>`<button class="od-action" onclick="window.print()">${T('Print / PDF','Imprimer / PDF')}</button>`
  const more=()=>`<button class="od-action" onclick="openPage('downloads')">${downloadIcon} ${T('Open data','Données ouvertes')}</button>`
- const askRank=()=>`<button class="od-action od-chat" onclick="obs.askSheet()">${T('Ask MEWC','Interroger MEWC')} ↗</button>`
+ const askRank=()=>`<button class="od-action od-chat" onclick="obs.askSheet()">${T('Ask MEWC','Interroger MEWC')} ↗︎</button>`
  const colors=['#733857','#a9444b','#d86749','#f39853','#ffcc78','#fff1b4']
  const tint=k=>!value(k)?'url(#od-missing)':colors[Math.min(5,Math.floor(percentage(k)/10))]
- let area='',pin='GH',all=false,pair=['GH','RW'],isRegions=false
+ let area='',pin='GH',all=false,story=''
+ const previousYear=()=>snapshotKeys[snapshotKeys.indexOf(activeYear)+1]
+ // Only compare countries observed on both dates. Region membership may vary
+ // by observation, so the matched subset is explicit in every regional change.
+ function changeSince(k){
+   const y=previousYear()
+   if(!y)return null
+   const prior=surveyYears[y].counts
+   const joint=(reg.includes(k)?group(k):[k]).filter(c=>value(c)&&prior[c])
+   if(!joint.length)return null
+   const now=total(joint)
+   const [n,w]=joint.reduce(([a,b],c)=>[a+prior[c][0],b+prior[c][1]],[0,0])
+   return {delta:100*(now.w*n-now.n*w)/(now.n*n),previous:100*w/n,current:now.p,seen:joint.length}
+ }
+ // Keep small movements visible even if both shares round to the same tenth.
+ const changeDigits=d=>!d||Math.abs(d)>=.1?1:Math.abs(d)>=.01?2:3
+ const changeShare=(p,d)=>p.toFixed(changeDigits(d)).replace('.',fr?',':'.')+(fr?' %':'%')
+ function points(d){
+   const digits=changeDigits(d)
+   const sign=digits===3?(d>0?'↑ ':'↓ '):d>0?'+':d<0?'−':''
+   return sign+(digits===3?'<0.01':Math.abs(d).toFixed(digits)).replace('.',fr?',':'.')+' '+T('pp','pts')
+ }
+ const filters=()=>[
+   ['',T('All countries','Tous les pays')],
+   ['rising',T('Rising share','Part en hausse')],
+   ['falling',T('Falling share','Part en baisse')],
+   ['steady',T('Unchanged','Part stable')],
+   ['below30',T('Below 30%','Moins de 30 %')],
+   ['30',T('At least 30%','Au moins 30 %')],
+   ['40',T('At least 40%','Au moins 40 %')],
+   ['parity',T('Parity or above · 50%+','Parité ou plus · 50 % et plus')],
+   ['missing',T('Missing data','Données manquantes')]
+ ]
+ const trendFilter=()=>['rising','falling','steady'].includes(story)
+ function includePlace(k){
+   if(area&&regionOf(k)!==area)return false
+   if(!story)return true
+   if(story==='missing')return !value(k)
+   if(!value(k))return false
+   if(trendFilter()){
+     const d=changeSince(k)
+     return d!==null&&Math.sign(d.delta)===({rising:1,falling:-1,steady:0})[story]
+   }
+   const [n,w]=value(k)
+   return story==='below30'?10*w<3*n:100*w>=(story==='parity'?50:Number(story))*n
+ }
+ const matches=()=>group(area).filter(includePlace).sort(ranked)
+ function dashboardParams(){
+   return (area?'&region='+area:'')+(story?'&filter='+story:'')+(all?'&expanded=1':'')
+ }
+ function restoreDashboard(q){
+   area=reg.includes(q.get('region'))?q.get('region'):''
+   story=filters().some(([s])=>s===q.get('filter'))?q.get('filter'):''
+   all=q.get('expanded')==='1'
+ }
+ function anchorPin(k){
+   pin=k&&ids.includes(k)&&includePlace(k)?k:matches()[0]
+ }
+ function filterBar(){
+   return `<div class="od-filterbar">
+    <label>${T('Region','Région')}<select id="odArea" onchange="obs.setRegion(this.value)">${filterRegions(area)}</select></label>
+    <label>${T('Representation','Représentation')}<select id="odStory" onchange="obs.setStory(this.value)">${filters().map(([s,label])=>`<option value="${s}" ${s===story?'selected':''}>${label}</option>`).join('')}</select></label>
+   </div>`
+ }
+ function mapChooser(){
+   const list=matches()
+   if(!list.length)return ''
+   return `<div class="od-locate"><select id="odPlace" aria-label="${T('Locate a country on the map','Situer un pays sur la carte')}" onchange="obs.locate(this.value)">${list.sort(alphabetical).map(k=>`<option value="${k}" ${k===pin?'selected':''}>${nameOf(k)} · ${value(k)?pct(k):T('No data','Sans données')}</option>`).join('')}</select><button class="od-action" onclick="openPage('profile',$('odPlace').value)">${T('Profile','Profil')} ↗︎</button></div>`
+ }
+ function locate(k){
+   anchorPin(k)
+   hover()
+ }
  function askSheet(){
    const c=$('odDCountry')?.value, r=$('odDRegion')?.value||$('odArea')?.value
-   const yr=$('odYear')?$('odYear').value:'2024'
+   const yr=$('odYear')?$('odYear').value:activeYear
    if(!yr&&c){ask(T('Show trends for ','Tendances pour ')+nameOf(c));return}
    if(!yr){ask();return}
    if(c){ask(nameOf(c)+' · '+indicator()+' · '+yr+'?');return}
    ask(T('Which country has the highest share of women in parliament','Quel pays a la plus forte proportion de femmes au parlement')+(r?' · '+regionName(r):'')+' · '+yr+'?')
  }
  function mapPreview(k){
+   if(!k)return ''
    let [x,y]=countries[k].xy
    let right=x<425
    const dx=right?76:-76,dy=y<280?90:-90
@@ -42,7 +114,7 @@ const obs = (()=>{
  }
  function map(){
    const islands=['CV','ST','KM','SC','MU']
-   const shapes=ids.map(k=>`<path fill-rule="evenodd" d="${countries[k].d}" data-od="${k}" fill="${tint(k)}"/>`).join('')+islands.map(k=>`<circle data-od="${k}" cx="${countries[k].xy[0]}" cy="${countries[k].xy[1]}" r="10" fill="${tint(k)}" stroke="#ffe2ad"/>`).join('')
+   const shapes=ids.map(k=>`<path fill-rule="evenodd" d="${countries[k].d}" data-od="${k}" class="${includePlace(k)?'':'od-fade'}" fill="${tint(k)}"/>`).join('')+islands.map(k=>`<circle data-od="${k}" class="${includePlace(k)?'':'od-fade'}" cx="${countries[k].xy[0]}" cy="${countries[k].xy[1]}" r="10" fill="${tint(k)}" stroke="#ffe2ad"/>`).join('')
    return `<div class="od-map">
    <svg viewBox="-12 -7 894 844" id="odAtlas" aria-hidden="true" onpointerover="obs.hover(event)" onpointerleave="obs.hover()" onclick="obs.visit(event)">
     <defs>
@@ -56,43 +128,68 @@ const obs = (()=>{
     <g id="odPin" pointer-events="none">${mapPreview(pin)}</g>
    </svg>
    <div class="od-key" aria-hidden="true">${colors.map((c,i)=>`<span style="--sw:${c}">${i===0?'&lt;10':i===5?'≥50':i*10+'–&lt;'+(i+1)*10}%</span>`).join('')}<span class="od-na">${T('No data','N/D')}</span></div>
-   </div>`
+   <div id="odLocate">${mapChooser()}</div></div>`
  }
- function visit(e){ const k=e.target.dataset.od;if(k&&(!area||regionOf(k)===area))openPage('profile',k) }
+ function visit(e){const k=e.target.dataset.od;if(k&&includePlace(k))openPage('profile',k)}
  function hover(e){
-   let k=e?.target.dataset.od
-   if(!k||area&&regionOf(k)!==area)k=pin
-   $('odPin').innerHTML=mapPreview(k)
+   const k=e?.target.dataset.od
+   $('odPin').innerHTML=mapPreview(k&&includePlace(k)?k:pin)
  }
  function summary(){
-   const m=total(group(area))
-   return `<div class="od-number">${m.label}</div><p>${T(`Women held <b>${num(m.w)} of ${num(m.n)}</b> filled seats in lower or single chambers. This figure covers ${m.seen} of ${m.size} countries.`,`Les femmes occupaient <b>${num(m.w)} des ${num(m.n)}</b> sièges pourvus dans les chambres basses ou uniques, selon les données de ${m.seen} pays sur ${m.size}.`)}</p>`
+   const m=total(matches())
+   const prev=previousYear()
+   const why=trendFilter()?`<span class="od-context">${prev?T('Share compared with ','Part comparée au ')+textLink(surveyYears[prev].source,snapshotLabel(prev))+T('. Only countries observed on both dates are included.','. Seuls les pays présents aux deux dates sont inclus.'):T('No earlier observation is available. Choose a later date.','Aucun relevé antérieur disponible. Choisissez une date plus récente.')}</span>`:''
+   if(!m.size)return why+`<p class="od-nohits">${T('No countries match these filters.','Aucun pays ne correspond à ces critères.')}</p>`
+   if(!m.n)return `<div class="od-number">${m.size}</div><p>${T('Countries without confirmed counts on this date. A missing value does not mean zero.','Pays sans effectifs confirmés à cette date. Une donnée manquante ne vaut pas zéro.')}</p>`
+   return why+`<div class="od-number">${m.label}</div><p>${T(`Women held <b>${num(m.w)} of ${num(m.n)}</b> filled seats in lower or single chambers.`,`Les femmes occupaient <b>${num(m.w)} des ${num(m.n)}</b> sièges pourvus dans les chambres basses ou uniques.`)} <span class="od-coverage">${T('Countries covered','Pays couverts')} · ${m.seen} / ${m.size}</span></p>`
  }
  function ranks(){
-   const ks=group(area).sort(ranked)
-   return `<div class="od-list">${ks.slice(0,all?ks.length:10).map((k,i)=>`<button class="od-rank" onclick="openPage('profile','${k}')"><span>${value(k)?String(i+1).padStart(2,'0'):'—'}</span><strong>${nameOf(k)}</strong><span class="od-bar"><i style="width:${percentage(k)||0}%;background:${tint(k)}"></i></span><span class="od-num">${value(k)?value(k)[1]+' / '+value(k)[0]:'—'}</span><b>${pct(k)}</b><span>↗</span></button>`).join('')}</div>${ks.length>10?`<button class="od-action" aria-expanded="${all}" onclick="obs.expand()">${all?T('Show fewer','Afficher moins'):T('Show all '+ks.length+' countries','Afficher les '+ks.length+' pays')}</button>`:''}`
+   const ks=matches()
+   if(!ks.length)return ''
+   return `<div class="od-list">${ks.slice(0,all?ks.length:10).map((k,i)=>{
+     const delta=trendFilter()?`<small>${siteEsc(points(changeSince(k).delta))}</small>`:''
+     return `<button class="od-rank" onclick="openPage('profile','${k}')"><span>${value(k)?String(i+1).padStart(2,'0'):'—'}</span><strong>${nameOf(k)}${delta}</strong><span class="od-bar"><i style="width:${percentage(k)||0}%;background:${tint(k)}"></i></span><span class="od-num">${value(k)?value(k)[1]+' / '+value(k)[0]:'—'}</span><b>${pct(k)}</b><span>↗︎</span></button>`
+   }).join('')}</div>${ks.length>10?`<button class="od-action" aria-expanded="${all}" onclick="obs.expand()">${all?T('Show fewer','Afficher moins'):T('Show all '+ks.length+' countries','Afficher les '+ks.length+' pays')}</button>`:''}`
  }
- function expand(){all=!all;$('odRanks').innerHTML=ranks();$('odRanks').querySelector('.od-action')?.focus({preventScroll:true})}
- function setRegion(r){
-   area=r;all=false
-   if(area&&regionOf(pin)!==area)pin=group(area).sort(ranked)[0]
+ function expand(){all=!all;$('odRanks').innerHTML=ranks();$('odRanks').querySelector('.od-action')?.focus({preventScroll:true});syncRoute()}
+ function refreshDashboard(){
+   anchorPin(pin)
    $('odSummary').innerHTML=summary()
    $('odRanks').innerHTML=ranks()
-   $('odAtlas').querySelectorAll('[data-od]').forEach(el=>el.classList.toggle('od-fade',!!area&&regionOf(el.dataset.od)!==area))
+   $('odLocate').innerHTML=mapChooser()
+   $('odAtlas').querySelectorAll('[data-od]').forEach(el=>el.classList.toggle('od-fade',!includePlace(el.dataset.od)))
+   const empty=!pin
+   $('odGoCompare').disabled=empty
+   $('odGoParity').disabled=empty
+   $('odByline').hidden=empty
+   $('odAsk').hidden=!!story
+   $('odContext').hidden=!trendFilter()
    hover()
+   syncRoute()
+ }
+ function setStory(s){
+   if(!filters().some(([v])=>v===s))return
+   if(story!==s)all=false
+   story=s
+   refreshDashboard()
+ }
+ function setRegion(r){
+   if(r&&!reg.includes(r))return
+   if(area!==r)all=false
+   area=r
+   refreshDashboard()
  }
  function dashboard(k){
-   area='';all=false;pin=ids.includes(k)?k:selected
+   anchorPin(ids.includes(k)?k:selected)
    return `<div class="od-wrap">
      <div class="od-hero">
       <div class="od-overview">${title(T('Data','Observatoire'),T('Observatory','des données'))}
-      ${dateLine()}
-      <select id="odArea" aria-label="${T('Region','Région')}" onchange="obs.setRegion(this.value)">${filterRegions('')}</select>
+      ${datePicker()}${filterBar()}
       <div id="odSummary" aria-live="polite">${summary()}</div>
-      <div class="od-buttons"><button class="od-action od-fill" onclick="openPage('compare')">${T('Compare','Comparer')} ↗</button>${more()}${askRank()}</div>
-      </div>${map()}
+      <div class="od-buttons"><button class="od-action od-fill" id="odGoCompare" ${pin?'':'disabled'} onclick="obs.fromArea()">${T('Compare','Comparer')} ↗︎</button><button class="od-action" id="odGoParity" ${pin?'':'disabled'} onclick="obs.fromArea('parity')">${T('Parity tracker','Suivi de la parité')} ↗︎</button>${more()}<span id="odAsk" ${story?'hidden':''}>${askRank()}</span></div>
+      ${shareActions()}</div>${map()}
      </div>
-     <div class="od-byline"><h2>${T('Country rankings','Classement des pays')}</h2><p>${T('Select a country on the map or in the list to view its profile.','Choisissez un pays sur la carte ou dans la liste pour voir son profil.')}</p></div>
+     <div id="odByline" class="od-byline" ${pin?'':'hidden'}><h2>${T('Country rankings','Classement des pays')}</h2><p>${T('Choose a country on the map or in the list to open its profile.','Choisissez un pays sur la carte ou dans la liste pour ouvrir sa fiche.')} <span id="odContext" ${trendFilter()?'':'hidden'}>${T('Changes are in percentage points (pp).','Variations en points de pourcentage (pts).')}</span></p></div>
      <div id="odRanks">${ranks()}</div>${notes()}</div>`
  }
  function dots(m,color){
@@ -119,48 +216,7 @@ const obs = (()=>{
    const alt=T(`${m.w} women among ${m.n} members`,`${m.w} femmes sur ${m.n} parlementaires`)
    return `<svg role="img" aria-label="${alt}" style="width:100%;height:auto;display:block" viewBox="0 0 380 193" xmlns="http://www.w3.org/2000/svg">${dots(m,color)}</svg>`
  }
- function card(k,i){
-   const opts=isRegions?regs(k,pair[1-i]):countryOpts(ids,k,pair[1-i])
-   const m=total(isRegions?group(k):[k])
-   const color=i?'#a8d5ca':'#ffc272'
-   const name=isRegions?regionName(k):nameOf(k)
-   return `<div class="od-card" style="--accent:${color}">
-     <select aria-label="${T(isRegions?'Region':'Country',isRegions?'Région':'Pays')} ${i+1}" onchange="obs.change(${i},this.value)">${opts}</select><span class="od-printname">${name}</span>
-     ${m.n?`<div class="od-seats">${chart(k,color)}</div>
-     <div class="od-big">${m.label}</div>
-     <p><span class="od-dot"></span>${T(`${num(m.w)} women among ${num(m.n)} members`,`${num(m.w)} femmes sur ${num(m.n)} parlementaires`)}</p>
-     ${isRegions?`<p>${T('Countries covered','Pays couverts')} · ${m.seen} / ${m.size}</p>`:''}`:`<p class="od-lost">${failure(k)}</p>`}
-     ${!isRegions?`<button class="od-profile" onclick="openPage('profile','${k}')">${T('View profile','Voir le profil')} ↗</button>`:''}
-   </div>`
- }
- function score(){
-   const [a,b]=pair.map(k=>total(isRegions?group(k):[k]))
-   let msg=T('Select two places with data to calculate the difference.','Choisissez deux territoires avec des données pour calculer l’écart.')
-   if(a.n&&b.n){
-     const diff=Math.abs(a.p-b.p).toFixed(1).replace('.',fr?',':'.')
-     msg=T(`The gap is <b>${diff} percentage points</b> in the share of seats held by women.`,`La différence de représentation est de <b>${diff} points de pourcentage</b>.`)
-   }
-   return `<div class="od-grid">${pair.map(card).join('')}</div><div class="od-gap" aria-live="polite">${msg}</div>
-     <div class="od-buttons">${a.n&&b.n?`<button class="od-action od-fill" onclick="obs.exportChart()">${downloadIcon} ${T('Save chart','Graphique')} · PNG</button>`:''}${print()}${more()}${isRegions?askRank():`<button class="od-action" onclick="obs.question()">${T('Ask MEWC','Interroger MEWC')} ↗</button>`}</div>`
- }
- function question(){ask(T('Compare ','Comparer ')+nameOf(pair[0])+T(' and ',' et ')+nameOf(pair[1])+T(' for women in parliament.',' pour la représentation des femmes au parlement.'))}
- function change(i,v){pair[i]=v;$('odScore').innerHTML=score();$('odScore').querySelectorAll('select')[i].focus({preventScroll:true})}
- function mode(isReg){
-   if(isRegions===isReg)return
-   isRegions=isReg
-   pair=isReg?['W','E']:['GH','RW']
-   $('odMode').querySelectorAll('button').forEach((el,i)=>el.setAttribute('aria-pressed',String(!!i===isReg)))
-   $('odScore').innerHTML=score()
- }
- function compare(k){
-   isRegions=false
-   let a=ids.includes(k)?k:selected
-   pair=[a,a==='RW'?'GH':'RW']
-   return `<div class="od-wrap">${title(T('Compare','Comparer'),T('representation','les résultats'))}${dateLine()}
-   <div id="odMode" class="od-mode"><button aria-pressed="true" onclick="obs.mode(false)">${T('Countries','Pays')}</button><button aria-pressed="false" onclick="obs.mode(true)">${T('Regions','Régions')}</button></div>
-   <div id="odScore">${score()}</div>${notes()}</div>`
- }
-
+@@include:src/scripts/comparison.js@@
  function download(blob,file){
    const a=document.createElement('a')
    const url=URL.createObjectURL(blob)
@@ -168,29 +224,6 @@ const obs = (()=>{
    document.body.appendChild(a);a.click();a.remove()
    setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
- async function exportChart(){
-   const c=document.createElement('canvas'),g=c.getContext('2d')
-   c.width=2000;c.height=1200;g.scale(2,2)
-   g.fillStyle='#161011';g.fillRect(0,0,1000,600)
-   g.textAlign='center'
-   function label(s,x,y,size,fill='#fff3dd',width=900){g.font=size+'px Arial';g.fillStyle=fill;g.fillText(s,x,y,width)}
-   label(indicator(),500,60,35);label(date()+'  ·  '+type(),500,96,19,'#eacb9e')
-   const keys=pair.slice(),regional=isRegions
-   await Promise.all(keys.map(async(k,i)=>{
-     const svg=chart(k,i?'#a8d5ca':'#ffc272').replace('style="width:100%;height:auto;display:block"','width="1140" height="579"')
-     const image=new Image()
-     image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
-     const x=i*480+260,m=total(regional?group(k):[k])
-     label(regional?regionName(k):nameOf(k),x,160,27,'#fff3dd',430)
-     label(m.label,x,433,43,i?'#a8d5ca':'#ffc272')
-     label(T(m.w+' women among '+m.n+' members',m.w+' femmes sur '+m.n+' parlementaires'),x,470,20)
-     if(regional)label(T('Countries covered','Pays couverts')+' · '+m.seen+' / '+m.size,x,504,17)
-     await image.decode();g.drawImage(image,x-190,182,380,193)
-   }))
-   label('IPU Parline   ·   '+ipu,500,560,16,'#dfd6cc')
-   c.toBlob(b=>{if(b)download(b,'MEWC-'+keys.join('-')+'-2024-12-01.png')},'image/png')
- }
-
  const yearly=surveyYears
  const allYears=Object.keys(yearly).sort().reverse()
  const labelDate=y=>new Date(yearly[y].date+'T00:00:00Z').toLocaleDateString(fr?'fr-FR':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
@@ -207,7 +240,7 @@ const obs = (()=>{
  }
  function filtered(){return records($('odYear').value,$('odDRegion').value,$('odDCountry').value,$('odHas').checked)}
  function dataTable(data){
-   const rows=data.map(row=>`<tr><td><button onclick="openPage('profile','${row[0]}')">${row[1]} ↗</button></td><td>${row[2]}</td><td>${row[3]}</td><td>${row[5]??'—'}</td><td>${row[6]??'—'}</td><td>${row[7]===null?'—':fmt(row[7])}</td></tr>`).join('')
+   const rows=data.map(row=>`<tr><td><button onclick="openPage('profile','${row[0]}')">${row[1]} ↗︎</button></td><td>${row[2]}</td><td>${row[3]}</td><td>${row[5]??'—'}</td><td>${row[6]??'—'}</td><td>${row[7]===null?'—':fmt(row[7])}</td></tr>`).join('')
    return `<table><thead><tr><th>${T('Country','Pays')}</th><th>${T('Region','Région')}</th><th>Date</th><th>${T('Women','Femmes')}</th><th>${T('Filled seats','Sièges pourvus')}</th><th>${T('Share','Part')}</th></tr></thead><tbody>${rows}</tbody></table>`
  }
  function openNotes(y){
@@ -232,17 +265,17 @@ const obs = (()=>{
  }
  function downloads(k){
    const valid=ids.includes(k)
-   const data=records('2024','',valid?k:'',false)
+   const data=records(activeYear,'',valid?k:'',false)
    return `<div class="od-wrap">${title(T('Open data','Données'),T('library','ouvertes'))}<div class="od-date">${indicator()} &nbsp; · &nbsp; ${type()} &nbsp; · &nbsp; ${allYears.at(-1)}–${allYears[0]}</div>
    <p class="od-about">${T('Choose a date, a region or a country. Each row shows the number and share of seats held by women. A dash means the count is unavailable.','Choisissez une date, une région ou un pays. Chaque ligne indique le nombre et la part des sièges occupés par des femmes. Un tiret indique une valeur manquante.')}</p>
-   <div class="od-controls"><select id="odYear" onchange="obs.refresh()" aria-label="Date"><option value="">${T('All dates','Toutes les dates')}</option>${allYears.map(t=>`<option value="${t}" ${t==='2024'?'selected':''}>${labelDate(t)}</option>`).join('')}</select>
+   <div class="od-controls"><select id="odYear" onchange="if(this.value)switchDate(this.value,this);obs.refresh()" aria-label="Date"><option value="">${T('All dates','Toutes les dates')}</option>${allYears.map(t=>`<option value="${t}" ${t===activeYear?'selected':''}>${labelDate(t)}</option>`).join('')}</select>
    <select id="odDRegion" onchange="obs.refresh(true)" aria-label="${T('Region','Région')}">${filterRegions('')}</select>
    <select id="odDCountry" onchange="obs.refresh()" aria-label="${T('Country','Pays')}"><option value="">${T('All countries','Tous les pays')}</option>${countryOpts(ids,valid?k:'')}</select>
    <label><input type="checkbox" id="odHas" onchange="obs.refresh()">${T('Available counts only','Données disponibles uniquement')}</label></div>
    <div class="od-buttons" id="odFiles"><strong id="odCount" aria-live="polite">${data.length} ${T(data.length===1?'row':'rows',data.length===1?'ligne':'lignes')}</strong>${['csv','xlsx','json'].map(f=>`<button class="od-action ${f==='csv'?'od-fill':''}" onclick="obs.save('${f}')">${downloadIcon} ${f==='xlsx'?'Excel':f.toUpperCase()}</button>`).join('')}${print()}${askRank()}</div>
-   <div class="od-preview" id="odPreview" tabindex="0">${dataTable(data)}</div><div id="odSources">${openNotes('2024')}</div></div>`
+   <div class="od-preview" id="odPreview" tabindex="0">${dataTable(data)}</div><div id="odSources">${openNotes(activeYear)}</div></div>`
  }
- return {askSheet,chart,expand,hover,visit,setRegion,refresh,save,change,mode,question,exportChart,view:(route,k)=>route==='downloads'?downloads(k):route==='compare'?compare(k):dashboard(k)}
+ return {serial,restore,prepare,dashboardParams,restoreDashboard,citation,setStory,locate,switchBoard,drop,add,filter,fromArea,fromStory,askSheet,chart,expand,hover,visit,setRegion,refresh,save,change,mode,question,exportChart,view:(route,k)=>route==='downloads'?downloads(k):route==='parity'||route==='compare'?compare(route):dashboard(k)}
 })()
 function dataView(route,arg){return obs.view(route,arg)}
 function obsChart(k){return obs.chart(k)}

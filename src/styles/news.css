@@ -1,0 +1,19 @@
+#desk .softRow h2{font:400 clamp(25px,2.3vw,38px)/1.12 var(--title);max-width:25ch;letter-spacing:normal}
+#desk .softRow h2 em{color:var(--gold);font-style:normal;font-size:.78em}
+#desk .storyFilters,.storyLinks{display:flex;flex-wrap:wrap;gap:9px}
+.storyFilters{margin:18px 0 24px}
+.storyFilters button{font:14px/1.4 Arial;padding:10px 16px;border:1px solid var(--line);border-radius:28px;min-height:44px;text-align:left}
+.storyFilters button:hover{border-color:var(--gold)}
+#desk .storyFilters button[aria-pressed=true]{background:var(--gold);color:var(--black,#150e0c)}
+#desk .storyItem[hidden]{display:none}
+.storyItem .eyebrow{margin-bottom:12px}
+#desk .storyItem h3{max-width:30ch;text-wrap:balance}
+#desk .storyItem .caption{margin:12px 0 2px}
+.storyLinks{gap:3px 24px}
+#desk .storyLinks a{display:flex;align-items:center;margin:0;min-height:40px}
+.outreachBox{overflow-wrap:anywhere}
+.outreachBox summary{cursor:pointer;color:var(--gold);padding:12px 0}
+#desk .outreachBox h2+p{margin-top:16px}
+#desk .outreachBox details p{white-space:pre-line;user-select:text;font-size:15px}
+@media(max-width:470px){.storyFilters button{padding:9px 12px}}
+@media print{.storyFilters{display:none}}

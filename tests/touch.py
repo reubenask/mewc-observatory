@@ -6,7 +6,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 
-PAGE = (Path(__file__).resolve().parents[1] / "index.html").read_text()
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from build import standalone
+PAGE = standalone().decode()
 
 
 def exercise(browser, width, height):
@@ -79,7 +81,7 @@ def exercise(browser, width, height):
     page.locator('#chatClose').tap()
     page.locator('#mast [lang=en]').tap()
     assert page.evaluate("!fr && routeNow==='observatory'")
-    page.locator('.deskLinks button').last.tap()
+    page.locator('.deskLinks').get_by_role('button', name='Open data', exact=True).tap()
     page.wait_for_function("routeNow==='downloads'")
     page.set_viewport_size(dict(width=width, height=height))
     page.wait_for_function("storyWidth===innerWidth")

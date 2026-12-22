@@ -3,26 +3,27 @@ function content(){
  let labels=titleButtons(),k=selected,v=value(k),label=nameOf(k),ln=T('Choose a country','Choisir un pays')
  renderMast()
  let change=`<button class=pill onclick="list()">${T('Change country','Changer de pays')} ⌄</button>`
- let start=`<div class=badge>${T('Women in parliament','Femmes au parlement')}</div><h1>${T('Africa <em>in session.</em>','L’Afrique <em>en séance.</em>')}</h1><p>${T('Who holds a seat at the table? Explore women’s representation across 55 African countries.','Qui siège au Parlement ? Explorez la représentation des femmes dans 55 pays africains.')}</p><div class=actions><button class=search onclick="list()">${loop}${ln}</button><button class=link onclick="choose('GH')">${T('Start with Ghana','Voir le Ghana')} ↗</button></div>`
+ let start=`<div class=badge>${T('Women in parliament','Femmes au parlement')}</div><h2 class=atlasHeading>${T('Africa <em>in session.</em>','L’Afrique <em>en séance.</em>')}</h2><p>${T('Who holds a seat at the table? Explore women’s representation across 55 African countries.','Qui siège au Parlement ? Explorez la représentation des femmes dans 55 pays africains.')}</p><div class=actions><button class=search onclick="list()">${loop}${ln}</button><button class=link onclick="choose('GH')">${T('Start with Ghana','Voir le Ghana')} ↗︎</button></div>`
  let fig=v?T(`Women held <b>${v[1]} of ${v[0]}</b> filled seats in the lower or single chamber.`,`Les femmes occupaient <b>${v[1]} des ${v[0]}</b> sièges pourvus à la chambre basse ou unique.`):failure(k)
- if(k==='GH')fig+=T(' Six days later, Ghana voted for a new parliament.',' Six jours plus tard, le Ghana élisait un nouveau Parlement.')
- if(k==='NA')fig+=T(' Provisional count, excluding non-voting appointees.',' Décompte provisoire hors membres nommés sans voix délibérative.')
- let result=podium(label,fig,`<div class=actions><button class="pill primary" onclick="jump(0)">← ${T('Atlas','Atlas')}</button>${change}</div><div class=dataLinks><button class=link onclick="info()">${T('Sources','Sources')}</button><button class=link onclick="openPage('profile',selected)">${T('Profile','Profil')} ↗</button>${v?csv():''}${k==='GH'?'<a class=link target="_blank" rel="noopener" href="'+gh+'">MEWC ↗</a>':''}</div>`)
- let comp=`<div class=badge>${date()}</div><h2>${T('Side by <em>side.</em>','Côte à <em>côte.</em>')}</h2><p>${v?T('Share of filled seats held by women in the lower or single chamber, measured on the same day.','Part des sièges pourvus occupés par des femmes à la chambre basse ou unique, à la même date.'):failure(k)}</p><div class=actions><button class="pill primary" onclick="list(2)">${v?label:ln} ⌄</button>${v?'<button class=pill onclick="list(1)">'+nameOf(other)+' ⌄</button>':''}</div>`
+ if(activeYear==='2024'&&k==='GH')fig+=T(' Six days later, Ghana voted for a new parliament.',' Six jours plus tard, le Ghana élisait un nouveau Parlement.')
+ if(activeYear==='2024'&&k==='NA')fig+=T(' Provisional count, excluding non-voting appointees.',' Décompte provisoire hors membres nommés sans voix délibérative.')
+ let result=podium(label,fig,`<div class=actions><button class="pill primary" onclick="jump(0)">← ${T('Atlas','Atlas')}</button>${change}</div><div class=dataLinks><button class=link onclick="info()">${T('Sources','Sources')}</button><button class=link onclick="openPage('profile',selected)">${T('Profile','Profil')} ↗︎</button>${v?csv():''}${k==='GH'?'<a class=link target="_blank" rel="noopener" href="'+gh+'">MEWC ↗︎</a>':''}</div>`)
+ let comp=`${datePicker()}<h2>${T('Side by <em>side.</em>','Côte à <em>côte.</em>')}</h2><p>${v?T('Share of filled seats held by women in the lower or single chamber, measured on the same day.','Part des sièges pourvus occupés par des femmes à la chambre basse ou unique, à la même date.'):failure(k)}</p><div class=actions><button class="pill primary" onclick="list(2)">${v?label:ln} ⌄</button>${v?'<button class=pill onclick="list(1)">'+nameOf(other)+' ⌄</button>':''}</div><button class="link openCompare" onclick="obs.fromStory()">${T('Compare up to five places','Comparer jusqu’à cinq zones')} ↗︎</button>`
  let news=`<div class=badge>${T('The newsroom','Actualités')}</div><h2>${T('Before the <em>ballot.</em>','Avant le <em>vote.</em>')}</h2><p>${T('Where does a girl first get to lead? In western Kenya, one answer begins with a team, a mentor and a technology project.','Où une fille peut-elle diriger un groupe pour la première fois ? Dans l’ouest du Kenya, une réponse commence par une équipe, un mentor et un projet technologique.')}</p><div class=actions><button class=pill onclick="film()">▷ ${T('Our story','Notre histoire')} · 0:20</button></div>`
  let join=`<div class=badge>${T('Proposed programmes','Projets proposés')}</div><h2>${T('Make room <em>for her.</em>','Faites-lui <em>une place.</em>')}</h2><p>${T('A school can host a club. A journalist can share her first assignment. What could you bring to a girl’s first project?','Une école peut accueillir un club. Une journaliste peut raconter son premier reportage. Que pourriez-vous apporter au premier projet d’une jeune fille ?')}</p><div class=actions><button class=pill onclick="jump(0)">↑ ${T('Return to the map','Retour à la carte')}</button></div>`
- $('text').innerHTML=[start,result,comp,news,join].map((s,i)=>`<section hidden class=panel id=p${i}>${s}</section>`).join('')
+ $('text').innerHTML=[start,result,comp,news,join].map((s,i)=>`<section hidden class=panel id=p${i} tabindex="-1">${s}</section>`).join('')
  $('stat').innerHTML=v?`<strong>${pct(k)}</strong><small>${T('Women','Femmes')}</small>`:''
  $('legend').innerHTML=v?`<div class=key><span><i></i>${v[1]} ${T('women','femmes')}</span><span><i class=dim></i>${v[0]-v[1]} ${T('other seats','autres sièges')}</span></div><small>${T('One chair per filled seat · Illustrative layout','Un fauteuil par siège pourvu · Schéma indicatif')}</small>`:''
- document.querySelector('footer').innerHTML=`<div class=pager><span id=current>01</span><div class=progress><i id=track></i></div><span>06</span></div><button class=line id=advance onclick="jump(active===4?-1:active+1)"></button><button id=still onclick="toggleGaze()"></button><button id=about onclick="info()">${T('Data notes','Sources')} ↗</button>`
+ document.querySelector('footer').innerHTML=`<div class=pager><span id=current>01</span><div class=progress><i id=track></i></div><span>06</span></div><button class=line id=advance onclick="jump(active===4?-1:active+1)"></button><button id=still onclick="toggleGaze()"></button><button id=about onclick="info()">${T('Data notes','Sources')} ↗︎</button>`
  showPin(k)
+ mapNames()
  welcomeCopy();active=-2;paint()
 }
 function views(i){
  let rows=''
  if(i===2)rows=value(selected)?comparison(selected)+comparison(other):'<p>'+T('Choose a country with available counts to begin.','Choisissez un pays disposant de données.')+'</p>'
- if(i===3)rows=stories.map((s,j)=>`<button class=row onclick="article(${j})"><span><small>${s[1]}</small>${s[2]}</span><b>↗</b></button>`).join('')
- if(i===4)rows=projects.map((p,j)=>`<button class=row onclick="project(${j})"><span>${p[0]}</span><b>↗</b></button>`).join('')
+ if(i===3)rows=stories.map((s,j)=>`<button class=row onclick="article(${j})"><span><small>${s[1]}</small>${s[2]}</span><b>↗︎</b></button>`).join('')
+ if(i===4)rows=projects.map((p,j)=>`<button class=row onclick="project(${j})"><span>${p[0]}</span><b>↗︎</b></button>`).join('')
  $('views').innerHTML='<div>'+rows+'</div>'
  $('views').hidden=i<2
 }
@@ -96,7 +97,7 @@ function chamber(t,zoom){
  if(!seats.length || (zoom<=0 && t<=0))return
  let s=canvas.clientWidth/$('art').clientWidth||1.24
  ctx.translate(800,763);ctx.scale(1600/(870*s),1600/(870*s));ctx.translate(-435,-415)
- if(t<.38 && $('fabric').complete){
+ if(t<.38 && $('fabric').complete && $('fabric').naturalWidth){
    let b=focusBox,r=mix(1,b.z,zoom)
    ctx.save()
    ctx.translate(mix(b.x,435,zoom),mix(b.y,415,zoom));ctx.scale(r,r);ctx.translate(-b.x,-b.y)
@@ -125,7 +126,7 @@ function jump(i,instant=false){
  storyWidth=innerWidth;storyHeight=$('road').offsetHeight
  jumpTarget=(i+1)/5
  let a=scrollY,b=limit()*jumpTarget
- if(reduced.matches||instant||Math.abs(a-b)<5){scrollTo(0,b);paint();return}
+ if(savingData||reduced.matches||instant||Math.abs(a-b)<5){scrollTo(0,b);paint();return}
  let start=performance.now(),duration=(i===1&&a<limit()*.31||i===0&&a<=limit()*.45)?1320:740
  function frame(now){
   let u=clamp((now-start)/duration)
@@ -151,9 +152,15 @@ function paint(){
  storyWidth=innerWidth;storyHeight=height
  storyFraction=clamp(scrollY/distance)
  progress=storyFraction*5-1
- let i=Math.round(progress),x=Math.max(0,reduced.matches?i:progress),d=x-Math.max(0,i)
- let introT=reduced.matches?(i===-1?0:1):smooth((1+progress-.06)/.88)
+ let i=Math.round(progress),x=Math.max(0,reduced.matches||savingData?i:progress),d=x-Math.max(0,i)
+ let introT=reduced.matches||savingData?(i===-1?0:1):smooth((1+progress-.06)/.88)
  let startHere=i===-1
+ if(introT>0&&$('fabric').dataset.full&&!savingData&&!inPage()){
+   const img=$('fabric'),full=new Image()
+   full.onload=()=>{if(!savingData)img.src=full.src}
+   full.src=img.dataset.full
+   delete img.dataset.full
+ }
  $('intro').style.visibility=introT<1?'visible':'hidden'
  $('intro').style.opacity=1-introT
  $('intro').style.transform='translateY('+(-introT*7)+'%)'
@@ -172,7 +179,10 @@ function paint(){
   $('stage').classList.toggle('home',startHere)
   $('intro').setAttribute('aria-hidden',!startHere)
 
-  $('still').hidden=!startHere;$('about').hidden=startHere
+  $('still').hidden=!startHere||savingData;$('about').hidden=startHere&&!savingData
+  $('about').textContent=startHere&&savingData?T('Low data · Settings','Éco · Réglages'):T('Data notes','Sources')+' ↗︎'
+  $('about').onclick=startHere&&savingData?preferences:info
+  $('map').inert=i!==0
   document.querySelectorAll('.panel').forEach((s,j)=>s.hidden=j!==Math.max(0,i))
   syncMast()
   $('current').textContent='0'+(i+2)
@@ -207,6 +217,7 @@ addEventListener('resize',()=>{lastDraw='';paint()})
 for(const key of ['wheel','touchstart','pointerdown'])addEventListener(key,()=>{cancelAnimationFrame(anim);anim=0},{passive:true})
 addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]')||inPage()||flyOpen())return
+ if(e.target.closest('select,textarea,input'))return
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(Math.min(4,Math.max(-1,active+(e.key==='ArrowRight'?1:-1))))}
  if(e.key==='Escape')jump(active===0?-1:0)
 })

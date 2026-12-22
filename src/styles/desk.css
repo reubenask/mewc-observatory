@@ -4,7 +4,7 @@
 #road,#stage,#deskScroll{overflow-anchor:none}
 #topTabs{gap:clamp(12px,1.71vw,42px);overflow:visible}
 .splitTab{position:relative;display:flex;align-items:center}
-#topTabs .chev{padding:8px 3px 8px 6px;display:grid;place-items:center;height:36px}
+#topTabs .chev{min-width:26px;padding:8px 3px 8px 6px;display:grid;place-items:center;height:36px}
 .chev svg{width:9px;opacity:.8;transition:transform .2s}
 .chev[aria-expanded=true] svg{transform:rotate(180deg);color:var(--gold)}
 .dotsME{width:24px;height:20px;overflow:visible;fill:currentColor}
@@ -145,6 +145,7 @@ body.reading{overflow:hidden}
 @media(max-height:490px) and (orientation:landscape){#mast{flex-wrap:nowrap}#mast .brand span{display:none}#topTabs{order:initial;width:auto;font-size:11px}.tools .line{gap:4px}#mast .tools{gap:6px}#mast .askTop{padding:6px}.tools{font-size:11px}}
 @media print{
  @page{margin:13mm}
+ :root{color-scheme:light;background:#fff!important}
  body.reading,body.reading #road,body.reading #stage,body.reading #desk,body.reading #deskScroll,body.reading #pageContent{height:auto!important;width:100%!important;position:static!important;overflow:visible!important;background:white!important;color:#161215!important;inset:auto}
  body.reading *{color:#191516!important;text-shadow:none!important;box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  body.reading #stage:after,body.reading #mast,#deskTabs,#deskEnd,.deskActions,.deskActions button,.selectText,.archiveSteps,.findBar{display:none!important}
@@ -152,7 +153,7 @@ body.reading{overflow:hidden}
  .seatFigure,.od-seats{background:#181415!important;padding:15px}
 }
 
-#mast .chev{min-width:23px}
+#mast .chev{min-width:26px}
 #stage.reading #mast{align-content:center}
 .electionGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:35px 0 25px}
 .electionGrid strong{display:block;font:400 clamp(40px,5vw,78px)/1 var(--title);margin:18px 0;color:var(--paper)}
@@ -165,7 +166,7 @@ body.reading{overflow:hidden}
 #topTabs .chapter:focus-visible{outline-offset:0}
 #desk .tabWrap:focus-within button:focus-visible{outline-offset:-2px}
 @media(max-width:900px),(max-aspect-ratio:1/1){#topTabs .extraData{display:none}}
-@media(min-width:901px) and (max-width:1190px) and (min-aspect-ratio:1/1){#mast .brand span{display:none}#topTabs{gap:11px}#mast .chev{min-width:18px}}
+@media(min-width:901px) and (max-width:1190px) and (min-aspect-ratio:1/1){#mast .brand span{display:none}#topTabs{gap:11px}#mast .chev{min-width:24px}}
 @media(min-width:901px) and (max-width:987px){#mast .tools{gap:10px}#mast .brand svg{width:30px}#mast{gap:9px}#topTabs{gap:8px}}
 @media(max-width:540px){#mast .askTop{padding:8px 10px}#mast .askTop svg{width:18px}}
 @media(max-width:380px){#mast .brand span{display:none}}

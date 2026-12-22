@@ -103,12 +103,16 @@ function useNativeIrises(){
  })
 }
 function useNativeBlink(){
- blinkLayer=portraitLayer($('shut'))
+ blinkLayer=portraitLayer()
+ const patch=$('shut').cloneNode(false)
+ patch.removeAttribute('id');patch.hidden=false
+ Object.assign(patch.style,{position:'absolute',left:percent(crop.x),top:percent(crop.y),width:percent(crop.w),height:percent(crop.h)})
+ blinkLayer.appendChild(patch)
  const mask=eyes.map(e=>'radial-gradient(ellipse 7% 4.3% at '+percent(e.cx)+' '+percent(e.cy)+', #000 57%, transparent 99%)').join(',')
  Object.assign(blinkLayer.style,{opacity:0,webkitMaskImage:mask,maskImage:mask})
 }
 function eyesActive(){
- return eyeReady&&!quiet&&!document.hidden&&active===-1&&!inPage()
+ return eyeReady&&(typeof savingData==='undefined'||!savingData)&&!quiet&&!document.hidden&&active===-1&&!inPage()
 }
 function queueLook(){
  clearTimeout(lookTimer)
@@ -165,8 +169,8 @@ function leavePortrait(ev){
  aimX=aimY=0;glanceAt=Infinity;queueLook()
 }
 function whenLoaded(img,ready){
- // load works on cold visits, naturalWidth covers cached and inline images.
- if(img.naturalWidth)ready()
+ // On slow downloads naturalWidth is known before pixels can be read.
+ if(img.complete && img.naturalWidth)ready()
  else img.addEventListener('load',ready,{once:true})
 }
 function setupEyes(){
@@ -178,7 +182,8 @@ function setupEyes(){
   const buffer=document.createElement('canvas')
   buffer.width=crop.w;buffer.height=crop.h
   const context=buffer.getContext('2d',{willReadFrequently:true})
-  context.drawImage(img,crop.x,crop.y,crop.w,crop.h,0,0,crop.w,crop.h)
+  if(img===shut)context.drawImage(img,0,0)
+  else context.drawImage(img,crop.x,crop.y,crop.w,crop.h,0,0,crop.w,crop.h)
   const bytes=context.getImageData(0,0,crop.w,crop.h).data
   if(bytes[3]!==255||bytes[bytes.length-1]!==255)throw new Error('Unreadable portrait')
   return bytes

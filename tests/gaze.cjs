@@ -28,7 +28,7 @@ function fixture({privacy=false,legacy=false,reduced=false,late=false}={}){
  }
  function target(){
   const handlers={}
-  return {style:{},hidden:false,naturalWidth:late?0:1254,
+  return {style:{},hidden:false,complete:!late,naturalWidth:1254,
    getContext:()=>gc,cloneNode:target,removeAttribute(){},setAttribute(){},
    appendChild(node){node.parentNode=this},
    getBoundingClientRect:()=>({left:0,top:0,width:800,height:800}),
@@ -78,6 +78,7 @@ for(const privacy of [false,true]){
 }
 {
  const {ctx,run,tick,get,queue}=fixture({legacy:true,reduced:true,late:true})
+ assert(!run('eyeReady'),'dimensions alone do not mean the image has decoded')
  get('face').fire('load');tick(1000);assert.equal(queue.size,0)
  run('toggleGaze()')
  ctx.fire('touchstart',{touches:[{clientX:710,clientY:320}]})
