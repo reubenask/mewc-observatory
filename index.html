@@ -1288,6 +1288,9 @@ function pop(title,body){
  if(!$('modal').open)$('modal').showModal()
  $('modal').scrollTop=0
 }
+function designCredit(){
+ return `<p><small>© 2026 Reuben Seyram Komla Agbozo<br>${T('Independent design concept prepared exclusively for MEWC’s evaluation. Reproduction, redistribution or implementation of the original design and software requires written permission. MEWC publications, data and third-party assets remain subject to their own terms.','Maquette indépendante réservée à l’évaluation du MEWC. Toute reproduction, redistribution ou mise en œuvre du design et du logiciel d’origine nécessite une autorisation écrite. Les publications du MEWC, les données et les éléments de tiers restent soumis à leurs conditions respectives.')}</small></p>`
+}
 function info(){
  pop(T('Reading the atlas','Lire l’atlas'),`<p>${T('The portrait is AI-generated. Choose a date to change the parliament, country profiles and comparisons together. Election reports keep their own dates. Regional groups follow MEWC’s country menu with Comoros in East Africa. The archive links to public reports. Ask MEWC looks up records locally. Each chair represents a filled seat in the lower or only chamber. Positions are illustrative. Gold highlights seats held by women.','Le portrait a été généré par IA. La date choisie s’applique au parlement, aux fiches pays et aux comparaisons. Les rapports électoraux gardent leurs dates. Les régions suivent le menu du MEWC avec les Comores en Afrique de l’Est. Les archives renvoient aux textes originaux. Les réponses utilisent des données locales. Chaque fauteuil représente un siège occupé à la chambre basse ou unique. Les positions sont schématiques. Les sièges occupés par des femmes figurent en or.')}</p><p>${date()} · ${openLink(snapshot().source,'IPU Parline')}</p><p>${T('Percentages are calculated from the counts and rounded once. For Ghana, 40 / 275 gives 14.5% before the election. IPU displays 14.6%. The incoming chamber had 276 seats.','Les pourcentages sont calculés à partir des effectifs et arrondis une fois. Au Ghana, 40 / 275 donne 14,5 % avant le scrutin. L’UIP affiche 14,6 %. Le nouveau Parlement comptait 276 sièges.')}</p>${source()}<p>${T('Missing counts are excluded from totals. Namibia’s December 2024 figure excludes non-voting presidential appointees.','Les totaux excluent les données manquantes. En décembre 2024, le décompte namibien exclut les membres nommés sans voix délibérative.')}</p><p>${T('The original textile designs are decorative. Map boundaries are illustrative and do not express a view on legal status.','Les motifs textiles originaux sont décoratifs. Le tracé des frontières ne prend aucune position sur le statut juridique des territoires.')}</p>${openLink('https://www.naturalearthdata.com/','Natural Earth 1:50m')}<details><summary>Instrument Serif · SIL Open Font License</summary><small style="white-space:pre-wrap">Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 
@@ -1382,7 +1385,7 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-</small></details>`)
+</small></details>${designCredit()}`)
 }
 function list(mode=0){
  compareMode=mode
@@ -2048,7 +2051,7 @@ function renderDesk(){
  document.title=title+' · MEWC'
  $('deskTabs').innerHTML=`<div class=tabWrap><button class=exitPage aria-label="${T('Back to story','Retour au récit')}" onclick="hideDesk()">← <span>${T('Back to story','Retour au récit')}</span></button><div class=deskLinks>${tabs.map(([r,en,fn])=>`<button aria-current="${r===routeNow}" onclick="openPage('${r}','${ids.includes(argNow)?argNow:''}')">${T(en,fn)}</button>`).join('')}</div></div>`
  $('pageContent').innerHTML=group===3?dataView(routeNow,argNow||undefined):group===1?profileView(routeNow,argNow):group===2?libraryView(routeNow,argNow):mediaView(routeNow,argNow)
- $('deskEnd').innerHTML=`<div><span>MEWC &nbsp; / &nbsp; ${top}</span> ${settingsAccess()} <button onclick="policyNotes()">${T('Privacy & accessibility','Confidentialité et accessibilité')}</button> <button onclick="info()">${T('Data notes','Notes sur les données')} ↗︎</button></div><button onclick="$('deskScroll').scrollTop=0">↑ ${T('Back to top','Haut de page')}</button>`
+ $('deskEnd').innerHTML=`<div><span>MEWC &nbsp; / &nbsp; ${top}</span> <span>© 2026 Reuben Seyram Komla Agbozo</span> ${settingsAccess()} <button onclick="policyNotes()">${T('Privacy & accessibility','Confidentialité et accessibilité')}</button> <button onclick="info()">${T('Data notes','Notes sur les données')} ↗︎</button></div><button onclick="$('deskScroll').scrollTop=0">↑ ${T('Back to top','Haut de page')}</button>`
  if(routeNow==='archive')restoreFilters()
  if(routeNow==='profiles')updateDirectory()
  if(routeNow==='observatory'&&$('odArea').value)obs.setRegion($('odArea').value)
@@ -4191,7 +4194,7 @@ function policyNotes(){
  <p>${T('External links, sharing apps and the hosting provider have their own privacy practices. Avoid entering sensitive information.','Les sites externes, les applications de partage et l’hébergeur appliquent leurs propres règles de confidentialité. Évitez toute donnée sensible.')}</p>
  <p>${T('Use Tab to reach the map, the arrow keys to move between countries and Enter to choose. A searchable country list is also available. Accessibility testing is ongoing.','Utilisez Tab pour atteindre la carte, les flèches pour parcourir les pays et Entrée pour choisir. Une liste de pays avec recherche est aussi disponible. Les tests d’accessibilité se poursuivent.')}</p>
  <button class="moreLink" onclick="preferences()">${T('Display & data','Affichage et données')} ↗︎</button>
- <p>${T('Cite the Inter-Parliamentary Union, dataset and month for Parline data. Keep the source and terms with shared data. MEWC publications have their own rights.','Citez l’Union interparlementaire, le jeu de données et le mois pour les données Parline. Conservez la source et les conditions de réutilisation. Les publications du MEWC ont leurs propres droits.')}</p>${sourceList('https://www.ipu.org/terms-use',T('IPU terms of use','Conditions de l’UIP'))}`)
+ <p>${T('Cite the Inter-Parliamentary Union, dataset and month for Parline data. Keep the source and terms with shared data. MEWC publications have their own rights.','Citez l’Union interparlementaire, le jeu de données et le mois pour les données Parline. Conservez la source et les conditions de réutilisation. Les publications du MEWC ont leurs propres droits.')}</p>${sourceList('https://www.ipu.org/terms-use',T('IPU terms of use','Conditions de l’UIP'))}${designCredit()}`)
 }
 function mapNames(){
  const svg=$('hits')

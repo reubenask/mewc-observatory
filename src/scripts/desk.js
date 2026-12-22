@@ -129,7 +129,7 @@ function renderDesk(){
  document.title=title+' · MEWC'
  $('deskTabs').innerHTML=`<div class=tabWrap><button class=exitPage aria-label="${T('Back to story','Retour au récit')}" onclick="hideDesk()">← <span>${T('Back to story','Retour au récit')}</span></button><div class=deskLinks>${tabs.map(([r,en,fn])=>`<button aria-current="${r===routeNow}" onclick="openPage('${r}','${ids.includes(argNow)?argNow:''}')">${T(en,fn)}</button>`).join('')}</div></div>`
  $('pageContent').innerHTML=group===3?dataView(routeNow,argNow||undefined):group===1?profileView(routeNow,argNow):group===2?libraryView(routeNow,argNow):mediaView(routeNow,argNow)
- $('deskEnd').innerHTML=`<div><span>MEWC &nbsp; / &nbsp; ${top}</span> ${settingsAccess()} <button onclick="policyNotes()">${T('Privacy & accessibility','Confidentialité et accessibilité')}</button> <button onclick="info()">${T('Data notes','Notes sur les données')} ↗︎</button></div><button onclick="$('deskScroll').scrollTop=0">↑ ${T('Back to top','Haut de page')}</button>`
+ $('deskEnd').innerHTML=`<div><span>MEWC &nbsp; / &nbsp; ${top}</span> <span>© 2026 Reuben Seyram Komla Agbozo</span> ${settingsAccess()} <button onclick="policyNotes()">${T('Privacy & accessibility','Confidentialité et accessibilité')}</button> <button onclick="info()">${T('Data notes','Notes sur les données')} ↗︎</button></div><button onclick="$('deskScroll').scrollTop=0">↑ ${T('Back to top','Haut de page')}</button>`
  if(routeNow==='archive')restoreFilters()
  if(routeNow==='profiles')updateDirectory()
  if(routeNow==='observatory'&&$('odArea').value)obs.setRegion($('odArea').value)

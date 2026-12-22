@@ -2,6 +2,14 @@
 
 This English and French prototype shows the original portrait and story, an interactive atlas, a parliamentary comparison tool, five bilingual election briefs and a local editorial demonstration.
 
+**© 2026 Reuben Seyram Komla Agbozo**
+
+Independent design concept prepared exclusively for MEWC’s evaluation. Reproduction, redistribution or implementation of the original design and software requires written permission. MEWC publications, data and third-party assets remain subject to their own terms.
+
+**© 2026 Reuben Seyram Komla Agbozo**
+
+Maquette indépendante réservée à l’évaluation du MEWC. Toute reproduction, redistribution ou mise en œuvre du design et du logiciel d’origine nécessite une autorisation écrite. Les publications du MEWC, les données et les éléments de tiers restent soumis à leurs conditions respectives.
+
 ## Try the website
 
 [Explore the prototype](https://reubenask.github.io/mewc-observatory/) · [Français](https://reubenask.github.io/mewc-observatory/?lang=fr) · [Low data](https://reubenask.github.io/mewc-observatory/?lite=1)
