@@ -23,6 +23,8 @@ python3 test.py
 
 The tests compare the generated HTML byte for byte, exercise all seven dropdowns, and check bilingual views and chat responses. Commit the regenerated `index.html` with its sources.
 
+For optional touch testing, run `python3 tests/touch.py` in an environment with Python Playwright and its Chromium and WebKit browsers installed. The test loads the built HTML offline, checks the portrait and follows the country, menu and chat flows in both orientations at phone and tablet sizes.
+
 ## Evidence
 
 - The 55 country profiles use the [December 2024 IPU Parline ranking](https://data.ipu.org/women-ranking/?date_month=12&date_year=2024) as a common reference. The additional dated snapshots in `src/data/history.json` link to their sources. Missing observations appear as gaps.

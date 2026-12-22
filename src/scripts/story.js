@@ -72,7 +72,12 @@ function chair(p,t){
  if(t<.35){
   ctx.fillStyle=w?'#ffd486':'#e1b59b';ctx.beginPath();ctx.arc(0,0,.34,0,7);ctx.fill()
  }else{
-  function rect(x,y,wd,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,wd,h,r);ctx.fill()}
+  function rect(x,y,wd,h,r,color){
+   ctx.fillStyle=color;ctx.beginPath()
+   if(ctx.roundRect)ctx.roundRect(x,y,wd,h,r)
+   else ctx.rect(x,y,wd,h)
+   ctx.fill()
+  }
   rect(-.435,-.42,.87,.87,.16,w?'#82471c':'#272b37')
   rect(-.425,-.46,.85,.75,.16,w?'#ffdc8f':'#919aab')
   rect(-.36,-.375,.72,.651,.11,w?'#c7782c':'#424a5a')
@@ -113,19 +118,39 @@ function chamber(t,zoom){
   chair(p,f)
  }
 }
-let anim=0,queued=false
+let anim=0,queued=false,storyWidth=0,storyHeight=0,storyFraction=0,jumpTarget=0
 function limit(){return Math.max(1,$('road').offsetHeight-innerHeight)}
 function jump(i,instant=false){
- cancelAnimationFrame(anim)
- let a=scrollY,b=limit()*(i+1)/5
+ cancelAnimationFrame(anim);anim=0
+ storyWidth=innerWidth;storyHeight=$('road').offsetHeight
+ jumpTarget=(i+1)/5
+ let a=scrollY,b=limit()*jumpTarget
  if(reduced.matches||instant||Math.abs(a-b)<5){scrollTo(0,b);paint();return}
  let start=performance.now(),duration=(i===1&&a<limit()*.31||i===0&&a<=limit()*.45)?1320:740
- function frame(now){let u=clamp((now-start)/duration);scrollTo(0,a+(b-a)*smooth(u));if(u<1)anim=requestAnimationFrame(frame);else anim=0}
+ function frame(now){
+  let u=clamp((now-start)/duration)
+  scrollTo(0,a+(b-a)*smooth(u))
+  if(u<1)anim=requestAnimationFrame(frame)
+  else{anim=0;paint()}
+ }
  anim=requestAnimationFrame(frame)
 }
 function paint(){
  queued=false
- progress=clamp(scrollY/limit())*5-1
+ // On rotation WebKit can report the new width a frame before it resizes
+ // the story. Track both, ignoring toolbar changes that leave 600svh intact.
+ const height=$('road').offsetHeight,distance=Math.max(1,height-innerHeight)
+ if(storyWidth&&(storyWidth!==innerWidth||storyHeight!==height)){
+  if(flyOpen())closeMenus()
+  if(inPage())revealDeskTab()
+  else{
+   if(anim){cancelAnimationFrame(anim);anim=0;storyFraction=jumpTarget}
+   scrollTo(0,Math.round(storyFraction*distance))
+  }
+ }
+ storyWidth=innerWidth;storyHeight=height
+ storyFraction=clamp(scrollY/distance)
+ progress=storyFraction*5-1
  let i=Math.round(progress),x=Math.max(0,reduced.matches?i:progress),d=x-Math.max(0,i)
  let introT=reduced.matches?(i===-1?0:1):smooth((1+progress-.06)/.88)
  let startHere=i===-1
@@ -143,6 +168,7 @@ function paint(){
  $('intro').inert=!startHere
  if(i!==active){
   active=i
+  if(eyeReady)resetEyes()
   $('stage').classList.toggle('home',startHere)
   $('intro').setAttribute('aria-hidden',!startHere)
 

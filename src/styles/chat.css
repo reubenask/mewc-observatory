@@ -1,5 +1,5 @@
 #chatBox{position:fixed;inset:auto max(18px,2.1vw) max(16px,3dvh) auto;margin:0;padding:0;overflow:hidden;border:1px solid #ebcd9d45;border-radius:24px;width:min(456px,94vw);height:min(775px,94dvh);max-height:none;max-width:none;color:var(--paper);background:radial-gradient(ellipse 100% 65% at 90% 2%,#34201866,transparent),#151112;box-shadow:0 15px 80px #0008;font:15px/1.5 Arial,sans-serif;--pad:25px}
-#chatBox[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:mc-appear .23s ease-out}
+#chatBox[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;animation:mc-appear .23s ease-out}
 @keyframes mc-appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #chatBox::backdrop{background:#0806086b;backdrop-filter:blur(2px)}
 #chatBox button,#chatBox a{font:inherit;text-align:left;display:inline-flex;align-items:center;justify-content:center;min-height:37px;gap:7px;line-height:1.35;color:inherit}
@@ -55,8 +55,34 @@
 #chatBox #chatStatus,#chatBox #chatMicInfo{color:var(--soft);font-size:13px;padding:0 10px 10px}
 #chatBox #chatMicInfo .mc-controls{margin:8px 0 0}
 #chatBox #chatAllow{color:var(--gold)}
-@media(max-width:560px){#chatBox{inset:0;width:100%;height:100dvh;border-radius:0;border:0;--pad:21px;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
+@media(pointer:coarse),(max-width:960px){
+ #chatBox{right:max(18px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+ #chatBox .mc-head button,#chatBox .mc-input button{height:44px;width:44px}
+ #chatBox .mc-controls button,#chatBox .mc-options button{min-height:44px}
+ #chatBox .mc-links a{min-height:40px;padding:11px 0;max-width:100%}
+ #chatBox textarea{font-size:16px;align-self:center;overscroll-behavior:contain}
+ #chatBox .mc-body{min-height:0;scroll-padding-block:12px}
+}
+@media(max-width:560px),(max-width:960px) and (max-height:500px){
+ #chatBox{inset:0;width:100%;height:100vh;height:100dvh;border-radius:0;border:0;--pad:clamp(14px,5vw,21px);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+}
+@media(max-width:370px){#chatBox .mc-name strong{font-size:23px}#chatBox .mc-name span{font-size:11px}}
 @media(max-height:690px){#chatBox .mc-intro h2{font-size:40px;margin:7px 0 10px}#chatBox .mc-intro{padding:15px 0 5px}#chatBox .mc-symbol svg{width:40px;height:21px}#chatBox .mc-head{padding:11px var(--pad)}#chatBox .mc-options{margin-top:10px}#chatBox .mc-options button{padding:9px 2px}#chatBox .mc-bottom{padding-top:7px;padding-bottom:9px}#chatBox .mc-note{margin-top:5px}}
 @media(max-height:450px){#chatBox .mc-name span,#chatBox .mc-note{display:none}#chatBox .mc-head{padding:5px var(--pad)}#chatBox #chatMicInfo{max-height:25dvh;overflow:auto}}
+/* Some mobile keyboards shrink only the visual viewport. */
+#chatBox[data-keyboard]{top:var(--mc-top);bottom:auto;height:var(--mc-height);padding-bottom:0}
+#chatBox[data-keyboard] .mc-note{display:none}
+#chatBox[data-keyboard] .mc-head{padding-block:6px}
+#chatBox[data-keyboard] .mc-bottom{padding-block:5px}
+#chatBox[data-keyboard] :is(#chatMicInfo,#chatStatus){max-height:calc(var(--mc-height) * .3);overflow:auto;overscroll-behavior:contain}
+/* Put Close beside the composer when landscape typing leaves very little room. */
+#chatBox[data-tight]{grid-template-columns:minmax(0,1fr) 52px;grid-template-rows:minmax(0,1fr) auto}
+#chatBox[data-tight] .mc-head{display:contents}
+#chatBox[data-tight] .mc-name,#chatBox[data-tight] #chatClear{display:none}
+#chatBox[data-tight] #chatClose{grid-area:2/2;align-self:end;margin-bottom:8px}
+#chatBox[data-tight] .mc-body{grid-area:1/1/2/3}
+#chatBox[data-tight] .mc-bottom{grid-area:2/1;padding:4px 8px}
+#chatBox[data-tight] .mc-input{padding:3px}
+#chatBox[data-tight] textarea{max-height:44px}
 @media(prefers-reduced-motion:reduce){#chatBox[open]{animation:none}}
 

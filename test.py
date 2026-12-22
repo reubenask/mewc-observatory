@@ -9,5 +9,5 @@ if __name__ == "__main__":
     if render() != (ROOT / "index.html").read_bytes():
         sys.exit("index.html differs from the source. Run python3 build.py first.")
     print("Verified the build byte for byte.", flush=True)
-    for suite in ("menus.cjs", "run.cjs"):
+    for suite in ("menus.cjs", "run.cjs", "gaze.cjs"):
         subprocess.run(["node", "tests/" + suite], check=True, cwd=ROOT)

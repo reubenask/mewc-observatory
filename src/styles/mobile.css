@@ -1,0 +1,155 @@
+/* Keep the story full bleed, with controls clear of display cutouts. */
+@media screen {
+ :root{
+  --top:env(safe-area-inset-top,0px);
+  --bottom:env(safe-area-inset-bottom,0px);
+  --edge:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  -webkit-text-size-adjust:100%;
+ }
+ #stage.reading #mast{top:var(--top)}
+ #desk{top:calc(var(--mastH) + var(--top));padding-inline:var(--edge)}
+ #deskEnd{padding-bottom:calc(42px + var(--bottom))}
+ footer{bottom:var(--bottom)}
+ #mobileNav{max-height:calc(100dvh - 104px - var(--top) - var(--bottom))}
+}
+@media screen and (max-width:1180px),screen and (pointer:coarse){
+ #mast,footer{left:max(3%,var(--edge));right:max(3%,var(--edge));width:auto}
+ #mast .line{gap:0}
+ #mast .line button{min-width:34px;min-height:40px}
+ #mast .tools{gap:8px}
+ #mast .menuKey,.mobHead button,.close{width:42px;height:42px}
+ #mast .askTop,#advance,#about,.watch{min-height:40px}
+ #advance{min-width:42px;justify-content:center}
+ #topTabs .chapter{min-height:32px}
+ #mobileNav details button,#matches button{min-height:44px}
+ #modal{max-height:calc(94dvh - var(--top) - var(--bottom));max-width:calc(96vw - 2 * var(--edge))}
+ #modal input,#modal select{font-size:16px}
+ #mast #topTabs .chev{min-width:26px;height:42px}
+ .dataLinks .link,.actions .link{display:flex;align-items:center;min-height:32px}
+ .actions .pill,.actions .search{min-height:40px}
+}
+@media (max-aspect-ratio:1/1){
+ #mast{top:max(1%,var(--top));row-gap:1px}
+ #text{top:max(calc(var(--top) + 82px),12dvh,92px)}
+ #lead{bottom:max(11.7%,calc(var(--bottom) + 52px))}
+ #p1 .dataLinks{margin-top:6px}
+ #p2 .actions{flex-wrap:nowrap;gap:8px}
+ #p2 button{min-width:0;overflow-wrap:anywhere}
+ #views>div{width:min(94%,88vw)}
+ #views .row{min-height:44px}
+}
+@media (max-width:380px) and (orientation:portrait){
+ #mast .tools{gap:4px}
+ #lead .actions{gap:10px}
+ #lead .pill,.watch{font-size:12px}
+ #lead .pill{padding-inline:11px}
+ #p2 .actions .pill{padding-inline:8px}
+}
+@media (max-width:310px){
+ #mast .askTop{font-size:0;gap:0}
+ #stage #advance{font-size:0;gap:0}
+ #p0 .actions{gap:6px}
+ #p0 .search{padding-inline:10px}
+ #mobileNav{padding-inline:12px}
+ #mobileNav summary{font-size:23px;gap:6px}
+}
+@media (max-height:735px) and (orientation:portrait){
+ #text{top:max(87px,calc(var(--top) + 80px))}
+ #views>div{width:min(90vw,62dvh)}
+ #views .row{font-size:min(6.6vw,3.25dvh);padding-block:1.4dvh}
+ .actions,.dataLinks{gap:10px}
+ #p1 .dataLinks{margin-top:2px}
+ #legend small{margin-bottom:0}
+}
+@media (max-height:600px) and (orientation:portrait){
+ #art{top:71%;width:min(89vw,45dvh)}
+ #p0 p{font-size:13px}
+ #p3 .badge,#p4 .badge{display:none}
+ #p3 h2,#p4 h2{margin:0 auto 6px}
+ #views .row{font-size:3.1dvh;padding-block:1.15dvh}
+ #text .actions{margin-top:5px}
+ #p0 h1{font-size:min(13vw,7dvh)}
+ #lead .actions{gap:8px}
+ #lead .pill{padding-inline:9px}
+ .watch{gap:4px}.watch svg{width:24px}
+}
+@media (max-height:520px) and (orientation:portrait){
+ #art{width:41dvh;top:70%}
+ #legend{left:50%;width:90vw;transform:translateX(-50%)}
+ #p1 h2{margin:3px 0}
+ #p1 p{font-size:12px}
+ #p1 .actions button{min-height:34px}
+ #p1 .dataLinks .link{min-height:27px}
+ #p0 .actions{gap:6px}
+ #views>div{width:90vw}
+}
+/* Fit the chapter controls on one line when a phone turns sideways. */
+@media (orientation:landscape) and (max-height:650px){
+ #mast{flex-wrap:nowrap;top:var(--top);height:max(44px,11dvh);min-height:0}
+ #mast .brand span{display:none}
+ #topTabs{order:initial;width:auto;font-size:12px}
+ #topTabs .splitTab{flex:none}
+ #mast .tools{flex:none;gap:5px}
+ #mast .askTop{padding:6px 9px;font-size:12px}
+ #lead,#text{left:max(5%,var(--edge))}
+ #text{right:54%}
+ #art{left:71.5%;width:min(50vw,76dvh)}
+ #views{left:50%;width:calc(50vw - var(--edge));translate:-50% 0}
+ #views .row{font-size:min(3.3vw,5.4dvh);padding-block:1.8dvh}
+ #p2 .actions{flex-wrap:nowrap}
+ #p2 button{min-width:0;overflow-wrap:anywhere}
+ #legend small{margin:6px auto 0}
+ .actions,.dataLinks{gap:10px;margin-top:10px}
+}
+@media (orientation:landscape) and (max-height:500px){
+ :root{--mastH:48px}
+ #mast .line button{min-width:30px}
+ #topTabs{font-size:11px}
+ #mast .tools{gap:3px}
+ #text{top:44px;bottom:calc(40px + var(--bottom))}
+ #art,#lead{top:calc(50% - var(--bottom) / 2)}
+ #text p{font-size:clamp(12px,3.5dvh,15px);line-height:1.34}
+ #text .actions button,#text .link{padding-block:6px;min-height:34px;font-size:12px}
+ #text .actions .pill,#text .search{padding-inline:10px;gap:7px}
+ #text .actions,.dataLinks{margin-top:6px;gap:8px}
+ #text .dataLinks{margin-top:0}
+ #text .badge{font-size:9px}
+ #p0 h1{font-size:14dvh;margin:.16em 0}
+ #p1 h2,#p2 h2,#p3 h2,#p4 h2{font-size:9dvh;margin:6px 0}
+ #views .row{font-size:min(3.1vw,5.1dvh);padding-block:1.6dvh}
+ #views .row small{margin-bottom:4px;font-size:10px}
+ .meter{height:8px;margin:8px 0}
+ .compareRow+.compareRow{margin-top:3dvh}
+ #legend small{font-size:10px;margin-top:5px}
+ .key{font-size:12px}
+ footer{height:40px;min-height:40px}
+ #mobileNav{max-height:calc(100dvh - 62px - var(--top) - var(--bottom))}
+ #modal{padding:16px 22px}#modal h2{margin:10px 0;font-size:30px}
+}
+@media (orientation:landscape) and (max-width:640px){
+ #topTabs{gap:7px}
+ #mast .menuKey{width:36px}
+ #mast .askTop{font-size:0;gap:0}
+ #lead .actions{gap:9px}
+ #lead .pill,.watch{font-size:12px}
+ #lead .pill{padding-inline:9px}
+ .watch{gap:5px}
+ #text .badge:before{display:none}
+ #p0 .badge{display:none}
+ #p0 h1{font-size:min(7.3vw,12.5dvh)}
+ #text .dataLinks{gap:10px}
+ #views>div{width:96%}
+}
+@media (orientation:landscape) and (max-height:310px){
+ #p0 .badge{display:none}
+ #p0 h1,#lead h1{font-size:12dvh}
+ #lead h1{margin:0}
+ #lead .actions{margin-top:6px}
+ #p0 .actions{flex-wrap:nowrap}
+ #p0 .actions button{font-size:11px;padding-inline:5px}
+ #legend{top:74%;left:50%;width:43vw;transform:translateX(-50%)}
+ #legend small{max-width:100%;margin:3px auto 0}
+ #legend .key{gap:10px;font-size:11px}
+ #text h2 em{display:inline}
+ #views .row{padding-block:4px}
+}

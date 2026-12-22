@@ -90,6 +90,46 @@
  .od-gap{font-size:15px}
  .od-preview td,.od-preview th{font-size:13px}
 }
+@media screen and (max-width:1180px),screen and (pointer:coarse){
+ .od-wrap select{font-size:16px;min-width:0;scroll-margin-block:24px}
+ .od-card select{width:100%;max-width:320px}
+ .od-overview,.od-controls>*,.od-buttons>*,.od-rank strong{min-width:0;overflow-wrap:anywhere}
+ .od-controls label,.od-profile,.od-source a{min-height:44px}
+ .od-profile,.od-source a{display:inline-flex;align-items:center;padding-block:8px}
+ .od-preview{max-width:100%;overscroll-behavior-x:contain;scroll-padding-top:48px}
+ .od-preview td:first-child{padding-block:0}
+ .od-preview td button{min-height:44px;text-align:left;padding-block:8px}
+ .od-preview td button:focus-visible{outline-offset:-2px}
+ #odAtlas{max-height:none}
+}
+/* Keep the country in view as the remaining data columns pan. */
+@media screen and (max-width:900px){
+ .od-preview th:first-child,.od-preview td:first-child{position:sticky;left:0;background:#211a19;box-shadow:1px 0 var(--od-line);padding-left:8px}
+ .od-preview th:first-child{z-index:2;background:#241e1d}
+ .od-preview td button{width:clamp(92px,30vw,175px);white-space:normal;overflow-wrap:anywhere}
+ .od-preview td,.od-preview th{padding-inline:8px}
+ #desk .od-overview .pageTitle{font-size:clamp(43px,7.4vw,65px)}
+ .od-date{line-height:1.65}
+}
+@media screen and (max-width:620px){
+ /* Two compact horizontal scorecards leave room for full country names. */
+ .od-grid{grid-template-columns:minmax(0,1fr)}
+ .od-card{display:grid;grid-template-columns:42% minmax(0,1fr);gap:0 10px;padding:12px}
+ .od-card select,.od-card .od-lost{grid-column:1/-1;max-width:none}
+ .od-card select{margin-bottom:10px;background-position:right 12px center;padding-right:28px}
+ .od-seats{grid-column:1;grid-row:2/5;align-self:center;margin:0;width:100%}
+ #desk .od-card p{font-size:14px;line-height:1.4}
+ .od-profile{justify-self:center}
+ .od-card .od-lost{margin:12px auto}
+ .od-controls{gap:10px;padding-block:14px}
+ #odCount{flex-basis:100%;padding:0}
+ #odFiles .od-action{flex:1 0 auto;max-width:100%}
+ #desk .od-overview .pageTitle{font-size:clamp(43px,13vw,70px)}
+}
+@media screen and (max-width:420px),screen and (min-width:721px) and (max-width:850px){
+ .od-key{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;font-size:12px}
+ .od-key span{max-width:none}
+}
 @media print{
  .od-buttons,.od-controls,.od-mode,.od-action,.od-profile,.od-card select{display:none!important}
  .od-preview{overflow:visible;max-height:none}.od-preview th{position:static}

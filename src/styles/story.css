@@ -6,7 +6,7 @@ body{margin:0;background:var(--black);color:var(--paper);font:16px Arial,sans-se
 button,input,select,a{font:inherit;color:inherit;background:transparent;border:0;text-decoration:none;padding:0;cursor:pointer}
 a:hover,button:hover{color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}button{touch-action:manipulation}
-#road{height:500svh}#stage{position:sticky;top:0;height:100dvh;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 37% 63% at 71% 47%,#40201660,transparent),linear-gradient(118deg,#110f11,#0c0a0a 58%,#140f0c)}
+#road{height:600vh;height:600svh}#stage{position:sticky;top:0;height:100vh;height:100dvh;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 37% 63% at 71% 47%,#40201660,transparent),linear-gradient(118deg,#110f11,#0c0a0a 58%,#140f0c)}
 #stage:after{position:absolute;inset:0;content:"";pointer-events:none;opacity:.095;background:url("data:image/svg+xml,@@svg:assets/images/grain.svg@@");z-index:5}
 header,nav,.brand,.tools,.line,.pill,.search,.actions,.badge,footer,.pager,.key,.row,.switch{display:flex;align-items:center}
 header,footer{position:absolute;left:4.5%;width:91%;justify-content:space-between;z-index:6}
@@ -18,7 +18,7 @@ nav button{opacity:.75;position:relative;padding:10px 0}
 nav button[aria-current=true]{opacity:1;color:var(--gold)}
 nav button[aria-current=true]:after{content:"";position:absolute;left:calc(50% - 2.5px);bottom:0;width:5px;height:5px;border-radius:50%;background:currentColor}
 .tools{gap:2vw;font-size:13px}.tools .line{gap:9px}.tools [aria-pressed=true]{color:var(--gold)}.tools [aria-pressed=false]{color:#bbb}.tools i{width:1px;height:12px;background:var(--line)}
-.pill,.search{border:1px solid #ffedd04d;gap:10px;padding:12px 18px;border-radius:40px;justify-content:center;font-size:14px;transition:.25s}
+.pill,.search{border:1px solid #ffedd04d;gap:10px;padding:12px 18px;border-radius:40px;justify-content:center;font-size:14px;transition:color .25s,background-color .25s,border-color .25s}
 .pill:hover{border-color:var(--gold)}.pill svg{color:var(--gold);width:16px;height:16px}
 .pill.primary,.search{background:var(--gold);color:#23160f;border-color:transparent;font-weight:600}
 .pill.primary:hover,.search:hover{background:var(--paper);color:#23160f}

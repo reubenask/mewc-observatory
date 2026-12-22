@@ -18,7 +18,7 @@ const mewcChat=(()=>{
    }
    return {keys:[...new Set(matched.sort((a,b)=>a[0]-b[0]).map(a=>a[1]))],rest:norm(text)}
  }
- function initial(){return {k:typeof argNow!=='undefined'&&ids.includes(argNow)?argNow:selected,previous:null,lastKeys:[],year:'2024'}}
+ function initial(){return {k:typeof argNow!=='undefined'&&ids.includes(argNow)?argNow:selected,previous:null,lastKeys:[],year:'2024',evidence:null}}
  function observations(){
    if(typeof surveyYears!=='undefined')return surveyYears
    return {...(typeof pastSnapshots!=='undefined'?pastSnapshots:{}),2024:{date:'2024-12-01',source:ipu,counts:Object.fromEntries(ids.map(k=>[k,value(k)]))}}
@@ -44,8 +44,35 @@ const mewcChat=(()=>{
    const c=nameOf(k),b=nameOf(k==='RW'?'GH':'RW')
    return [L('Women in parliament in '+c+'?',c+' · Quelle part de femmes au parlement ?'),L('Compare '+c+' and '+b,'Comparer '+c+' et '+b),L('Which countries had the highest representation?','Quels pays avaient la plus forte représentation ?'),L('Find election reports for '+c,'Rapports électoraux · '+c)]
  }
+ const greeting=/^(hi|hello|bonjour|salut|hey|help|aide|what can you do|merci|thanks|thank you)( mewc)?$/
+ // Only an unqualified citation request can reuse a previous answer. Keep
+ // country names, dates and measures intact when someone asks for a new source.
+ function sourceTopic(q){
+   const cue=/\b(sources?|citations?|references?|evidence|cite|citer|where did you (?:get|find)|where (?:did|do|does)(?= .+ come from)|d ou (?:vient|viennent|provient|proviennent|tirez vous))\b/g
+   const topic=norm(q.replace(cue,' ').replace(/ come from$/,''))
+   if(topic===q)return q
+   const filler=/\b(what|s|is|are|please|can|could|you|give|me|show|provide|tell|get|find|the|this|that|these|those|your|it|for|of|a|figures?|numbers?|data|answer|quelles?|est|sont|la|le|les|une?|de|du|des|ce|ces|cette|pour|chiffres?|reponse|donnees?|voir|afficher|merci|svp|s il vous plait)\b/g
+   if(!norm(topic.replace(filler,' ')))return ''
+   return topic.replace(/^(?:(?:what is|what s|what are|please|show|quelle est|quelles sont|voir|the|for|of|on|la|le|les|de|des|du|pour|sur) )+/,'')
+ }
  function query(s,state){
-   const q=norm(s), {keys,rest}=countrySearch(q),years=q.match(/\b(?:19|20)\d\d\b/g)||[]
+   const q=norm(s),topic=sourceTopic(q)
+   if(!topic&&q){
+     const prior=state.evidence
+     if(!prior)return {message:L('Which figure or report would you like a source for?','Pour quel chiffre ou rapport souhaitez-vous une source ?'),links:[],rows:[],next:suggestions(state.k).slice(0,2)}
+     // Rebuild the same dated answer in the current language, without
+     // changing the live conversation or chaining earlier citations.
+     const cited=lookup(prior.topic,{...prior.context})
+     const links=cited.links.map(([label,url])=>[url===gh?L('MEWC · Ghana election report','MEWC · Rapport électoral du Ghana'):label,url])
+     return {...cited,links,next:[]}
+   }
+   const {evidence,...context}=state
+   const result=lookup(topic,state)
+   if(!greeting.test(q))state.evidence=result.links.length?{topic,context}:null
+   return result
+ }
+ function lookup(q,state){
+   const {keys,rest}=countrySearch(q),years=q.match(/\b(?:19|20)\d\d\b/g)||[]
    const k=keys[0]||state.k
    const records=typeof archiveData!=='undefined'?archiveData.reports||[]:[]
    const obs=observations(),yearsAvailable=Object.keys(obs).sort(),base=years[0]||state.year||'2024'
@@ -68,28 +95,33 @@ const mewcChat=(()=>{
    const seats=/\b(wom[ae]n|parliament\w*|parlement\w*|legislature|mp[s]?|seat[s]?|share|percent\w*|depute\w*|femmes?|sieges?|representation|proportion|pourcentage|chambre|chamber|seats?|how many|combien|figure[s]?|stat[s]?)\b/.test(q)
    const unknown=()=>answer(L('I couldn’t find a supported answer in this offline collection. I can look up a country’s parliamentary figures or find election reports by year.','Cette collection hors ligne ne permet pas de répondre. Je peux chercher la part des femmes au parlement ou des rapports électoraux par année.'),{next:suggestions(k).slice(0,2)})
    const dated=()=>answer(L('I can’t verify that date. This collection has '+yearsAvailable.length+' dated parliamentary snapshots. For '+year+', the available date is '+date()+'.','Je ne peux pas confirmer cette date. Je dispose de '+yearsAvailable.length+' relevés parlementaires datés. Pour '+year+', la date disponible est le '+date()+'.'),{links:[ipuSrc],timeline:k,next:[nameOf(k)+' · '+year]})
-   if(/^(hi|hello|bonjour|salut|hey|help|aide|what can you do|merci|thanks|thank you)( mewc)?$/.test(q))return answer(L('I can compare countries, check parliamentary seats and help you find election reports. Which country interests you?','Je peux comparer les pays, vérifier les sièges parlementaires et trouver des rapports électoraux. Quel pays vous intéresse ?'),{next:suggestions(k).slice(0,2)})
+   if(greeting.test(q))return answer(L('I can compare countries, check parliamentary seats and help you find election reports. Which country interests you?','Je peux comparer les pays, vérifier les sièges parlementaires et trouver des rapports électoraux. Quel pays vous intéresse ?'),{next:suggestions(k).slice(0,2)})
    if(!keys.length&&/\bcongo\b/.test(q))return answer(L('Which Congo did you mean?','De quel Congo s’agit-il ?'),{next:[nameOf('CG'),nameOf('CD')]})
    if(keys.length&&k!==state.k){state.previous=state.k;state.k=k}
    if(!comparison&&/\b(reports?|archives?|publications?|rapports?|documents?|articles?)\b/.test(q)&&(!seats||/^(find|show|browse|search|list|trouver|chercher|voir|consulter)\b/.test(q)))return archive(keys[0]||((!years.length||/\b(its|their|that country|ce pays|ses)\b/.test(q))?state.k:null),years[0])
-   if(/\b(source[s]?|citation[s]?|reference[s]?|where did|evidence|where does)\b/.test(q)&&!current&&!post&&obs[base])return answer(L('The figures use filled seats in the lower or only chamber on '+date()+'. Shares are calculated directly from counts and rounded once.','Les chiffres portent sur les sièges pourvus de la chambre basse ou unique au '+date()+'. Les pourcentages sont calculés à partir des effectifs puis arrondis une fois.'),{links:is2024&&(k==='GH'||state.lastKeys.includes('GH'))?[ipuSrc,ghanaSrc]:[ipuSrc]})
    if(years.length>1||/\b(trend\w*|histoire|historique|evolution|tendance\w*|timeline|over time|au fil du temps|progression|progress)\b/.test(q)){
      return answer(L('The country timeline shows each dated count separately. Follow the dates and source links to compare years.','La chronologie du pays affiche chaque relevé séparément. Consultez les dates et les sources pour comparer les années.'),{timeline:k})
    }
    if(current||!obs[base]||/\b(yesterday|hier|last year|this year|projection\w*|demain|tomorrow|cette annee)\b/.test(rest))return dated()
-   if(mismatchedDate(rest,stamp)&&!(is2024&&k==='GH'&&/\b(elections?|scrutin|candidat\w*)\b/.test(rest)&&/\b(7|23|07)\b/.test(rest)))return dated()
+   if(mismatchedDate(rest,stamp)){
+     const election=post||/\b(elections?|scrutin|candidat\w*|registered voters|electrices inscrites)\b/.test(rest)
+     const onPollingDay=election&&!mismatchedDate(rest,'2024-12-07')
+     const atCutoff=post&&!mismatchedDate(rest,'2024-12-23')
+     if(!is2024||k!=='GH'||keys.length>1||!(onPollingDay||atCutoff))return dated()
+   }
    if(years[0])state.year=year
    if(/\b(which candidates|who was elected|who won|names|noms|quels candidats|quelles candidates)\b/.test(q))return unknown()
    const evidence=localNotes(q,keys,year,k)
    if(evidence)return answer(evidence.message,evidence)
    if(/\b(upper|gender pay|girls|girl|filles?|weather|rain|meteo|grocery|sector|transport|hours?|prices?|barriers?|vaccin\w*|conflict\w*|senat\w*|presiden\w*|cabinet|minister\w*|ministre\w*|population|votes?|voters?|votants?|fund\w*|finance\w*|sports?|why|pourquoi|education|technology|health|literacy|city|town|capital|flag|econom\w*|gdp|pib|population|income|salary|salaire|parties|political party|partis?)\b/.test(rest))return unknown()
    if(is2024&&k==='GH'&&keys.length<2&&!seats&&/\b(when|date|quand|quel jour)\b/.test(q)&&/\b(elections?|scrutin)\b/.test(q))return answer(L('Ghana held its presidential and parliamentary elections on 7 December 2024.','Les élections présidentielle et législatives ont eu lieu le 7 décembre 2024 au Ghana.'),{links:[ghanaSrc],profile:k})
-   if(!post&&is2024&&k==='GH'&&keys.length<2&&/\b(candidates?|candidats?)\b/.test(q))return answer(L('In Ghana’s 7 December 2024 parliamentary election, 119 of 801 candidates were women. This figure covers parliamentary candidacies.','Au scrutin législatif ghanéen du 7 décembre 2024, 119 des 801 candidatures étaient féminines. Ce chiffre porte sur les candidatures.'),{links:[ghanaSrc],profile:k})
-   if(is2024&&post&&k==='GH'&&keys.length<2&&(seats||/\b(elections?|scrutin|results?|resultats?|after|apres)\b/.test(q)))return answer(L('Ghana’s incoming parliament had 276 seats. As of 23 December 2024, MEWC was awaiting the official list of members. This report can’t confirm how many women won seats.','Le nouveau Parlement du Ghana comptait 276 sièges. Le 23 décembre 2024, MEWC attendait encore la liste officielle des membres. Le rapport ne confirme pas le nombre de femmes élues.'),{links:[ghanaSrc],next:[L('And before the election?','Et avant les élections ?')],profile:k})
+   if(!post&&is2024&&k==='GH'&&keys.length<2&&/\b(candidates?|candidats?|candidatures?)\b/.test(q))return answer(L('In Ghana’s 7 December 2024 parliamentary election, 119 of 801 candidates were women. This figure covers parliamentary candidacies.','Au scrutin législatif ghanéen du 7 décembre 2024, 119 des 801 candidatures étaient féminines. Ce chiffre porte sur les candidatures.'),{links:[ghanaSrc],profile:k})
+   if(is2024&&post&&k==='GH'&&keys.length<2&&(seats||/\b(elections?|scrutin|results?|resultats?|after|apres|elected|elu\w*)\b/.test(q)))return answer(L('Ghana’s incoming parliament had 276 seats. As of 23 December 2024, MEWC was awaiting the official list of members. This report can’t confirm how many women won seats.','Le nouveau Parlement du Ghana comptait 276 sièges. Le 23 décembre 2024, MEWC attendait encore la liste officielle des membres. Le rapport ne confirme pas le nombre de femmes élues.'),{links:[ghanaSrc],next:[L('And before the election?','Et avant les élections ?')],profile:k})
    if(post||/\b(candidat\w*|electors?|turnout)\b/.test(q))return dated()
    if(/\b(africa|afrique|world|monde|regional|region)\b/.test(rest)&&!rank&&!keys.length)return answer(L('On '+date()+', I have counts for '+ids.filter(value).length+' of the '+ids.length+' profiles. Missing counts limit continental comparisons.','Au '+date()+', je dispose de chiffres pour '+ids.filter(value).length+' des '+ids.length+' profils. Les données manquantes limitent les comparaisons continentales.'),{links:[ipuSrc],next:[suggestions(k)[2]]})
    const followYear=years.length===1&&/^(and |et |en |what about |how about |in |pour |au |for |le )*(?:19|20)\d\d$/.test(q)
-   if(!keys.length&&!comparison&&!rank&&!followYear&&!/^(and |what about |how about |et |avant |before )?(the |les |la )?(elections?|scrutin|before( the elections?)?|avant( les elections?)?|how many|combien|its share|what percentage|percentage|share|what percent|pourcentage|proportion|what about it|what about them|what about that|women in parliament|femmes au parlement|parliament|parlement|how many seats|how many women|seats|sieges|1 december 2024|2024)$/.test(q))return unknown()
+   const beforeSeats=seats&&/\b(pre election|before (the )?(elections?|vote|ballot)|avant (le |les |l )?(elections?|scrutin|vote)|parlement sortant|outgoing parliament)\b/.test(q)
+   if(!keys.length&&!comparison&&!rank&&!followYear&&!beforeSeats&&!/^(and |what about |how about |et |avant |before )?(the |les |la )?(elections?|scrutin|before( the elections?)?|avant( les elections?)?|how many|combien|its share|what percentage|percentage|share|what percent|pourcentage|proportion|what about it|what about them|what about that|women in parliament|femmes au parlement|parliament|parlement|how many seats|how many women|seats|sieges|1 december 2024|2024)$/.test(q))return unknown()
    if(keys.length===1&&!seats&&!comparison&&!rank&&rest){
      const residual=rest.replace(/\b(the|what|how|is|that|this|about|et|and|of|tell|me|show|in|for|what|vs|do|dans|au|auquel|de|en|pour|du|nous|voir|parle|moi|la|des|le|l|les|before|avant|pre|elections?|scrutin|(?:19|20)\d\d|data|figures?|stats?|chiffres?|donnees|december|decembre|1|1er|did|it|fare|please|qu|est|il|qu'en|parliamentary)\b/g,'').trim()
      if(residual)return unknown()
@@ -231,6 +263,23 @@ const mewcChat=(()=>{
    input.style.height='auto'
    input.style.height=Math.min(100,input.scrollHeight)+'px'
  }
+ function fitViewport(){
+   if(!box.open)return
+   const v=window.visualViewport
+   // Keep pinch zoom native. A keyboard can pan Safari as well as shrink its view.
+   const keyboard=!!v&&Math.abs(v.scale-1)<.01&&innerHeight-v.height>80
+   box.toggleAttribute('data-keyboard',keyboard)
+   box.toggleAttribute('data-tight',(keyboard?v.height:innerHeight)<250)
+   if(keyboard){
+     box.style.setProperty('--mc-top',Math.max(0,v.offsetTop)+'px')
+     box.style.setProperty('--mc-height',Math.floor(v.height)+'px')
+   }
+ }
+ function resumeChat(){
+   // Selecting a suggestion or sending a question should leave the answer visible.
+   const target=matchMedia('(pointer:fine) and (min-width:961px)').matches?input:log
+   target.focus({preventScroll:true})
+ }
  function reply(q){
    q=q.trim().slice(0,500)
    if(!q)return
@@ -240,7 +289,7 @@ const mewcChat=(()=>{
    const turn=drawAnswer(q,query(q,session))
    chatHistory.push({q,prev})
    if(chatHistory.length>60){chatHistory.shift();log.firstElementChild.remove()}
-   input.value='';draft='';update();input.focus({preventScroll:true})
+   input.value='';draft='';update();resumeChat()
    log.scrollTop+=Math.min(turn.getBoundingClientRect().top-log.getBoundingClientRect().top-14,log.scrollHeight-log.clientHeight-log.scrollTop)
    $('chatClear').hidden=false
  }
@@ -274,6 +323,9 @@ const mewcChat=(()=>{
    })
    box.onclose=()=>{
      if(box.open)return
+     window.visualViewport?.removeEventListener('resize',fitViewport)
+     window.visualViewport?.removeEventListener('scroll',fitViewport)
+     window.removeEventListener('resize',fitViewport)
      stopSpeech();stopMic();draft=input.value
      if(focusBack?.isConnected)focusBack.focus({preventScroll:true})
      focusBack=null
@@ -300,19 +352,23 @@ const mewcChat=(()=>{
        <div id="chatStatus" role="status" hidden></div>
        <form class="mc-input">
          <button id="chatMic" type="button" title="${mic}" aria-label="${mic}" aria-pressed="false">${icon('M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8')}</button>
-         <textarea rows="1" autocapitalize="sentences" maxlength="500" aria-label="${L('Your question','Votre question')}" placeholder="${L('Ask about the data…','Votre question…')}"></textarea>
+         <textarea rows="1" enterkeyhint="send" autocapitalize="sentences" maxlength="500" aria-label="${L('Your question','Votre question')}" placeholder="${L('Ask about the data…','Votre question…')}"></textarea>
          <button id="chatSend" type="submit" aria-label="${submit}" title="${submit}" disabled>${icon('M12 20V4M5 11l7-7 7 7')}</button>
        </form>
        <div class="mc-note">${L('Local lookup · Check linked sources','Recherche locale · Vérifiez les sources')}</div>
      </div>`
    log=box.querySelector('.mc-body');input=box.querySelector('textarea');send=$('chatSend')
-   $('chatClear').onclick=()=>{reset();input.focus()}
+   $('chatClear').onclick=()=>{reset();resumeChat()}
    $('chatClose').onclick=()=>box.close()
    $('chatMic').onclick=dictate
    box.querySelector('form').onsubmit=e=>{e.preventDefault();reply(input.value)}
    input.oninput=update
    input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();reply(input.value)}}
    box.showModal()
+   fitViewport()
+   window.visualViewport?.addEventListener('resize',fitViewport)
+   window.visualViewport?.addEventListener('scroll',fitViewport)
+   window.addEventListener('resize',fitViewport)
    const oldDraft=draft
    if(chatHistory.length){
      for(const {q,prev} of chatHistory)drawAnswer(q,query(q,{...prev}))
@@ -320,7 +376,7 @@ const mewcChat=(()=>{
    }else reset()
    input.value=oldDraft;update()
    if(typeof seed==='string'&&seed.trim()){session=initial();reply(seed)}
-   else if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true})
+   else if(matchMedia('(pointer:fine) and (min-width:961px)').matches)input.focus({preventScroll:true})
    else $('chatClose').focus({preventScroll:true})
    window.speechSynthesis?.getVoices()
  }

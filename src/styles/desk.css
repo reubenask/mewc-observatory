@@ -169,4 +169,49 @@ body.reading{overflow:hidden}
 @media(min-width:901px) and (max-width:987px){#mast .tools{gap:10px}#mast .brand svg{width:30px}#mast{gap:9px}#topTabs{gap:8px}}
 @media(max-width:540px){#mast .askTop{padding:8px 10px}#mast .askTop svg{width:18px}}
 @media(max-width:380px){#mast .brand span{display:none}}
+/* Keep long labels inside the content column. Only the chapter links and
+   tabular data should pan horizontally on small screens. */
+@media screen and (max-width:1180px),screen and (pointer:coarse){
+ .tabWrap,#deskEnd,#pageContent{max-width:100%}
+ .deskLinks{min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+ .deskLinks button,.exitPage{flex:none;min-width:44px;min-height:44px}
+ .deskLinks button{scroll-margin-inline:12px}
+ .findBar select,.findBar input,.selectText select{font-size:16px;max-width:100%;scroll-margin-block:24px}
+ .countryFocus>*,.focusNote>*,.spread>*,.softRow>*,.reportItem>*,.profileTop>*,.directory button span:first-child{min-width:0;overflow-wrap:anywhere}
+ .deskActions,.deskActions>*,.bookHead>*,.bookMeta>*{max-width:100%}
+ .deskActions{row-gap:8px}
+ .deskActions .pill,.archiveSteps button,.annualShelf a,.sourceTable summary,#deskEnd button{min-height:44px}
+ .moreLink{display:inline-block;padding-block:11.5px;min-height:44px}
+ .moreLink,.reportTitle,.directory button,.sourceTable summary{overflow-wrap:anywhere}
+ .reportTitle{min-height:44px;display:flex;align-items:center}
+ .softRow .moreLink,.spread .moreLink,.focusNote .moreLink{margin-top:4px}
+ .sourceLine{flex-wrap:wrap;gap:0 10px;padding-block:6px}
+ .annualShelf a{line-height:20px}
+ #deskEnd>div,.bookMeta,.bookHead{row-gap:6px}
+}
+@media screen and (max-width:660px){
+ .tabWrap{gap:6px}
+ .deskLinks{gap:18px}
+ .profileTop .selectText,.deskActions .selectText{width:100%}
+ .bookMeta{align-items:center}
+ .trendBars{gap:0}
+ .trendCol{height:44px;padding-right:60px}
+ .trendCol span,.trendCol small{font-size:13px}
+ .archiveSteps{gap:6px;font-size:14px}
+ .archiveSteps button{padding-inline:6px}
+ .reportItem{padding-block:15px;gap:5px 12px;grid-template-columns:52px minmax(0,1fr)}
+ .reportItem .moreLink{justify-self:start}
+ .reportItem .rYear{align-self:start}
+ .findBar{gap:12px}
+ #deskEnd{flex-wrap:wrap;gap:2px 14px}
+}
+@media screen and (max-width:480px){
+ .findBar.narrowBar{grid-template-columns:1fr}
+ .bookMeta #bookTotal{width:100%}
+}
+@media screen and (max-width:390px){
+ .findBar{grid-template-columns:1fr}
+ .sourceLine{display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+ .sourceLine a{grid-column:2;grid-row:1/3}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

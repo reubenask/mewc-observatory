@@ -10,7 +10,7 @@ body{margin:0;background:var(--black);color:var(--paper);font:16px Arial,sans-se
 button,input,select,a{font:inherit;color:inherit;background:transparent;border:0;text-decoration:none;padding:0;cursor:pointer}
 a:hover,button:hover{color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}button{touch-action:manipulation}
-#road{height:500svh}#stage{position:sticky;top:0;height:100dvh;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 37% 63% at 71% 47%,#40201660,transparent),linear-gradient(118deg,#110f11,#0c0a0a 58%,#140f0c)}
+#road{height:600vh;height:600svh}#stage{position:sticky;top:0;height:100vh;height:100dvh;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 37% 63% at 71% 47%,#40201660,transparent),linear-gradient(118deg,#110f11,#0c0a0a 58%,#140f0c)}
 #stage:after{position:absolute;inset:0;content:"";pointer-events:none;opacity:.095;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0H150V150H0z'/%3E%3C/svg%3E");z-index:5}
 header,nav,.brand,.tools,.line,.pill,.search,.actions,.badge,footer,.pager,.key,.row,.switch{display:flex;align-items:center}
 header,footer{position:absolute;left:4.5%;width:91%;justify-content:space-between;z-index:6}
@@ -22,7 +22,7 @@ nav button{opacity:.75;position:relative;padding:10px 0}
 nav button[aria-current=true]{opacity:1;color:var(--gold)}
 nav button[aria-current=true]:after{content:"";position:absolute;left:calc(50% - 2.5px);bottom:0;width:5px;height:5px;border-radius:50%;background:currentColor}
 .tools{gap:2vw;font-size:13px}.tools .line{gap:9px}.tools [aria-pressed=true]{color:var(--gold)}.tools [aria-pressed=false]{color:#bbb}.tools i{width:1px;height:12px;background:var(--line)}
-.pill,.search{border:1px solid #ffedd04d;gap:10px;padding:12px 18px;border-radius:40px;justify-content:center;font-size:14px;transition:.25s}
+.pill,.search{border:1px solid #ffedd04d;gap:10px;padding:12px 18px;border-radius:40px;justify-content:center;font-size:14px;transition:color .25s,background-color .25s,border-color .25s}
 .pill:hover{border-color:var(--gold)}.pill svg{color:var(--gold);width:16px;height:16px}
 .pill.primary,.search{background:var(--gold);color:#23160f;border-color:transparent;font-weight:600}
 .pill.primary:hover,.search:hover{background:var(--paper);color:#23160f}
@@ -113,7 +113,6 @@ footer{height:7%;min-height:40px;font-size:9px;letter-spacing:.06em}.pager{gap:7
 }
 @media(max-height:735px) and (orientation:portrait){#art{width:min(89vw,49dvh);top:68%}#text{top:87px}.badge{font-size:9px}.pill,.search{padding:8px 11px}.actions,.dataLinks{margin-top:8px}.tools .pill{padding:7px 10px}#p1 .dataLinks{margin-top:8px}#legend small{font-size:10px}#p0 .badge{display:none}#p1 h2,#p2 h2{margin:6px 0}#p1 p,#p2 p,#p3 p,#p4 p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*:before{transition:none!important;animation:none!important}}
-#road{height:600svh}
 #intro{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 70% 90% at 73% 48%,#48190f 0%,#200f0a 55%,#0f0c0c 93%)}
 #portraitWrap{position:absolute;inset:0;z-index:-1;pointer-events:none}
 #portraitVisual{width:clamp(59vw,104dvh,81vw);aspect-ratio:1;position:absolute;left:72%;top:46%;transform:translate(-50%,-46%);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 93%,transparent)}
@@ -130,6 +129,7 @@ footer{height:7%;min-height:40px;font-size:9px;letter-spacing:.06em}.pager{gap:7
 .watch svg{width:32px;height:32px}
 #still{display:inline-flex;align-items:center;justify-content:center;min-height:38px;gap:9px}
 #still span{font-size:15px}
+#intro{touch-action:pan-y pinch-zoom}
 #intro[aria-hidden=true]{pointer-events:none}
 @media(min-aspect-ratio:17/9){#portraitVisual{width:62vw;top:50%;transform:translate(-50%,-44%)}}
 @media(min-aspect-ratio:12/5){#portraitVisual{width:142dvh;left:72%;mask-image:linear-gradient(90deg,transparent,#000 19%,#000 81%,transparent)}}
@@ -335,6 +335,51 @@ body.reading{overflow:hidden}
 @media(min-width:901px) and (max-width:987px){#mast .tools{gap:10px}#mast .brand svg{width:30px}#mast{gap:9px}#topTabs{gap:8px}}
 @media(max-width:540px){#mast .askTop{padding:8px 10px}#mast .askTop svg{width:18px}}
 @media(max-width:380px){#mast .brand span{display:none}}
+/* Keep long labels inside the content column. Only the chapter links and
+   tabular data should pan horizontally on small screens. */
+@media screen and (max-width:1180px),screen and (pointer:coarse){
+ .tabWrap,#deskEnd,#pageContent{max-width:100%}
+ .deskLinks{min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+ .deskLinks button,.exitPage{flex:none;min-width:44px;min-height:44px}
+ .deskLinks button{scroll-margin-inline:12px}
+ .findBar select,.findBar input,.selectText select{font-size:16px;max-width:100%;scroll-margin-block:24px}
+ .countryFocus>*,.focusNote>*,.spread>*,.softRow>*,.reportItem>*,.profileTop>*,.directory button span:first-child{min-width:0;overflow-wrap:anywhere}
+ .deskActions,.deskActions>*,.bookHead>*,.bookMeta>*{max-width:100%}
+ .deskActions{row-gap:8px}
+ .deskActions .pill,.archiveSteps button,.annualShelf a,.sourceTable summary,#deskEnd button{min-height:44px}
+ .moreLink{display:inline-block;padding-block:11.5px;min-height:44px}
+ .moreLink,.reportTitle,.directory button,.sourceTable summary{overflow-wrap:anywhere}
+ .reportTitle{min-height:44px;display:flex;align-items:center}
+ .softRow .moreLink,.spread .moreLink,.focusNote .moreLink{margin-top:4px}
+ .sourceLine{flex-wrap:wrap;gap:0 10px;padding-block:6px}
+ .annualShelf a{line-height:20px}
+ #deskEnd>div,.bookMeta,.bookHead{row-gap:6px}
+}
+@media screen and (max-width:660px){
+ .tabWrap{gap:6px}
+ .deskLinks{gap:18px}
+ .profileTop .selectText,.deskActions .selectText{width:100%}
+ .bookMeta{align-items:center}
+ .trendBars{gap:0}
+ .trendCol{height:44px;padding-right:60px}
+ .trendCol span,.trendCol small{font-size:13px}
+ .archiveSteps{gap:6px;font-size:14px}
+ .archiveSteps button{padding-inline:6px}
+ .reportItem{padding-block:15px;gap:5px 12px;grid-template-columns:52px minmax(0,1fr)}
+ .reportItem .moreLink{justify-self:start}
+ .reportItem .rYear{align-self:start}
+ .findBar{gap:12px}
+ #deskEnd{flex-wrap:wrap;gap:2px 14px}
+}
+@media screen and (max-width:480px){
+ .findBar.narrowBar{grid-template-columns:1fr}
+ .bookMeta #bookTotal{width:100%}
+}
+@media screen and (max-width:390px){
+ .findBar{grid-template-columns:1fr}
+ .sourceLine{display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+ .sourceLine a{grid-column:2;grid-row:1/3}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .od-wrap{--od-line:#fbddba38;--od-muted:#bcafa8;--od-glow:#6b352231;font:16px/1.5 Arial,sans-serif;max-width:100%;font-variant-numeric:tabular-nums}
@@ -429,6 +474,46 @@ body.reading{overflow:hidden}
  .od-gap{font-size:15px}
  .od-preview td,.od-preview th{font-size:13px}
 }
+@media screen and (max-width:1180px),screen and (pointer:coarse){
+ .od-wrap select{font-size:16px;min-width:0;scroll-margin-block:24px}
+ .od-card select{width:100%;max-width:320px}
+ .od-overview,.od-controls>*,.od-buttons>*,.od-rank strong{min-width:0;overflow-wrap:anywhere}
+ .od-controls label,.od-profile,.od-source a{min-height:44px}
+ .od-profile,.od-source a{display:inline-flex;align-items:center;padding-block:8px}
+ .od-preview{max-width:100%;overscroll-behavior-x:contain;scroll-padding-top:48px}
+ .od-preview td:first-child{padding-block:0}
+ .od-preview td button{min-height:44px;text-align:left;padding-block:8px}
+ .od-preview td button:focus-visible{outline-offset:-2px}
+ #odAtlas{max-height:none}
+}
+/* Keep the country in view as the remaining data columns pan. */
+@media screen and (max-width:900px){
+ .od-preview th:first-child,.od-preview td:first-child{position:sticky;left:0;background:#211a19;box-shadow:1px 0 var(--od-line);padding-left:8px}
+ .od-preview th:first-child{z-index:2;background:#241e1d}
+ .od-preview td button{width:clamp(92px,30vw,175px);white-space:normal;overflow-wrap:anywhere}
+ .od-preview td,.od-preview th{padding-inline:8px}
+ #desk .od-overview .pageTitle{font-size:clamp(43px,7.4vw,65px)}
+ .od-date{line-height:1.65}
+}
+@media screen and (max-width:620px){
+ /* Two compact horizontal scorecards leave room for full country names. */
+ .od-grid{grid-template-columns:minmax(0,1fr)}
+ .od-card{display:grid;grid-template-columns:42% minmax(0,1fr);gap:0 10px;padding:12px}
+ .od-card select,.od-card .od-lost{grid-column:1/-1;max-width:none}
+ .od-card select{margin-bottom:10px;background-position:right 12px center;padding-right:28px}
+ .od-seats{grid-column:1;grid-row:2/5;align-self:center;margin:0;width:100%}
+ #desk .od-card p{font-size:14px;line-height:1.4}
+ .od-profile{justify-self:center}
+ .od-card .od-lost{margin:12px auto}
+ .od-controls{gap:10px;padding-block:14px}
+ #odCount{flex-basis:100%;padding:0}
+ #odFiles .od-action{flex:1 0 auto;max-width:100%}
+ #desk .od-overview .pageTitle{font-size:clamp(43px,13vw,70px)}
+}
+@media screen and (max-width:420px),screen and (min-width:721px) and (max-width:850px){
+ .od-key{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;font-size:12px}
+ .od-key span{max-width:none}
+}
 @media print{
  .od-buttons,.od-controls,.od-mode,.od-action,.od-profile,.od-card select{display:none!important}
  .od-preview{overflow:visible;max-height:none}.od-preview th{position:static}
@@ -439,7 +524,7 @@ body.reading{overflow:hidden}
 }
 
 #chatBox{position:fixed;inset:auto max(18px,2.1vw) max(16px,3dvh) auto;margin:0;padding:0;overflow:hidden;border:1px solid #ebcd9d45;border-radius:24px;width:min(456px,94vw);height:min(775px,94dvh);max-height:none;max-width:none;color:var(--paper);background:radial-gradient(ellipse 100% 65% at 90% 2%,#34201866,transparent),#151112;box-shadow:0 15px 80px #0008;font:15px/1.5 Arial,sans-serif;--pad:25px}
-#chatBox[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:mc-appear .23s ease-out}
+#chatBox[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;animation:mc-appear .23s ease-out}
 @keyframes mc-appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #chatBox::backdrop{background:#0806086b;backdrop-filter:blur(2px)}
 #chatBox button,#chatBox a{font:inherit;text-align:left;display:inline-flex;align-items:center;justify-content:center;min-height:37px;gap:7px;line-height:1.35;color:inherit}
@@ -495,11 +580,193 @@ body.reading{overflow:hidden}
 #chatBox #chatStatus,#chatBox #chatMicInfo{color:var(--soft);font-size:13px;padding:0 10px 10px}
 #chatBox #chatMicInfo .mc-controls{margin:8px 0 0}
 #chatBox #chatAllow{color:var(--gold)}
-@media(max-width:560px){#chatBox{inset:0;width:100%;height:100dvh;border-radius:0;border:0;--pad:21px;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
+@media(pointer:coarse),(max-width:960px){
+ #chatBox{right:max(18px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+ #chatBox .mc-head button,#chatBox .mc-input button{height:44px;width:44px}
+ #chatBox .mc-controls button,#chatBox .mc-options button{min-height:44px}
+ #chatBox .mc-links a{min-height:40px;padding:11px 0;max-width:100%}
+ #chatBox textarea{font-size:16px;align-self:center;overscroll-behavior:contain}
+ #chatBox .mc-body{min-height:0;scroll-padding-block:12px}
+}
+@media(max-width:560px),(max-width:960px) and (max-height:500px){
+ #chatBox{inset:0;width:100%;height:100vh;height:100dvh;border-radius:0;border:0;--pad:clamp(14px,5vw,21px);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+}
+@media(max-width:370px){#chatBox .mc-name strong{font-size:23px}#chatBox .mc-name span{font-size:11px}}
 @media(max-height:690px){#chatBox .mc-intro h2{font-size:40px;margin:7px 0 10px}#chatBox .mc-intro{padding:15px 0 5px}#chatBox .mc-symbol svg{width:40px;height:21px}#chatBox .mc-head{padding:11px var(--pad)}#chatBox .mc-options{margin-top:10px}#chatBox .mc-options button{padding:9px 2px}#chatBox .mc-bottom{padding-top:7px;padding-bottom:9px}#chatBox .mc-note{margin-top:5px}}
 @media(max-height:450px){#chatBox .mc-name span,#chatBox .mc-note{display:none}#chatBox .mc-head{padding:5px var(--pad)}#chatBox #chatMicInfo{max-height:25dvh;overflow:auto}}
+/* Some mobile keyboards shrink only the visual viewport. */
+#chatBox[data-keyboard]{top:var(--mc-top);bottom:auto;height:var(--mc-height);padding-bottom:0}
+#chatBox[data-keyboard] .mc-note{display:none}
+#chatBox[data-keyboard] .mc-head{padding-block:6px}
+#chatBox[data-keyboard] .mc-bottom{padding-block:5px}
+#chatBox[data-keyboard] :is(#chatMicInfo,#chatStatus){max-height:calc(var(--mc-height) * .3);overflow:auto;overscroll-behavior:contain}
+/* Put Close beside the composer when landscape typing leaves very little room. */
+#chatBox[data-tight]{grid-template-columns:minmax(0,1fr) 52px;grid-template-rows:minmax(0,1fr) auto}
+#chatBox[data-tight] .mc-head{display:contents}
+#chatBox[data-tight] .mc-name,#chatBox[data-tight] #chatClear{display:none}
+#chatBox[data-tight] #chatClose{grid-area:2/2;align-self:end;margin-bottom:8px}
+#chatBox[data-tight] .mc-body{grid-area:1/1/2/3}
+#chatBox[data-tight] .mc-bottom{grid-area:2/1;padding:4px 8px}
+#chatBox[data-tight] .mc-input{padding:3px}
+#chatBox[data-tight] textarea{max-height:44px}
 @media(prefers-reduced-motion:reduce){#chatBox[open]{animation:none}}
 
+
+/* Keep the story full bleed, with controls clear of display cutouts. */
+@media screen {
+ :root{
+  --top:env(safe-area-inset-top,0px);
+  --bottom:env(safe-area-inset-bottom,0px);
+  --edge:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  -webkit-text-size-adjust:100%;
+ }
+ #stage.reading #mast{top:var(--top)}
+ #desk{top:calc(var(--mastH) + var(--top));padding-inline:var(--edge)}
+ #deskEnd{padding-bottom:calc(42px + var(--bottom))}
+ footer{bottom:var(--bottom)}
+ #mobileNav{max-height:calc(100dvh - 104px - var(--top) - var(--bottom))}
+}
+@media screen and (max-width:1180px),screen and (pointer:coarse){
+ #mast,footer{left:max(3%,var(--edge));right:max(3%,var(--edge));width:auto}
+ #mast .line{gap:0}
+ #mast .line button{min-width:34px;min-height:40px}
+ #mast .tools{gap:8px}
+ #mast .menuKey,.mobHead button,.close{width:42px;height:42px}
+ #mast .askTop,#advance,#about,.watch{min-height:40px}
+ #advance{min-width:42px;justify-content:center}
+ #topTabs .chapter{min-height:32px}
+ #mobileNav details button,#matches button{min-height:44px}
+ #modal{max-height:calc(94dvh - var(--top) - var(--bottom));max-width:calc(96vw - 2 * var(--edge))}
+ #modal input,#modal select{font-size:16px}
+ #mast #topTabs .chev{min-width:26px;height:42px}
+ .dataLinks .link,.actions .link{display:flex;align-items:center;min-height:32px}
+ .actions .pill,.actions .search{min-height:40px}
+}
+@media (max-aspect-ratio:1/1){
+ #mast{top:max(1%,var(--top));row-gap:1px}
+ #text{top:max(calc(var(--top) + 82px),12dvh,92px)}
+ #lead{bottom:max(11.7%,calc(var(--bottom) + 52px))}
+ #p1 .dataLinks{margin-top:6px}
+ #p2 .actions{flex-wrap:nowrap;gap:8px}
+ #p2 button{min-width:0;overflow-wrap:anywhere}
+ #views>div{width:min(94%,88vw)}
+ #views .row{min-height:44px}
+}
+@media (max-width:380px) and (orientation:portrait){
+ #mast .tools{gap:4px}
+ #lead .actions{gap:10px}
+ #lead .pill,.watch{font-size:12px}
+ #lead .pill{padding-inline:11px}
+ #p2 .actions .pill{padding-inline:8px}
+}
+@media (max-width:310px){
+ #mast .askTop{font-size:0;gap:0}
+ #stage #advance{font-size:0;gap:0}
+ #p0 .actions{gap:6px}
+ #p0 .search{padding-inline:10px}
+ #mobileNav{padding-inline:12px}
+ #mobileNav summary{font-size:23px;gap:6px}
+}
+@media (max-height:735px) and (orientation:portrait){
+ #text{top:max(87px,calc(var(--top) + 80px))}
+ #views>div{width:min(90vw,62dvh)}
+ #views .row{font-size:min(6.6vw,3.25dvh);padding-block:1.4dvh}
+ .actions,.dataLinks{gap:10px}
+ #p1 .dataLinks{margin-top:2px}
+ #legend small{margin-bottom:0}
+}
+@media (max-height:600px) and (orientation:portrait){
+ #art{top:71%;width:min(89vw,45dvh)}
+ #p0 p{font-size:13px}
+ #p3 .badge,#p4 .badge{display:none}
+ #p3 h2,#p4 h2{margin:0 auto 6px}
+ #views .row{font-size:3.1dvh;padding-block:1.15dvh}
+ #text .actions{margin-top:5px}
+ #p0 h1{font-size:min(13vw,7dvh)}
+ #lead .actions{gap:8px}
+ #lead .pill{padding-inline:9px}
+ .watch{gap:4px}.watch svg{width:24px}
+}
+@media (max-height:520px) and (orientation:portrait){
+ #art{width:41dvh;top:70%}
+ #legend{left:50%;width:90vw;transform:translateX(-50%)}
+ #p1 h2{margin:3px 0}
+ #p1 p{font-size:12px}
+ #p1 .actions button{min-height:34px}
+ #p1 .dataLinks .link{min-height:27px}
+ #p0 .actions{gap:6px}
+ #views>div{width:90vw}
+}
+/* Fit the chapter controls on one line when a phone turns sideways. */
+@media (orientation:landscape) and (max-height:650px){
+ #mast{flex-wrap:nowrap;top:var(--top);height:max(44px,11dvh);min-height:0}
+ #mast .brand span{display:none}
+ #topTabs{order:initial;width:auto;font-size:12px}
+ #topTabs .splitTab{flex:none}
+ #mast .tools{flex:none;gap:5px}
+ #mast .askTop{padding:6px 9px;font-size:12px}
+ #lead,#text{left:max(5%,var(--edge))}
+ #text{right:54%}
+ #art{left:71.5%;width:min(50vw,76dvh)}
+ #views{left:50%;width:calc(50vw - var(--edge));translate:-50% 0}
+ #views .row{font-size:min(3.3vw,5.4dvh);padding-block:1.8dvh}
+ #p2 .actions{flex-wrap:nowrap}
+ #p2 button{min-width:0;overflow-wrap:anywhere}
+ #legend small{margin:6px auto 0}
+ .actions,.dataLinks{gap:10px;margin-top:10px}
+}
+@media (orientation:landscape) and (max-height:500px){
+ :root{--mastH:48px}
+ #mast .line button{min-width:30px}
+ #topTabs{font-size:11px}
+ #mast .tools{gap:3px}
+ #text{top:44px;bottom:calc(40px + var(--bottom))}
+ #art,#lead{top:calc(50% - var(--bottom) / 2)}
+ #text p{font-size:clamp(12px,3.5dvh,15px);line-height:1.34}
+ #text .actions button,#text .link{padding-block:6px;min-height:34px;font-size:12px}
+ #text .actions .pill,#text .search{padding-inline:10px;gap:7px}
+ #text .actions,.dataLinks{margin-top:6px;gap:8px}
+ #text .dataLinks{margin-top:0}
+ #text .badge{font-size:9px}
+ #p0 h1{font-size:14dvh;margin:.16em 0}
+ #p1 h2,#p2 h2,#p3 h2,#p4 h2{font-size:9dvh;margin:6px 0}
+ #views .row{font-size:min(3.1vw,5.1dvh);padding-block:1.6dvh}
+ #views .row small{margin-bottom:4px;font-size:10px}
+ .meter{height:8px;margin:8px 0}
+ .compareRow+.compareRow{margin-top:3dvh}
+ #legend small{font-size:10px;margin-top:5px}
+ .key{font-size:12px}
+ footer{height:40px;min-height:40px}
+ #mobileNav{max-height:calc(100dvh - 62px - var(--top) - var(--bottom))}
+ #modal{padding:16px 22px}#modal h2{margin:10px 0;font-size:30px}
+}
+@media (orientation:landscape) and (max-width:640px){
+ #topTabs{gap:7px}
+ #mast .menuKey{width:36px}
+ #mast .askTop{font-size:0;gap:0}
+ #lead .actions{gap:9px}
+ #lead .pill,.watch{font-size:12px}
+ #lead .pill{padding-inline:9px}
+ .watch{gap:5px}
+ #text .badge:before{display:none}
+ #p0 .badge{display:none}
+ #p0 h1{font-size:min(7.3vw,12.5dvh)}
+ #text .dataLinks{gap:10px}
+ #views>div{width:96%}
+}
+@media (orientation:landscape) and (max-height:310px){
+ #p0 .badge{display:none}
+ #p0 h1,#lead h1{font-size:12dvh}
+ #lead h1{margin:0}
+ #lead .actions{margin-top:6px}
+ #p0 .actions{flex-wrap:nowrap}
+ #p0 .actions button{font-size:11px;padding-inline:5px}
+ #legend{top:74%;left:50%;width:43vw;transform:translateX(-50%)}
+ #legend small{max-width:100%;margin:3px auto 0}
+ #legend .key{gap:10px;font-size:11px}
+ #text h2 em{display:inline}
+ #views .row{padding-block:4px}
+}
 
 </style></head><body>
 <div id=road><main id=stage>
@@ -701,17 +968,19 @@ function comparison(k){
 const motionPrefs=matchMedia('(prefers-reduced-motion:reduce)')
 let quiet=motionPrefs.matches
 function welcomeCopy(){
- $('lead').innerHTML=`<h1>Make every <em>woman count</em></h1><div class=actions><button class="pill primary" onclick="jump(0)">${T('Explore the atlas','Explorer l’atlas')}　↓</button><button class=watch onclick="film()"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-opacity=".72"/><path fill="currentColor" d="M13 10.7v10.6L21 16Z"/></svg>${T('Our story','Notre histoire')} · 0:20</button></div>`
+ $('lead').innerHTML=`<h1>${T('Make every <em>woman count</em>','Chaque femme <em>compte</em>')}</h1><div class=actions><button class="pill primary" onclick="jump(0)">${T('Explore the atlas','Explorer l’atlas')}　↓</button><button class=watch aria-label="${T('Play our story, 20 seconds','Voir notre histoire, 20 secondes')}" onclick="film()"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-opacity=".72"/><path fill="currentColor" d="M13 10.7v10.6L21 16Z"/></svg>${T('Our story','Notre histoire')} · 0:20</button></div>`
  $('face').alt=T('A woman wearing an embroidered red headwrap and green beaded fan earrings','Une femme portant un foulard rouge brodé et des boucles d’oreilles en perles vertes')
  motionLabel()
 }
 function motionLabel(){
- $('still').innerHTML=quiet?'<span>▷</span> '+T('Play motion','Animer'):'<span>Ⅱ</span> '+T('Pause motion','Pause')
+ $('still').innerHTML=quiet?'<span aria-hidden="true">▷</span> '+T('Play motion','Animer'):'<span aria-hidden="true">Ⅱ</span> '+T('Pause motion','Pause')
 }
 function toggleGaze(){
  quiet=!quiet;motionLabel();resetEyes()
 }
-motionPrefs.addEventListener('change',e=>{quiet=e.matches;motionLabel();resetEyes()})
+function onMotionPreference(e){quiet=e.matches;motionLabel();resetEyes()}
+if(motionPrefs.addEventListener)motionPrefs.addEventListener('change',onMotionPreference)
+else motionPrefs.addListener?.(onMotionPreference)
 
 function content(){
  draw()
@@ -787,7 +1056,12 @@ function chair(p,t){
  if(t<.35){
   ctx.fillStyle=w?'#ffd486':'#e1b59b';ctx.beginPath();ctx.arc(0,0,.34,0,7);ctx.fill()
  }else{
-  function rect(x,y,wd,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,wd,h,r);ctx.fill()}
+  function rect(x,y,wd,h,r,color){
+   ctx.fillStyle=color;ctx.beginPath()
+   if(ctx.roundRect)ctx.roundRect(x,y,wd,h,r)
+   else ctx.rect(x,y,wd,h)
+   ctx.fill()
+  }
   rect(-.435,-.42,.87,.87,.16,w?'#82471c':'#272b37')
   rect(-.425,-.46,.85,.75,.16,w?'#ffdc8f':'#919aab')
   rect(-.36,-.375,.72,.651,.11,w?'#c7782c':'#424a5a')
@@ -828,19 +1102,39 @@ function chamber(t,zoom){
   chair(p,f)
  }
 }
-let anim=0,queued=false
+let anim=0,queued=false,storyWidth=0,storyHeight=0,storyFraction=0,jumpTarget=0
 function limit(){return Math.max(1,$('road').offsetHeight-innerHeight)}
 function jump(i,instant=false){
- cancelAnimationFrame(anim)
- let a=scrollY,b=limit()*(i+1)/5
+ cancelAnimationFrame(anim);anim=0
+ storyWidth=innerWidth;storyHeight=$('road').offsetHeight
+ jumpTarget=(i+1)/5
+ let a=scrollY,b=limit()*jumpTarget
  if(reduced.matches||instant||Math.abs(a-b)<5){scrollTo(0,b);paint();return}
  let start=performance.now(),duration=(i===1&&a<limit()*.31||i===0&&a<=limit()*.45)?1320:740
- function frame(now){let u=clamp((now-start)/duration);scrollTo(0,a+(b-a)*smooth(u));if(u<1)anim=requestAnimationFrame(frame);else anim=0}
+ function frame(now){
+  let u=clamp((now-start)/duration)
+  scrollTo(0,a+(b-a)*smooth(u))
+  if(u<1)anim=requestAnimationFrame(frame)
+  else{anim=0;paint()}
+ }
  anim=requestAnimationFrame(frame)
 }
 function paint(){
  queued=false
- progress=clamp(scrollY/limit())*5-1
+ // On rotation WebKit can report the new width a frame before it resizes
+ // the story. Track both, ignoring toolbar changes that leave 600svh intact.
+ const height=$('road').offsetHeight,distance=Math.max(1,height-innerHeight)
+ if(storyWidth&&(storyWidth!==innerWidth||storyHeight!==height)){
+  if(flyOpen())closeMenus()
+  if(inPage())revealDeskTab()
+  else{
+   if(anim){cancelAnimationFrame(anim);anim=0;storyFraction=jumpTarget}
+   scrollTo(0,Math.round(storyFraction*distance))
+  }
+ }
+ storyWidth=innerWidth;storyHeight=height
+ storyFraction=clamp(scrollY/distance)
+ progress=storyFraction*5-1
  let i=Math.round(progress),x=Math.max(0,reduced.matches?i:progress),d=x-Math.max(0,i)
  let introT=reduced.matches?(i===-1?0:1):smooth((1+progress-.06)/.88)
  let startHere=i===-1
@@ -858,6 +1152,7 @@ function paint(){
  $('intro').inert=!startHere
  if(i!==active){
   active=i
+  if(eyeReady)resetEyes()
   $('stage').classList.toggle('home',startHere)
   $('intro').setAttribute('aria-hidden',!startHere)
 
@@ -907,8 +1202,10 @@ const eyes=[
  {cx:704,cy:491.1,r:20.9,lid:[[654,513,514,524],[661,508,512,525],[670,502,512,527],[678,496.5,512,529],[688,491,511,530],[699,488,511,530],[710,487,510,529],[720,487,508,528],[728,488,505,526],[738,491,501,522],[748,493,494,518]]}
 ]
 const crop={x:372,y:435,w:432,h:144}
-const gc=$('glance').getContext('2d',{willReadFrequently:true})
-let openPixels,closedPixels,output,eyeReady=false,aimX=0,aimY=0,gx=0,gy=0,blinkAt=Infinity,glanceAt=Infinity,lookFrame,prevTime=0,watching=false,lookTimer
+let gc,openPixels,closedPixels,output,eyeReady=false
+let gx=0,gy=0,aimX=0,aimY=0,prevTime=0,lookTimer,lookFrame=null
+let blinkAt=Infinity,glanceAt=Infinity,idleAt=Infinity,idleSide=-1
+let blinkLayer,irisLayers
 const idxAt=(x,y)=>4*((y-crop.y)*crop.w+x-crop.x)
 function prepareEye(e){
  const row=e.lid
@@ -958,10 +1255,16 @@ function gaze(e,tx,ty){
 }
 function renderEyes(x,y,blink){
  if(!eyeReady)return
+ if(blinkLayer)blinkLayer.style.opacity=blink
+ if(irisLayers){
+  // Native image layers also work when pixel readback is unavailable.
+  for(let iris of irisLayers)iris.style.transform='translate('+percent(Math.sin(x*.33)*43)+','+percent(y*3.35)+')'
+  return
+ }
  output.data.set(openPixels)
  for(let e of eyes){
   if(Math.abs(x)+Math.abs(y)>.003)gaze(e,x,y)
-  if(blink>.001){
+  if(closedPixels&&blink>.001){
    for(let {o,weight,top,bottom,y} of e.blink){
      let threshold=mix(top-2,bottom+6,blink)
      let cover=weight*Math.max(smooth((blink-.61)/.34),smooth(blink*2.8)*(1-smooth((y-threshold+7)/15)))
@@ -971,49 +1274,134 @@ function renderEyes(x,y,blink){
  }
  gc.putImageData(output,0,0)
 }
+
+// Match the source portrait's 1254 x 1254 coordinate system at any screen size.
+const percent=n=>100*n/1254+'%'
+function portraitLayer(img){
+ const layer=img?img.cloneNode(false):document.createElement('div')
+ layer.removeAttribute('id');layer.hidden=false;layer.setAttribute('aria-hidden','true')
+ if(img)layer.alt=''
+ Object.assign(layer.style,{position:'absolute',inset:'0',pointerEvents:'none'})
+ $('portraitVisual').appendChild(layer)
+ return layer
+}
+function useNativeIrises(){
+ $('glance').hidden=true
+ irisLayers=eyes.map(e=>{
+  const point=(x,y)=>percent(x)+' '+percent(y)
+  const rim=[...e.lid.map(v=>point(v[0],v[1])),...e.lid.slice().reverse().map(v=>point(v[0],v[2]))]
+  const aperture=portraitLayer()
+  aperture.style.clipPath='polygon('+rim.join(',')+')'
+  aperture.style.background='radial-gradient(ellipse 4% 2.2% at '+point(e.cx,e.cy+14)+',#b0a096,#554036)'
+  const iris=portraitLayer($('face'))
+  aperture.appendChild(iris)
+  iris.style.clipPath='circle('+percent(e.r)+' at '+point(e.cx,e.cy)+')'
+  return iris
+ })
+}
+function useNativeBlink(){
+ blinkLayer=portraitLayer($('shut'))
+ const mask=eyes.map(e=>'radial-gradient(ellipse 7% 4.3% at '+percent(e.cx)+' '+percent(e.cy)+', #000 57%, transparent 99%)').join(',')
+ Object.assign(blinkLayer.style,{opacity:0,webkitMaskImage:mask,maskImage:mask})
+}
+function eyesActive(){
+ return eyeReady&&!quiet&&!document.hidden&&active===-1&&!inPage()
+}
+function queueLook(){
+ clearTimeout(lookTimer)
+ if(lookFrame===null&&eyesActive())lookFrame=requestAnimationFrame(updateLook)
+}
 function resetEyes(){
- cancelAnimationFrame(lookFrame);clearTimeout(lookTimer)
+ if(!eyeReady)return
+ cancelAnimationFrame(lookFrame);lookFrame=null;clearTimeout(lookTimer)
  gx=gy=aimX=aimY=0;prevTime=0
+ const awake=eyesActive()
+ $('glance').style.opacity=awake?'1':'0'
+ if(irisLayers)for(const iris of irisLayers)iris.parentNode.hidden=!awake
  renderEyes(0,0,0)
- $('glance').style.opacity=quiet?'0':'1'
- blinkAt=performance.now()+1900+Math.random()*1900;glanceAt=Infinity
- if(eyeReady&&watching&&!quiet&&!document.hidden)lookFrame=requestAnimationFrame(updateLook)
+ const now=performance.now()
+ blinkAt=now+1200+Math.random()*300
+ idleAt=now+440;idleSide=-1;glanceAt=Infinity
+ queueLook()
 }
 function updateLook(now){
- if(quiet||!watching||document.hidden||inPage())return
- const dt=prevTime?Math.min(50,now-prevTime):16;prevTime=now
- let t=now-blinkAt,blink=t<0?0:t<99?smooth(t/99):t<132?1:t<291?1-smooth((t-132)/159):0
- if(t>291)blinkAt=now+3050+Math.random()*3300
- if(now>glanceAt){aimX=aimY=0;glanceAt=Infinity}
- let ease=1-Math.exp(-dt/59)
+ lookFrame=null
+ if(!eyesActive())return
+ const dt=prevTime?Math.max(1,Math.min(50,now-prevTime)):16;prevTime=now
+ const t=now-blinkAt
+ if(t>291)blinkAt=now+3000+Math.random()*2400
+ const blink=t<0?0:t<99?smooth(t/99):t<140?1:1-smooth((t-140)/151)
+ if(now>=idleAt){
+  aimX=idleSide*.72;aimY=.09;idleSide*=-1
+  glanceAt=now+680;idleAt=now+5100+Math.random()*3300
+ }
+ if(now>=glanceAt){aimX=aimY=0;glanceAt=Infinity}
+ const ease=1-Math.exp(-dt/59)
  gx=mix(gx,aimX,ease);gy=mix(gy,aimY,ease)
  renderEyes(gx,gy,blink)
- if(Math.abs(gx-aimX)+Math.abs(gy-aimY)>.003||t>=0)lookFrame=requestAnimationFrame(updateLook)
- else lookTimer=setTimeout(()=>{lookFrame=requestAnimationFrame(updateLook)},Math.max(8,Math.min(blinkAt,glanceAt)-now))
+ if(Math.abs(gx-aimX)+Math.abs(gy-aimY)>.003||t>=0)queueLook()
+ else lookTimer=setTimeout(queueLook,Math.max(8,Math.min(blinkAt,glanceAt,idleAt)-now))
 }
 function followPointer(ev){
- if(!eyeReady||quiet||!watching||document.querySelector('dialog[open]')||inPage())return
- aimX=Math.max(-1,Math.min(1,2*ev.clientX/innerWidth-1));aimY=Math.max(-1,Math.min(1,2*ev.clientY/innerHeight-.85))
- glanceAt=performance.now()+(ev.pointerType==='touch'?1300:4200)
- clearTimeout(lookTimer);cancelAnimationFrame(lookFrame);lookFrame=requestAnimationFrame(updateLook)
+ if(!eyesActive()||document.querySelector('dialog[open]'))return
+ const p=ev.touches?ev.touches[0]:ev
+ if(!p||ev.isPrimary===false)return
+ const rect=$('face').getBoundingClientRect()
+ if(!rect.width||!rect.height)return
+ const bound=x=>Math.max(-1,Math.min(1,x))
+ aimX=bound(((p.clientX-rect.left)/rect.width-.471)/.29)
+ aimY=bound(((p.clientY-rect.top)/rect.height-.398)/.4)
+ const now=performance.now(),touch=ev.pointerType==='touch'||!!ev.touches
+ glanceAt=now+(touch?1450:4400)
+ idleAt=touch?now+6350:Infinity
+ queueLook()
 }
-async function setupEyes(){
- const node=$('glance')
+function leavePortrait(ev){
+ // Touch screens fire pointerleave immediately after a tap. Hold that glance.
+ if(ev.pointerType&&ev.pointerType!=='mouse')return
+ aimX=aimY=0;glanceAt=Infinity;queueLook()
+}
+function whenLoaded(img,ready){
+ // load works on cold visits, naturalWidth covers cached and inline images.
+ if(img.naturalWidth)ready()
+ else img.addEventListener('load',ready,{once:true})
+}
+function setupEyes(){
+ const node=$('glance'),face=$('face'),shut=$('shut')
  node.width=crop.w;node.height=crop.h
- Object.assign(node.style,{left:crop.x/12.54+'%',top:crop.y/12.54+'%',width:crop.w/12.54+'%',height:crop.h/12.54+'%'})
- await Promise.all([$('face').decode(),$('shut').decode()])
+ Object.assign(node.style,{left:percent(crop.x),top:percent(crop.y),width:percent(crop.w),height:percent(crop.h)})
  function pixels(img){
-   gc.drawImage(img,crop.x,crop.y,crop.w,crop.h,0,0,crop.w,crop.h)
-   return gc.getImageData(0,0,crop.w,crop.h).data
+  // Never draw a closed eye to the visible canvas while it is loading.
+  const buffer=document.createElement('canvas')
+  buffer.width=crop.w;buffer.height=crop.h
+  const context=buffer.getContext('2d',{willReadFrequently:true})
+  context.drawImage(img,crop.x,crop.y,crop.w,crop.h,0,0,crop.w,crop.h)
+  const bytes=context.getImageData(0,0,crop.w,crop.h).data
+  if(bytes[3]!==255||bytes[bytes.length-1]!==255)throw new Error('Unreadable portrait')
+  return bytes
  }
- closedPixels=pixels($('shut'));openPixels=pixels($('face'));output=gc.createImageData(crop.w,crop.h)
- eyes.forEach(prepareEye);eyeReady=true
- addEventListener('pointermove',followPointer,{passive:true})
- addEventListener('pointerdown',followPointer,{passive:true})
- document.addEventListener('visibilitychange',resetEyes)
- document.documentElement.addEventListener('pointerleave',()=>{aimX=aimY=0;clearTimeout(lookTimer);cancelAnimationFrame(lookFrame);lookFrame=requestAnimationFrame(updateLook)})
- new IntersectionObserver(e=>{watching=e[0].isIntersecting;resetEyes()},{threshold:0}).observe($('intro'))
- resetEyes()
+ whenLoaded(face,()=>{
+  try{
+   gc=node.getContext('2d')
+   openPixels=pixels(face);output=gc.createImageData(crop.w,crop.h)
+   eyes.forEach(prepareEye)
+  }catch{useNativeIrises()}
+  eyeReady=true
+  if('PointerEvent' in window){
+   for(const event of ['pointermove','pointerdown'])addEventListener(event,followPointer,{passive:true})
+   document.documentElement.addEventListener('pointerleave',leavePortrait)
+  }else{
+   for(const event of ['mousemove','touchstart','touchmove'])addEventListener(event,followPointer,{passive:true})
+   document.documentElement.addEventListener('mouseleave',leavePortrait)
+  }
+  document.addEventListener('visibilitychange',resetEyes)
+  addEventListener('pageshow',e=>{if(e.persisted)resetEyes()})
+  resetEyes()
+  whenLoaded(shut,()=>{
+   if(irisLayers){useNativeBlink();return}
+   try{closedPixels=pixels(shut)}catch{useNativeBlink()}
+  })
+ })
 }
 
 const archiveData={"years":{"2011":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring","2012":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring","2013":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring","2014":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring","2015":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring","2016":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring","2017":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring","2018":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa","2019":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring","2020":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring","2021":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring","2022":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring","2023":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring","2024":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring","2025":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring","2026":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring"},"reports":[{"year":2026,"title":"Ethiopia: Parliamentary Elections 2026","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring/12430-ethiopia-parliamentary-elections-2026","k":"ET","date":"2026-12-20"},{"year":2026,"title":"Benin: Parliamentary, local and presidential elections, 2026","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring/12429-benin-parliamentary-local-and-presidential-elections-2026","k":"BJ","date":"2026-12-13"},{"year":2026,"title":"Zambia: General Elections 2026","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring/12428-zambia-general-elections-2026","k":"ZM","date":"2026-12-07"},{"year":2026,"title":"Algeria: Parliamentary Elections 2026","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring/12427-algeria-parliamentary-elections-2026","k":"DZ","date":"2026-11-09"},{"year":2026,"title":"Republic of Congo: Presidential election, 2026","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring/12426-republic-of-congo-presidential-election-2026","k":"CG","date":"2026-11-02"},{"year":2026,"title":"Djibouti: Presidential Elections 2026","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2026-elections-monitoring/12425-djibouti-presidential-elections-2026","k":"DJ","date":"2026-07-28"},{"year":2025,"title":"Overview of Elections in Africa in 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12424-overview-of-elections-in-africa-in-2025","k":"","date":"2026-06-28"},{"year":2025,"title":"Gabon: Presidential Election 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12422-gabon-presidential-election-2025","k":"GA","date":"2026-06-26"},{"year":2025,"title":"Côte d’Ivoire: Presidential and Parliamentary Elections 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12421-cote-d-ivoire-presidential-and-parliamentary-elections-2025","k":"CI","date":"2026-06-26"},{"year":2025,"title":"Cameroon: Presidential Election 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12420-cameroon-presidential-election-2025","k":"CM","date":"2026-06-25"},{"year":2025,"title":"Egypt: Parliamentary Elections 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12419-egypt-parliamentary-elections-2025","k":"EG","date":"2026-06-25"},{"year":2025,"title":"Seychelles: Presidential and parliamentary elections 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12418-seychelles-presidential-and-parliamentary-elections-2025","k":"SC","date":"2026-06-24"},{"year":2025,"title":"Burundi: Parliamentary Elections 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12417-burundi-parliamentary-elections-2025","k":"BI","date":"2026-06-24"},{"year":2025,"title":"Central African Republic: General Elections 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12416-central-african-republic-general-elections-2025","k":"CF","date":"2026-06-24"},{"year":2025,"title":"Niger: Overview of developments and suspension of the general elections scheduled for May 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12415-niger-overview-of-developments-and-suspension-of-the-general-elections-scheduled-for-may-2025","k":"NE","date":"2026-06-22"},{"year":2025,"title":"Togo: Presidential Elections 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12414-togo-presidential-elections-2025","k":"TG","date":"2026-06-22"},{"year":2025,"title":"Malawi: Presidential & Parliamentary Elections 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12413-malawi-presidential-parliamentary-elections-2025","k":"MW","date":"2026-06-21"},{"year":2025,"title":"The United Republic of Tanzania: General Elections 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12412-the-united-republic-of-tanzania-general-elections-2025","k":"TZ","date":"2026-06-19"},{"year":2025,"title":"Guinea: Presidential election 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12411-guinea-presidential-election-2025","k":"GN","date":"2026-06-19"},{"year":2025,"title":"Togo: Senatorial Elections 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12410-togo-senatorial-elections-2025","k":"TG","date":"2026-06-18"},{"year":2025,"title":"Comoros: Parliamentary Elections 2025","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2025-elections-monitoring/12409-comoros-parliamentary-elections-2025","k":"KM","date":"2026-06-18"},{"year":2024,"title":"Overview of Elections in Africa in 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12423-overview-of-elections-in-africa-in-2024","k":"","date":"2026-06-27"},{"year":2024,"title":"Chad: Parliamentary Elections 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12408-chad-parliamentary-elections-20","k":"TD","date":"2025-12-17"},{"year":2024,"title":"Namibia: General Elections 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12407-namibia-general-elections-2024","k":"NA","date":"2025-12-15"},{"year":2024,"title":"Mozambique: Parliamentary and Presidential Elections 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12406-mozambique-parliamentary-and-presidential-elections-2024","k":"MZ","date":"2025-12-15"},{"year":2024,"title":"Tunisia: Presidential Elections 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12405-tunisia-presidential-elections-2024","k":"TN","date":"2025-12-15"},{"year":2024,"title":"Senegal: Parliamentary election 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12398-senegal-parliamentary-election-2024","k":"SN","date":"2025-01-09"},{"year":2024,"title":"Mauritius: Parliamentary election 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12397-mauritius-parliamentary-election-2024","k":"MU","date":"2025-01-03"},{"year":2024,"title":"Ghana: Presidential and Parliamentary Elections","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12396-ghana-presidential-and-parliamentary-elections","k":"GH","date":"2024-12-29"},{"year":2024,"title":"Botswana: Parliamentary elections 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12395-botswana-parliamentary-elections-2024","k":"BW","date":"2024-12-29"},{"year":2024,"title":"Algeria: Presidential Election 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12394-algeria-presidential-election-2024","k":"DZ","date":"2024-12-27"},{"year":2024,"title":"Rwanda: Presidential and parliamentary elections 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12393-rwanda-presidential-and-parliamentary-elections-2024","k":"RW","date":"2024-12-22"},{"year":2024,"title":"Madagascar Parliamentary Elections 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12392-madagascar-parliamentary-elections-2024","k":"MG","date":"2024-12-20"},{"year":2024,"title":"Chad Presidential Election 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12391-chad-presidential-election-2024","k":"TD","date":"2024-12-18"},{"year":2024,"title":"Togo: Parliamentary elections 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12390-togo-parliamentary-elections-2024","k":"TG","date":"2024-12-06"},{"year":2024,"title":"Islamic Republic of Mauritania Presidential Election 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12388-mauritania-presidential-election-2024","k":"MR","date":"2024-11-28"},{"year":2024,"title":"The Republic of South Africa: Parliamentary Elections 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12387-the-republic-of-south-africa-parliamentary-elections-2024","k":"ZA","date":"2024-11-25"},{"year":2024,"title":"SENEGAL: Presidential election 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12335-senegal-presidential-election-2023","k":"SN","date":"2024-05-12"},{"year":2024,"title":"COMOROS: Presidential election 2024","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2024-elections-monitoring/12327-comoros-presidential-election-2024","k":"KM","date":"2024-04-22"},{"year":2023,"title":"Overview of Elections in Africa in 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12301-overview-of-elections-in-africa-in-2023","k":"","date":"2024-02-27"},{"year":2023,"title":"MADAGASCAR: Presidential Election 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12297-madagascar-presidential-election-2023","k":"MG","date":"2024-02-12"},{"year":2023,"title":"DEMOCRATIC REPUBLIC OF CONGO: Presidential and parliamentary elections 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12296-democratic-republic-of-congo-presidential-and-parliamentary-elections-2023","k":"CD","date":"2024-02-08"},{"year":2023,"title":"LIBERIA: Presidential and parliamentary elections 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12295-liberia-presidential-and-parliamentary-elections-2023","k":"LR","date":"2024-02-07"},{"year":2023,"title":"GABON: Overview of developments following the Presidential and Parliamentary elections 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12293-gabon-overview-of-developments-following-the-presidential-and-parliamentary-elections-2023","k":"GA","date":"2024-02-06"},{"year":2023,"title":"EGYPT: Presidential election 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12292-egypt-presidential-election-2023","k":"EG","date":"2024-02-05"},{"year":2023,"title":"ESWATINI: Parliamentary Elections 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12286-eswatini-parliamentary-elections-2023","k":"SZ","date":"2023-12-14"},{"year":2023,"title":"ZIMBABWE: Presidential and Parliamentary Elections 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12279-zimbabwe-presidential-and-parliamentary-elections-2023","k":"ZW","date":"2023-11-14"},{"year":2023,"title":"SIERRA LEONE: Presidential and parliamentary elections 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12266-sierra-leone-presidential-and-parliamentary-elections-2023","k":"SL","date":"2023-10-30"},{"year":2023,"title":"MAURITANIA: Parliamentary Election 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12255-mauritania-parliamentary-election-2023","k":"MR","date":"2023-10-15"},{"year":2023,"title":"GUINEA- BISSAU: Parliamentary Elections 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12253-guinea-bissau-parliamentary-elections-2023","k":"GW","date":"2023-10-11"},{"year":2023,"title":"DJIBOUTI: Parliamentary Elections 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12199-djibouti-national-assembly-elections-2023","k":"DJ","date":"2023-07-24"},{"year":2023,"title":"TUNISIA: Parliamentary Elections 2022-2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12184-tunisia-parliamentary-elections-2022-2023","k":"TN","date":"2023-07-07"},{"year":2023,"title":"NIGERIA: PRESIDENTIAL AND PARLIAMENTARY ELECTIONS 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12180-nigeria-presidential-and-parliamentary-elections-2023","k":"NG","date":"2023-06-29"},{"year":2023,"title":"BENIN: Parliamentary Election 2023","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2023-elections-monitoring/12167-benin-national-assembly-election-2023","k":"BJ","date":"2023-06-13"},{"year":2022,"title":"Overview of Elections in Africa in 2022","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12191-overview-of-elections-in-africa-in-2022","k":"","date":"2023-07-15"},{"year":2022,"title":"São Tomé and Príncipe: Legislative Elections 2022","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12104-sao-tome-and-principe-legislative-elections-2022","k":"ST","date":"2023-03-05"},{"year":2022,"title":"EQUATORIAL GUINEA: Presidential and Parliamentary elections 2022","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12097-equatorial-guinea-presidential-and-parliamentary-elections-2022","k":"GQ","date":"2023-02-27"},{"year":2022,"title":"LESOTHO: General Elections 2022","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12092-lesotho-general-elections-2022","k":"LS","date":"2023-02-20"},{"year":2022,"title":"ANGOLA: Presidential and Parliamentary Elections 2022","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12087-angola-presidential-and-parliamentary-elections-2022","k":"AO","date":"2023-02-16"},{"year":2022,"title":"Congo-Brazzaville: Parliamentary Elections 2022","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12070-congo-brazzaville-parliamentary-elections-2022","k":"CG","date":"2022-11-19"},{"year":2022,"title":"Kenya: Parliamentary and Presidential Elections 2022","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12069-kenya-parliamentary-and-presidential-elections-2022","k":"KE","date":"2022-11-19"},{"year":2022,"title":"SENEGAL: Parliamentary Elections 2022","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12043-senegal-parliamentary-elections-2022","k":"SN","date":"2022-09-29"},{"year":2022,"title":"SOMALIA: Parliamentary and Presidential Elections 2022","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/12029-somalia-parliamentary-and-presidential-elections-2022","k":"SO","date":"2022-08-28"},{"year":2022,"title":"THE GAMBIA: National Assembly Election 2022","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2022-elections-monitoring/11976-the-gambia-national-assembly-election-2022","k":"GM","date":"2022-05-30"},{"year":2021,"title":"CABO VERDE: Presidential Election 2021","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11949-cabo-verde-presidential-election-2021","k":"CV","date":"2022-05-10"},{"year":2021,"title":"SOMALILAND*: Parliamentary Elections 2021","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11947-somaliland-parliamentary-electiosn-2021","k":"","date":"2022-05-09"},{"year":2021,"title":"REPUBLIC OF CONGO: Presidential Election 2021","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11786-republic-of-congo-presidential-election-2021","k":"CG","date":"2021-12-08"},{"year":2021,"title":"GABON: Senate Election 2021","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11790-gabon-senate-election-2021","k":"GA","date":"2021-12-08"},{"year":2021,"title":"CHAD: Presidential Election 2021","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11789-chad-presidential-election-2021","k":"TD","date":"2021-12-08"},{"year":2021,"title":"BENIN: Presidential Election 2021","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11788-benin-presidential-election-2021","k":"BJ","date":"2021-12-08"},{"year":2021,"title":"CÔTE D’IVOIRE: National Assembly Election 2021","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11787-cote-d-ivoire-national-assembly-election-2021","k":"CI","date":"2021-12-08"},{"year":2021,"title":"CAR: Presidential Election 2020-2021","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11785-car-presidential-election-2020-2021","k":"CF","date":"2021-12-08"},{"year":2021,"title":"DJIBOUTI: Presidential Election 2021","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11784-djibouti-presidential-election-2021","k":"DJ","date":"2021-12-08"},{"year":2021,"title":"UGANDA: General Election 2021","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2021-elections-monitoring/11783-uganda-general-election","k":"UG","date":"2021-12-08"},{"year":2020,"title":"Burundi: Presidential Elections 2020","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11503-burundi-presidential-elections-2020","k":"BI","date":"2021-01-12"},{"year":2020,"title":"Egypt: Senate Elections 2020","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11502-egypt-senate-elections-2020","k":"EG","date":"2021-01-12"},{"year":2020,"title":"Seychelles: Presidential Elections 2020","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11494-seychelles-presidential-elections-2020","k":"SC","date":"2020-12-03"},{"year":2020,"title":"GUINEA BISSAU: Presidential Elections 2019/20","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11489-guinea-bissau-presidential-elections-2019-20","k":"GW","date":"2020-11-23"},{"year":2020,"title":"CÔTE D'IVOIRE: Presidential Elections 2020","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11488-cote-d-ivoire-presidential-elections-2020","k":"CI","date":"2020-11-23"},{"year":2020,"title":"Malawi: Presidential Election 2020","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11447-malawi-presidential-election-2020","k":"MW","date":"2020-09-06"},{"year":2020,"title":"Togo: Presidential Election 2020","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11377-togo-presidential-election-2020","k":"TG","date":"2020-05-10"},{"year":2020,"title":"Cameroon: Parliamentary elections 2020","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11376-cameroon-parliamentary-elections-2020","k":"CM","date":"2020-05-10"},{"year":2020,"title":"Comoros: Legislative Elections 2020","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2020-election-monitoring/11375-comoros-legislative-elections-2020","k":"KM","date":"2020-05-10"},{"year":2019,"title":"Namibia: General Elections 2019","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11374-namibia-general-elections-2019","k":"NA","date":"2020-05-10"},{"year":2019,"title":"Guinea-Bissau : Legislative elections 2019","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11373-guinea-bissau-legislative-elections-2019","k":"GW","date":"2020-05-10"},{"year":2019,"title":"TUNISIA: Presidential and Parliamentary elections 2019","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11372-tunisia-presidential-and-parliamentary-elections-2019","k":"TN","date":"2020-05-10"},{"year":2019,"title":"Botswana: Presidential Election 2019","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11371-botswana-presidential-election-2019","k":"BW","date":"2020-05-10"},{"year":2019,"title":"Algeria: Presidential Elections 2019","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11370-algeria-presidential-elections-2020","k":"DZ","date":"2020-05-10"},{"year":2019,"title":"Mozambique: General Elections 2019","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11227-mozambique-general-elections-2022","k":"MZ","date":"2019-12-18"},{"year":2019,"title":"Mauritania: Presidential Elections 2019","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11195-mauritania-presidential-elections-2019","k":"MR","date":"2019-10-14"},{"year":2019,"title":"Malawi: Tripartite Elections 2019","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11169-malawi-tripartite-elections-2019","k":"MW","date":"2019-07-17"},{"year":2019,"title":"Comoros: Presidential Elections 2019","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11157-comoros-presidential-elections-2019","k":"KM","date":"2019-06-17"},{"year":2019,"title":"South Africa: General Elections 2019","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11156-south-africa-general-elections-2019","k":"ZA","date":"2019-06-17"},{"year":2019,"title":"Benin: Parliamentary Elections 2019","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11155-benin-parliamentary-elections-2019","k":"BJ","date":"2019-06-17"},{"year":2019,"title":"Senegal: Presidential elections 2019","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11154-senegal-presidential-elections-2019","k":"SN","date":"2019-06-17"},{"year":2019,"title":"Nigeria: General Elections 2019","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2019-elections-monitoring/11153-nigeria-general-elections-2019","k":"NG","date":"2019-06-17"},{"year":2018,"title":"Democratic Republic of Congo (DRC): Presidential Election 2018","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11152-democratic-republic-of-congo-drc-presidential-election-2018","k":"CD","date":"2019-06-17"},{"year":2018,"title":"MADAGASCAR: Presidential Elections 2018","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11063-madagascar-presidential-elections-2018","k":"MG","date":"2019-02-05"},{"year":2018,"title":"TOGO: Legislative Elections 2018","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11062-togo-legislative-elections-2018","k":"TG","date":"2019-02-05"},{"year":2018,"title":"MAURITANIA: Parliamentary Elections 2018","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11061-mauritania-parliamentary-elections-2018","k":"MR","date":"2019-02-05"},{"year":2018,"title":"CAMEROON: Presidential Elections 2018","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11060-cameroon-presidential-elections-2018","k":"CM","date":"2019-02-05"},{"year":2018,"title":"SWAZILAND/ESWATINI: House of Assembly & Tinhundla Elections 2018","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11037-swaziland-eswatini-house-of-assembly-tinhundla-elections-2018","k":"SZ","date":"2018-11-21"},{"year":2018,"title":"RWANDA: Parliamentary Election","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11034-rwanda-parliamentary-election","k":"RW","date":"2018-11-12"},{"year":2018,"title":"São Tomé and Príncipe: Parliamentary Elections","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11033-sao-tome-and-principe-parliamentary-elecitons","k":"ST","date":"2018-11-12"},{"year":2018,"title":"ZIMBABWE: Presidential Elections 2018","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11008-zimbabwe-presidential-elections-2018","k":"ZW","date":"2018-10-15"},{"year":2018,"title":"EGYPT: Presidential Elections 2018","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/11007-egypt-presidential-elections-2018","k":"EG","date":"2018-10-15"},{"year":2018,"title":"MALI: Presidential Election 2018","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/10993-mali-presidential-election-2018","k":"ML","date":"2018-09-30"},{"year":2018,"title":"SIERRA LEONE: General Elections 2018","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/10992-sierra-leone-general-elections-2018","k":"SL","date":"2018-09-30"},{"year":2018,"title":"DJIBOUTI: National Assembly Elections 2018","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2018-election-monitoring-in-africa/10991-djibouti-national-assembly-elections-2018","k":"DJ","date":"2018-09-30"},{"year":2017,"title":"Somaliland: Presidential Election 2017","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10807-somaliland-presidential-election-2017","k":"","date":"2018-01-29"},{"year":2017,"title":"Liberia: General Election 2017","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10806-liberia-general-election-2017","k":"LR","date":"2018-01-29"},{"year":2017,"title":"Kenya: Presidential Elections 2017","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10691-kenya-presidential-elections-2017","k":"KE","date":"2017-10-30"},{"year":2017,"title":"Rwanda: Presidential Elections 2017","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10658-rwanda-presidential-elections-2017","k":"RW","date":"2017-10-05"},{"year":2017,"title":"Algeria: Parliamentary Elections 2017","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10657-algeria-parliamentary-elections-2017","k":"DZ","date":"2017-10-05"},{"year":2017,"title":"Senegal: General Assembly Elections 2017","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10622-senegal-general-assembly-elections-2017","k":"SN","date":"2017-09-16"},{"year":2017,"title":"The Gambia: National Assembly Elections","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10495-the-gambia-national-assembly-elections","k":"GM","date":"2017-06-05"},{"year":2017,"title":"Somalia: Presidential Elections 2017","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2017-elections-monitoring/10298-somalia-presidential-elections-2017","k":"SO","date":"2017-03-01"},{"year":2016,"title":"GHANA: PRESIDENTIAL AND PARLIAMENTARY ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10195-ghana-presidential-and-parliamentary-elections-2016","k":"GH","date":"2017-01-12"},{"year":2016,"title":"COTE D’IVOIRE: PARLIAMENTARY ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10193-cote-d-ivoire-parliamentary-elections-2016","k":"CI","date":"2017-01-11"},{"year":2016,"title":"THE GAMBIA: PRESIDENTIAL ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10188-the-gambia-presidential-elections-2016","k":"GM","date":"2017-01-10"},{"year":2016,"title":"COMOROS: PRESIDENTIAL ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10134-comoros-presidential-elections-2016","k":"KM","date":"2016-11-30"},{"year":2016,"title":"CENTRAL AFRICAN REPUBLIC: Presidential and Parliamentary Elections 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10103-central-african-republic-presidential-and-parliamentary-elections-2016","k":"CF","date":"2016-11-21"},{"year":2016,"title":"SEYCHELLES: PARLIAMENTARY ElLECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10070-seychelles-parliamentary-ellections-2016","k":"SC","date":"2016-11-09"},{"year":2016,"title":"MOROCCO: PARLIAMENTARY ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10069-morocco-parliamentary-elections-2016","k":"MA","date":"2016-11-09"},{"year":2016,"title":"ZAMBIA: GENERAL ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10068-zambia-general-elections-2016","k":"ZM","date":"2016-11-09"},{"year":2016,"title":"GABON: PRESIDENTIAL ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10067-gabon-presidential-elections-2016","k":"GA","date":"2016-11-09"},{"year":2016,"title":"SÃO TOMÉ AND PRÍNCIPE: PRESIDENTIAL ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10057-sao-tome-and-principe-presidential-elections-2016","k":"ST","date":"2016-11-07"},{"year":2016,"title":"EQUATORIAL GUINEA: PRESIDENTIAL ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10056-equatorial-guinea-presidential-elections-2016","k":"GQ","date":"2016-11-07"},{"year":2016,"title":"DJIBOUTI: PRESIDENTIAL ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10055-djibouti-presidential-elections-2016","k":"DJ","date":"2016-11-07"},{"year":2016,"title":"CHAD: PRESIDENTIAL ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10054-chad-presidential-elections-2016","k":"TD","date":"2016-11-07"},{"year":2016,"title":"CONGO-BRAZZAVILLE: PRESIDENTIAL ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10047-congo-brazzaville-presidential-elections-2016","k":"CG","date":"2016-11-03"},{"year":2016,"title":"NIGER: PRESIDENTIAL AND PARLIAMENTARY ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10046-niger-presidential-and-parliamentary-elections-2016","k":"NE","date":"2016-11-03"},{"year":2016,"title":"UGANDA: PRESIDENTIAL ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10045-uganda-presidential-elections-2016","k":"UG","date":"2016-11-03"},{"year":2016,"title":"CAPE VERDE: PARLIAMENTARY AND PRESIDENTIAL ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10044-cape-verde-parliamentary-elections-2016","k":"CV","date":"2016-11-03"},{"year":2016,"title":"BENIN: PRESIDENTIAL ELECTIONS 2016","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2016-elections-monitoring/10043-benin-presidential-elections-2015","k":"BJ","date":"2016-11-03"},{"year":2015,"title":"BURUNDI: PRESIDENTIAL AND NATIONAL ASSEMBLY ELECTIONS 2015","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/10013-burundi-presidential-and-national-assembly-elections-2015","k":"BI","date":"2016-10-26"},{"year":2015,"title":"SEYCHELLES: PRESIDENTIAL ELECTIONS 2015","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/10011-seychelles-presidential-elections-2015","k":"SC","date":"2016-10-26"},{"year":2015,"title":"BURKINA FASO: PRESIDENTIAL AND LEGISLATIVE ELECTIONS 2015","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/10010-burkina-faso-presidential-and-legislative-elections-2015","k":"BF","date":"2016-10-26"},{"year":2015,"title":"GUINEA: PRESIDENTIAL ELECTIONS 2015","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/10015-guinea-presidential-elections-2015","k":"GN","date":"2016-10-26"},{"year":2015,"title":"ETHIOPIA: GENERAL ELECTIONS 2015","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/10014-ethiopia-general-elections-2015","k":"ET","date":"2016-10-26"},{"year":2015,"title":"SUDAN: GENERAL ELECTIONS 2015","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/10012-sudan-general-elections-2015","k":"SD","date":"2016-10-26"},{"year":2015,"title":"BENIN: PARLIAMENTARY ELECTIONS 2015","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/8808-benin-parliamentary-elections-2015","k":"BJ","date":"2015-04-25"},{"year":2015,"title":"TOGO: PRESIDENTIAL ELECTIONS 2015","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/8807-togo-presidential-elections-2015","k":"TG","date":"2015-04-25"},{"year":2015,"title":"LESOTHO: PARLIAMENTARY ELECTIONS 2015","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/8722-lesotho-parliamentary-elections-2015","k":"LS","date":"2015-04-08"},{"year":2015,"title":"NIGERIA: PRESIDENTIAL & PARLIAMENTARY ELECTIONS 2015","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/9130-nigeria-presidential-a-parliamentary-elections-2015","k":"NG","date":"2015-04-01"},{"year":2015,"title":"COMOROS: PARLIAMENTARY ELECTIONS 2015","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/8577-comoros-parliamentary-elections-2015","k":"KM","date":"2015-03-07"},{"year":2015,"title":"ZAMBIA: PRESIDENTIAL BY-ELECTION 2015","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2015-elections-monitoring/9129-zambia-presidential-by-election-2015","k":"ZM","date":"2015-02-06"},{"year":2014,"title":"NAMIBIA: PRESIDENTIAL & PARLIAMENTARY ELECTIONS 2014","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/8283-namibia-presidential-a-parliamentary-elections-2014","k":"NA","date":"2014-12-09"},{"year":2014,"title":"SAO TOME AND PRINCIPE: PARLIAMENTARY ELECTIONS 2014","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/8199-sao-tome-and-principe-parliamentary-elections-2014","k":"ST","date":"2014-11-19"},{"year":2014,"title":"MOZAMBIQUE: PRESIDENTIAL & PARLIAMENTARY ELECTIONS 2014","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/8005-mozambique-presidential-a-parliamentary-elections-2014","k":"MZ","date":"2014-10-15"},{"year":2014,"title":"SOUTH AFRICA: PARLIAMENTARY ELECTIONS 2014","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7798-south-africa-parliamentary-elections-2014","k":"ZA","date":"2014-08-19"},{"year":2014,"title":"MAURITANIA: PRESIDENTIAL ELECTIONS 2014","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7797-mauritania-presidential-elections-2014-1","k":"MR","date":"2014-08-19"},{"year":2014,"title":"LIBYA: PARLIAMENTARY ELECTIONS 2014","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7762-libya-parliamentary-elections-2014","k":"LY","date":"2014-08-02"},{"year":2014,"title":"GUINEA-BISSAU: PRESIDENTIAL & PARLIAMENTARY ELECTIONS 2014","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7761-guinea-bissau-presidential-elections-2014","k":"GW","date":"2014-08-02"},{"year":2014,"title":"MALAWI: PRESIDENTIAL AND PARLIAMENTARY ELECTIONS 2014","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7472-malawi-presidential-and-parliamentary-elections-2014","k":"MW","date":"2014-06-03"},{"year":2014,"title":"EGYPT: PRESIDENTIAL ELECTIONS 2014","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7426-egypt-presidential-elections-2014","k":"EG","date":"2014-05-25"},{"year":2014,"title":"ALGERIA: PRESIDENTIAL ELECTIONS 2014","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2014-elections-monitoring/7274-algeria-presidential-elections-2014","k":"DZ","date":"2014-04-16"},{"year":2013,"title":"MALI: Parliamentary Elections 2013","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6598-mali-parliamentary-elections-2013","k":"ML","date":"2013-11-28"},{"year":2013,"title":"MAURITANIA: Parliamentary Elections 2013","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6567-mauritania-parliamentary-elections-2013","k":"MR","date":"2013-11-23"},{"year":2013,"title":"MADAGASCAR: Presidential Elections 2013","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6374-madagascar-presidential-and-parliamentary-elections","k":"MG","date":"2013-10-29"},{"year":2013,"title":"RWANDA: Parliamentary Elections 2013","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6441-rwanda-rwanda-parliamentary-elections-2013-1","k":"RW","date":"2013-09-17"},{"year":2013,"title":"ZIMBABWE: Parliamentary and Presidential Elections","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6249-zimbabwe-parliamentary-and-presidential-elections","k":"ZW","date":"2013-07-29"},{"year":2013,"title":"MALI: Presidential Elections 2013","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6242-mali-presidential-elections-2013","k":"ML","date":"2013-07-26"},{"year":2013,"title":"TOGO: Legislative Elections 2013","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/6241-togo-legislative-elections-2013","k":"TG","date":"2013-07-26"},{"year":2013,"title":"EQUATORIAL GUINEA: Legislative and Senatorial Elections 2013","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/5940-equatorial-guinea-legislative-and-senatorial-elections","k":"GQ","date":"2013-06-12"},{"year":2013,"title":"CAMEROON: Senatorial Elections 2013","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/5486-cameroon-senatorial-elections-2013","k":"CM","date":"2013-04-13"},{"year":2013,"title":"KENYA: Presidential and Parliamentary Elections 2013","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/5127-kenya-presidential-and-parliamentary-elections-2013","k":"KE","date":"2013-03-03"},{"year":2013,"title":"DJIBOUTI: Djibouti National Assembly Elections 2013","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2013-elections-monitoring/5092-djibouti-djibouti-national-assembly-elections-2013","k":"DJ","date":"2013-02-25"},{"year":2012,"title":"Ghana 2012 Presidential and Parliamentary Elections","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/4660-ghana-2012-presidential-and-parliamentary-elections","k":"GH","date":"2012-12-06"},{"year":2012,"title":"SIERRA LEONE: 2012 Presidential and Parliamentary Elections","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/4556-sierra-leone-2012-presidential-and-parliamentary-elections","k":"SL","date":"2012-11-19"},{"year":2012,"title":"SOMALIA: Legislative Elections-No Female Candidates","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/4303-somalia-legislative-elections-no-female-candidates-1","k":"SO","date":"2012-09-30"},{"year":2012,"title":"ANGOLA: Legislative Elections - No Women Presidential Candidates","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/4173-angola-legislative-elections-no-women-presidential-candidates","k":"AO","date":"2012-09-04"},{"year":2012,"title":"SOUTH SUDAN: South Sudan Marks First Year of Independence","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3997-south-sudan-south-sudan-marks-first-year-of-independence","k":"SS","date":"2012-07-22"},{"year":2012,"title":"CONGO BRAZZAVILLE Legislative Elections July 15: 124 Women Candidates","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3960-congo-brazzaville-legislative-elections-july-15-124-women-candidates","k":"CG","date":"2012-07-15"},{"year":2012,"title":"MALI Elections-Postponed to July: No Women Candidates","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3887-mali-elections-postponed-to-july-no-women-candidates","k":"ML","date":"2012-07-02"},{"year":2012,"title":"LIBYA National Conference Elections: 625 Women Candidates","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3886-libya-national-conference-elections-625-women-candidates","k":"LY","date":"2012-07-02"},{"year":2012,"title":"DRC: Elections originally scheduled for 13th of June, postponed or cancelled.","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3880-drc-elections-originally-scheduled-for-13th-of-june-postponed-or-cancelled","k":"CD","date":"2012-07-02"},{"year":2012,"title":"SENEGAL Parliamentary Elections, July 1","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3879-senegal-parliamentary-elections-july-1","k":"SN","date":"2012-07-02"},{"year":2012,"title":"EGYPT: 2nd Runoff Presidential Elections and what it means for women","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3807-egypt-2nd-runoff-presidential-elections-and-what-it-means-for-women","k":"EG","date":"2012-06-18"},{"year":2012,"title":"LESOTHO: Parliarmentary Elections May 26th: No Female Candidates","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3689-lesotho-parliarmentary-elections-may-26th-no-female-candidates-1","k":"LS","date":"2012-06-01"},{"year":2012,"title":"EGYPT: Presidential Election: One Female Candidate","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3583-egypt-presidential-election-may-2012","k":"EG","date":"2012-05-16"},{"year":2012,"title":"ALGERIA Legislative Election 2012","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3570-algerian-parliamentary-elections-one-female-candidate","k":"DZ","date":"2012-05-15"},{"year":2012,"title":"GAMBIA Legislative Elections 2012: Four Women Candidates","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3260-gambia-legislative-elections-2012-no-female-candidates","k":"GM","date":"2012-04-05"},{"year":2012,"title":"GUINEA BISSAU Presidential Election 2012: No Women Candidates","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/3170-guinea-bissau-presidential-elections-no-women-candidates","k":"GW","date":"2012-03-25"},{"year":2012,"title":"SENEGAL Presidential Election 2012: Two Women Candidates","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2012-elections-monitoring/2893-senegal-presidential-election-2012","k":"SN","date":"2012-02-24"},{"year":2011,"title":"GABON Legislative Election 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2341-gabon-legislative-election-2011","k":"GA","date":"2011-12-16"},{"year":2011,"title":"COTE D'IVOIRE Legislative Election 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2269-cote-divoire-legislative-elections-2011","k":"CI","date":"2011-12-08"},{"year":2011,"title":"EGYPT Parliamentary Election 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2239-egypt-parliamentary-election-2011-","k":"EG","date":"2011-11-30"},{"year":2011,"title":"DRC Presidential & Parliamentary Elections 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2129-drc-presidential-election-2011","k":"CD","date":"2011-11-28"},{"year":2011,"title":"GAMBIA Presidential Election 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2126-gambia-presidential-election-2011","k":"GM","date":"2011-11-26"},{"year":2011,"title":"MOROCCO Parliamentary Election 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2124-morocco-parlamentary-elections-2011","k":"MA","date":"2011-11-25"},{"year":2011,"title":"LIBERIA Presidential Election 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/1983-liberia-2011-election-the-first-african-country-to-elect-a-female-head-of-state-hits-a-rocky-road-in-this-years-elections","k":"LR","date":"2011-11-09"},{"year":2011,"title":"RWANDA Parliamentary Election 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2800-rwanda-parliamentary-election-2011","k":"RW","date":"2011-11-01"},{"year":2011,"title":"TUNISIA Constituent Assembly Elections 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/1982-tunisia-elections-2011","k":"TN","date":"2011-11-01"},{"year":2011,"title":"CAMEROON Presidential Elections 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2005-cameroon-2011-presidential-election-for-the-first-time-two-women-were-candidates-in-the-2011-presidential-election","k":"CM","date":"2011-10-30"},{"year":2011,"title":"CAPE VERDE: Presidential & Parliamentary Elections 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2795-cape-verde-presidential-a-parliamentary-elections-2011","k":"CV","date":"2011-08-07"},{"year":2011,"title":"SAO TOME AND PRINCIPE Presidential Election 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2801-sao-tome-and-principe-presidential-election-2011","k":"ST","date":"2011-07-17"},{"year":2011,"title":"SEYCHELLES Presidential & Parliamentary Elections 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2802-seychelles-presidential-a-parliamentary-elections-2011","k":"SC","date":"2011-05-16"},{"year":2011,"title":"BENIN Legislative Election 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2794-benin-legislative-election-2011","k":"BJ","date":"2011-04-30"},{"year":2011,"title":"NIGERIA Presidential & Parliamentary Elections 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2799-nigeria-presidential-a-parliamentary-elections-2011","k":"NG","date":"2011-04-09"},{"year":2011,"title":"DJIBOUTI Presidential Election 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2806-djibouti-presidential-election-2011","k":"DJ","date":"2011-04-08"},{"year":2011,"title":"ZAMBIA Parliamentary Election 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2805-zambia-parliamentary-election-2011","k":"ZM","date":"2011-02-20"},{"year":2011,"title":"UGANDA Parliamentary Election 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2804-uganda-parliamentary-election-2011","k":"UG","date":"2011-02-18"},{"year":2011,"title":"CHAD Parliamentary Election 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2797-chad-parliamentary-election-2011","k":"TD","date":"2011-02-13"},{"year":2011,"title":"NIGER Presidential & Parliamentary Elections 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2798-niger-presidential-a-parliamentary-elections-2011","k":"NE","date":"2011-01-31"},{"year":2011,"title":"Central African Republic Presidential & Parliamentary Elections 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2796-central-african-republic-presidential-a-parliamentary-elections-2011","k":"CF","date":"2011-01-23"},{"year":2011,"title":"SOUTH SUDAN Referendum 2011","url":"https://www.mewc.org/index.php/tools/political-participation-a-election-monitroing/2011-elections-monitoring/2803-south-sudan-referendum-2011","k":"SS","date":"2011-01-09"}]}, pastSnapshots={"2012":{"date":"2012-10-31","source":"https://archive.ipu.org/wmn-e/arc/classif311012.htm","counts":{"RW":[80,45],"SC":[32,14],"SN":[150,64],"ZA":[400,169],"MZ":[250,98],"TZ":[350,126],"UG":[386,135],"AO":[220,75],"GA":[114,18],"BF":[111,17],"ZW":[214,32],"TD":[188,28],"CM":[180,25],"DJ":[65,9],"SO":[275,38],"SZ":[66,9],"NE":[113,15],"SL":[124,16],"CF":[104,13],"ZM":[157,18],"TG":[81,9],"CI":[254,28],"LR":[73,8],"ML":[147,15],"GQ":[100,10],"GW":[100,10],"KE":[224,22],"CD":[492,44],"BJ":[83,7],"GH":[230,19],"DZ":[462,146],"BI":[105,32],"ET":[547,152],"TN":[217,58],"SS":[332,88],"LS":[120,31],"SD":[354,87],"NA":[78,19],"MW":[193,43],"MR":[95,21],"ER":[150,33],"CV":[72,15],"MU":[69,13],"ST":[55,10],"MG":[365,64],"MA":[395,67],"LY":[200,33],"BW":[63,5],"GM":[53,4],"CG":[136,10],"NG":[352,24],"KM":[33,1],"EG":[508,10]}},"2013":{"date":"2013-09-01","source":"https://archive.ipu.org/wmn-e/arc/classif010913.htm","counts":{"RW":[80,45],"SC":[32,14],"SN":[150,64],"ZA":[400,169],"MZ":[250,98],"ZM":[157,18],"LR":[73,8],"GH":[275,30],"CI":[249,26],"ML":[147,15],"CD":[492,44],"BJ":[83,7],"TZ":[350,126],"UG":[386,135],"AO":[220,75],"DZ":[462,146],"ZW":[270,85],"BI":[105,32],"ET":[547,152],"LS":[120,32],"TN":[217,58],"SS":[332,88],"SD":[354,87],"NA":[78,19],"MW":[193,43],"MR":[95,21],"GQ":[100,22],"ER":[150,33],"CV":[72,15],"MU":[69,13],"KE":[350,65],"ST":[55,10],"MG":[366,64],"MA":[395,67],"LY":[200,33],"GA":[114,18],"BF":[127,20],"TG":[91,14],"TD":[188,28],"GW":[100,14],"CM":[180,25],"SO":[275,38],"SZ":[66,9],"NE":[113,15],"DJ":[55,7],"SL":[121,15],"BW":[63,5],"GM":[53,4],"CG":[136,10],"NG":[360,24],"KM":[33,1]}},"2014":{"date":"2014-08-01","source":"https://archive.ipu.org/wmn-e/arc/classif010814.htm","counts":{"RW":[80,51],"SC":[32,14],"SN":[150,65],"ZA":[400,163],"LR":[73,8],"GH":[275,30],"ZM":[158,17],"CD":[498,53],"BW":[63,6],"ML":[147,14],"CI":[254,24],"GM":[53,5],"BJ":[83,7],"GN":[114,25],"CV":[72,15],"KE":[350,67],"BF":[127,24],"MU":[69,13],"MZ":[250,98],"AO":[220,81],"TZ":[350,126],"UG":[386,135],"DZ":[462,146],"ZW":[270,85],"CM":[180,56],"BI":[105,32],"TN":[217,61],"ET":[547,152],"LS":[120,32],"SS":[332,88],"NA":[78,20],"MR":[147,37],"SD":[354,86],"GQ":[100,24],"MG":[147,34],"ER":[150,33],"ST":[55,10],"TG":[91,16],"MA":[395,67],"MW":[192,32],"LY":[200,33],"GA":[120,18],"TD":[188,28],"SO":[275,38],"GW":[102,14],"NE":[113,15],"DJ":[55,7],"SL":[124,15],"CG":[136,10],"NG":[360,24],"SZ":[65,4],"KM":[33,1]}},"2016":{"date":"2016-05-01","source":"https://archive.ipu.org/wmn-e/arc/classif010516.htm","counts":{"RW":[80,51],"SC":[32,14],"SN":[150,64],"ZA":[399,169],"NA":[104,43],"MU":[69,8],"LR":[73,8],"GH":[275,30],"BW":[63,6],"BF":[127,12],"GM":[53,5],"CI":[251,23],"CD":[492,44],"ML":[147,13],"MZ":[250,99],"ET":[547,212],"AO":[220,81],"TZ":[372,136],"BI":[121,44],"UG":[427,143],"SS":[332,88],"MR":[147,37],"LS":[120,30],"GQ":[100,24],"CV":[72,17],"ER":[150,33],"GN":[114,25],"MG":[151,31],"KE":[350,69],"ST":[55,10],"TG":[91,16],"MA":[395,67],"MW":[192,32],"LY":[188,30],"TD":[188,28],"EG":[596,89],"NE":[171,25],"GA":[120,17],"SO":[275,38],"GW":[102,14],"DJ":[55,7],"ZM":[158,20],"SL":[121,15],"CF":[128,11],"CG":[136,10],"BJ":[83,6],"SZ":[65,4],"NG":[360,20],"KM":[33,1],"DZ":[462,146],"ZW":[270,85],"TN":[217,68],"CM":[180,56],"SD":[426,130]}},"2017":{"date":"2017-01-01","source":"https://archive.ipu.org/wmn-e/arc/classif010117.htm","counts":{"RW":[80,49],"NG":[360,20],"SN":[150,64],"ZA":[398,167],"NA":[104,43],"MZ":[250,99],"ET":[547,212],"AO":[220,84],"TD":[188,24],"GH":[275,35],"SL":[121,15],"LR":[73,9],"MU":[69,8],"CI":[253,29],"BF":[127,14],"DJ":[65,7],"BI":[121,44],"TZ":[393,143],"UG":[449,154],"ZW":[270,88],"DZ":[462,146],"TN":[217,68],"CM":[180,56],"SD":[426,130],"SS":[383,109],"MR":[147,37],"LS":[120,30],"SO":[264,64],"GQ":[100,24],"CV":[72,17],"ER":[150,33],"GN":[114,25],"SC":[33,7],"MA":[395,81],"KE":[350,68],"MG":[151,29],"ST":[55,10],"ZM":[167,30],"TG":[91,16],"GA":[117,20],"NE":[171,29],"MW":[192,32],"LY":[188,30],"EG":[596,89],"GW":[102,14],"BW":[63,6],"GM":[53,5],"CD":[492,44],"ML":[147,13],"CF":[140,12],"CG":[136,10],"BJ":[83,6],"SZ":[65,4],"KM":[33,2]}},"2019":{"date":"2019-12-01","source":"https://data.ipu.org/women-ranking/?date_month=12&date_year=2019","counts":{"RW":[80,49],"ZA":[397,184],"NA":[96,41],"SN":[165,69],"MZ":[250,103],"ET":[547,212],"TZ":[393,145],"BI":[121,44],"UG":[459,160],"ZW":[270,86],"CM":[180,56],"AO":[220,66],"SS":[383,109],"DJ":[65,17],"DZ":[462,119],"SO":[275,67],"CV":[72,17],"LS":[120,28],"MW":[192,44],"GN":[114,26],"TN":[217,49],"ER":[150,33],"KE":[349,76],"SC":[33,7],"GQ":[100,21],"MA":[395,81],"MR":[153,31],"MU":[70,14],"ZM":[167,30],"GA":[134,24],"NE":[171,29],"TG":[91,15],"LY":[188,30],"MG":[151,24],"TD":[168,25],"EG":[596,89],"ST":[55,8],"GW":[102,14],"BF":[127,17],"GH":[275,36],"LR":[73,9],"SL":[146,18],"CG":[151,17],"CI":[255,28],"BW":[65,7],"GM":[58,6],"CD":[500,50],"ML":[147,14],"CF":[140,12],"SZ":[69,5],"BJ":[83,6],"KM":[33,2],"NG":[355,12]}},"2020":{"date":"2020-12-01","source":"https://data.ipu.org/women-ranking/?date_month=12&date_year=2020","counts":{"RW":[80,49],"ZA":[400,187],"NA":[104,45],"SN":[165,71],"MZ":[250,106],"ET":[547,212],"BI":[123,47],"TZ":[384,141],"UG":[459,160],"CM":[180,61],"ZW":[270,86],"AO":[220,66],"SS":[383,109],"ML":[147,41],"EG":[591,162],"DJ":[65,17],"DZ":[462,119],"CV":[72,18],"TN":[217,54],"SO":[275,67],"SC":[33,8],"ST":[55,13],"LS":[120,28],"MW":[192,44],"KE":[349,76],"GQ":[100,21],"MA":[395,81],"MR":[153,31],"MU":[70,14],"TG":[91,17],"MG":[151,27],"NE":[171,29],"ZM":[167,28],"KM":[24,4],"GN":[114,19],"LY":[188,30],"TD":[162,25],"GA":[142,21],"GW":[102,14],"GH":[275,36],"CD":[500,64],"LR":[73,9],"SL":[146,18],"CI":[255,29],"CG":[151,17],"BW":[65,7],"SZ":[73,7],"CF":[140,12],"GM":[58,5],"BJ":[83,6],"BF":[127,8],"NG":[360,13]}},"2021":{"date":"2021-12-01","source":"https://data.ipu.org/women-ranking/?date_month=12&date_year=2021","counts":{"RW":[80,49],"ZA":[395,184],"NA":[104,46],"SN":[165,71],"ET":[425,181],"MZ":[250,106],"CV":[72,28],"BI":[123,47],"TZ":[388,143],"CM":[180,61],"UG":[556,188],"SS":[550,178],"TD":[93,30],"ZW":[270,86],"AO":[220,65],"EG":[592,164],"ML":[121,33],"TN":[217,57],"DJ":[65,17],"NE":[166,43],"SO":[275,67],"ST":[55,13],"LS":[120,28],"GQ":[100,23],"MW":[192,44],"SC":[35,8],"MA":[395,90],"KE":[347,75],"MR":[153,31],"MU":[70,14],"TG":[91,17],"MG":[151,27],"KM":[24,4],"GA":[142,23],"LY":[188,30],"ZM":[166,25],"GH":[275,40],"CI":[254,36],"GW":[102,14],"CF":[140,18],"CD":[500,64],"SL":[146,18],"CG":[151,17],"LR":[73,8],"BW":[65,7],"SZ":[73,7],"GM":[58,5],"BJ":[83,7],"DZ":[407,33],"BF":[127,8],"NG":[360,13]}},"2022":{"date":"2022-12-01","source":"https://data.ipu.org/women-ranking/?date_month=12&date_year=2022","counts":{"RW":[80,49],"ZA":[400,186],"NA":[104,46],"SN":[165,73],"MZ":[250,106],"ET":[470,195],"AO":[220,86],"CV":[72,28],"BI":[123,47],"TZ":[388,143],"CM":[180,61],"UG":[556,188],"SS":[550,178],"GQ":[100,31],"ZW":[265,81],"GN":[81,24],"ML":[147,42],"EG":[591,163],"LS":[121,32],"TN":[217,57],"DJ":[65,17],"TD":[197,51],"NE":[166,43],"MA":[395,95],"KE":[350,82],"MW":[192,44],"SC":[35,8],"MR":[153,31],"MU":[70,14],"SO":[274,54],"TG":[91,17],"MG":[151,28],"BF":[71,12],"KM":[24,4],"LY":[170,28],"GA":[143,22],"ZM":[166,25],"CG":[151,22],"GH":[275,40],"ST":[55,8],"CI":[254,36],"GW":[102,14],"SZ":[74,10],"CF":[140,18],"CD":[500,64],"SL":[146,18],"BW":[63,7],"LR":[73,8],"GM":[58,5],"DZ":[407,33],"BJ":[81,6],"NG":[360,13]}},"2023":{"date":"2023-12-01","source":"https://data.ipu.org/women-ranking/?date_month=12&date_year=2023","counts":{"RW":[80,49],"SN":[165,76],"ZA":[399,183],"NA":[104,46],"MZ":[250,108],"CV":[72,30],"ET":[472,195],"AO":[220,86],"BI":[123,47],"TZ":[393,147],"CM":[180,61],"UG":[556,188],"SS":[550,178],"GQ":[100,31],"ZW":[264,81],"GN":[81,24],"ML":[147,42],"SL":[149,42],"EG":[592,163],"BJ":[109,29],"LS":[121,32],"DJ":[65,17],"TD":[197,51],"GA":[98,24],"MA":[395,96],"KE":[348,81],"MR":[176,41],"SC":[35,8],"MW":[193,40],"MU":[70,14],"TG":[91,18],"SO":[274,54],"MG":[151,28],"SZ":[70,12],"BF":[71,12],"KM":[24,4],"LY":[170,28],"TN":[154,25],"ZM":[167,25],"CG":[151,22],"GH":[275,40],"ST":[55,8],"CI":[255,35],"CF":[140,18],"CD":[500,64],"BW":[63,7],"LR":[73,8],"GW":[102,10],"GM":[58,5],"DZ":[407,32],"NG":[358,14]}},"2025":{"date":"2025-12-01","source":"https://data.ipu.org/women-ranking/?date_month=12&date_year=2025","counts":{"RW":[80,51],"ZA":[399,179],"CV":[72,32],"NA":[104,44],"ET":[482,202],"SN":[165,68],"BI":[111,44],"TZ":[387,153],"AO":[220,86],"MZ":[248,95],"UG":[555,189],"CM":[180,61],"TD":[188,63],"SS":[550,178],"GQ":[100,31],"ML":[133,40],"ZW":[279,84],"GN":[81,24],"SL":[149,44],"EG":[596,160],"BJ":[109,29],"SC":[34,9],"DJ":[65,17],"LS":[120,30],"MA":[395,96],"KE":[342,80],"MR":[176,41],"SZ":[74,16],"GA":[139,30],"MW":[224,48],"NE":[194,38],"SO":[274,52],"BF":[71,13],"KM":[33,6],"MU":[67,12],"LY":[170,28],"TN":[152,24],"TG":[113,17],"ZM":[167,25],"CG":[151,22],"GH":[275,40],"ST":[55,8],"MG":[163,23],"CI":[254,34],"CD":[500,64],"CF":[140,16],"LR":[73,8],"BW":[67,6],"GM":[58,5],"DZ":[407,32],"NG":[356,15]}},"2026":{"date":"2026-11-01","source":"https://data.ipu.org/women-ranking/?date_month=11&date_year=2026","counts":{"RW":[80,51],"CV":[72,34],"ZA":[396,178],"NA":[104,44],"AO":[220,91],"SN":[165,68],"GN":[147,60],"BI":[111,44],"ET":[496,193],"MZ":[250,95],"TZ":[391,147],"UG":[529,187],"ST":[55,19],"CM":[180,61],"TD":[188,63],"SS":[550,178],"GQ":[100,31],"ML":[133,40],"ZW":[279,84],"SL":[149,42],"MA":[395,107],"EG":[596,160],"SC":[34,9],"DJ":[65,17],"BJ":[109,28],"LS":[120,30],"MR":[176,41],"ZM":[272,63],"KE":[348,80],"GA":[139,30],"TG":[111,24],"MW":[227,47],"SZ":[74,15],"NE":[194,38],"BF":[58,11],"SO":[274,52],"KM":[33,6],"MU":[67,12],"LY":[170,28],"MG":[163,26],"TN":[152,24],"CI":[255,38],"CG":[151,22],"GH":[276,40],"CD":[500,64],"LR":[73,8],"CF":[139,13],"BW":[67,6],"GM":[58,5],"DZ":[407,25],"NG":[356,15]}}};
@@ -1051,7 +1439,7 @@ function renderMast(){
  mast.innerHTML=`<button class=brand aria-label="Make Every Woman Count" onclick="goScene(-1)">${logo}<span>Make Every<br>Woman<br>Count</span></button>
  <nav id=topTabs aria-label="${T('Chapters','Chapitres')}">${order.map(i=>`<div data-pos=${i} class="splitTab ${i===6?'extraData':''}"  onpointerenter="hoverTab(event,${i})" onpointerleave="leaveTab(event)"><button class=chapter onclick="${i===6?"openPage('observatory')":'goScene('+(i-1)+')'}">${labels[i]}</button><button class=chev id=chev${i} aria-label="${labels[i]} · ${navHint(i)} · Menu" aria-expanded="false" aria-controls=fly${i} onclick="swapFly(${i})">${downMark}</button>
  <div class="flyout ${i>=4?'atEnd':''}" id=fly${i} hidden><div>${navHint(i)}</div>${menuItems(i)}</div></div>`).join('')}</nav>
- <div class=tools><div class=line><button lang=en aria-pressed="${!fr}" onclick="siteLang(false)">EN</button><i></i><button lang=fr aria-pressed="${fr}" onclick="siteLang(true)">FR</button></div>
+ <div class=tools><div class=line><button lang=en aria-label="English" aria-pressed="${!fr}" onclick="siteLang(false)">EN</button><i></i><button lang=fr aria-label="Français" aria-pressed="${fr}" onclick="siteLang(true)">FR</button></div>
  <button class="pill askTop" onclick="startAsk()">${dotMark()} ${T('Ask MEWC','Question')}</button>
  <button class=menuKey id=menuKey aria-expanded=false aria-controls=mobileNav aria-label="Menu" onclick="toggleMobile()"><svg width=24 height=20 viewBox="0 0 24 20" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 4h20M2 10h20M2 16h20"/></svg></button></div>
  <div hidden id=mobileNav><div class=mobHead>${T('Explore MEWC','Explorer MEWC')}<button aria-label="${T('Close','Fermer')}" onclick="closeMenus(true)">×</button></div>${order.map(i=>`<details name=mobile-chapter><summary>${labels[i]}<small>${navHint(i)}</small>${downMark}</summary>${i===6?'':`<button onclick="goScene(${i-1})">${T('Go to chapter','Voir le chapitre')} ↗</button>`}${menuItems(i)}</details>`).join('')}</div>`
@@ -1092,6 +1480,7 @@ function toggleMobile(){
  closeMenus();mobileOpen=true;$('mobileNav').hidden=false;$('mobileNav').scrollTop=0;$('menuKey').setAttribute('aria-expanded','true')
 }
 function startAsk(){closeMenus();ask()}
+function storyTitle(){return T('Make Every Woman Count · Africa in Session','Chaque femme compte · L’Afrique en séance · MEWC')}
 function siteLang(lang){
  closeMenus()
  if(fr===lang)return
@@ -1099,6 +1488,7 @@ function siteLang(lang){
  for(let k of ['directoryQ','directoryR','bookQ','bookC','bookR','bookT','bookY','odYear','odDRegion','odDCountry','odHas','odArea'])if($(k))stash[k]=$(k).type==='checkbox'?$(k).checked:$(k).value
  fr=lang;content()
  if(routeNow)renderDesk()
+ else document.title=storyTitle()
  for(let [k,x] of Object.entries(stash)){let el=$(k);if(!el)continue;if(el.type==='checkbox')el.checked=x;else el.value=x;el.dispatchEvent(new Event(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input'))}
 }
 function goScene(n,k){
@@ -1115,7 +1505,7 @@ function hideDesk(focus=true,save=true){
  for(let i of ['intro','art','text'])$(i).removeAttribute('inert')
  $('pageContent').replaceChildren()
  if(save&&location.hash){try{history.replaceState(null,'',location.href.split('#')[0])}catch{location.hash=''}}
- document.title='Make Every Woman Count · Africa in Session'
+ document.title=storyTitle()
  scrollTo(0,Math.round(storyPosition*limit()))
  paint();syncMast();resetEyes()
  if(focus)(lastFocus?.isConnected&&!lastFocus.closest('[hidden]')?lastFocus:document.querySelector('.chapter[aria-current=true]'))?.focus({preventScroll:true})
@@ -1146,10 +1536,19 @@ function renderDesk(){
  if(routeNow==='archive')updateArchive()
  if(routeNow==='profiles')updateDirectory()
  $('deskScroll').scrollTop=0
- const tab=document.querySelector('#deskTabs [aria-current=true]')
- if(tab)tab.parentElement.scrollLeft=Math.max(0,tab.offsetLeft-tab.parentElement.offsetLeft-18)
+ revealDeskTab()
  $('pageContent').focus({preventScroll:true})
  syncMast()
+}
+function revealDeskTab(){
+ const tab=document.querySelector('#deskTabs [aria-current=true]')
+ if(!tab)return
+ const rail=tab.parentElement
+ // offsetLeft is relative to the scrollable rail. Keep the active tab
+ // fully readable after a tablet rotates or its split view changes size.
+ if(tab.offsetLeft<rail.scrollLeft)rail.scrollLeft=tab.offsetLeft
+ else if(tab.offsetLeft+tab.offsetWidth>rail.scrollLeft+rail.clientWidth)
+   rail.scrollLeft=tab.offsetLeft+tab.offsetWidth-rail.clientWidth
 }
 function bootDesk(){
  const readHash=()=>{let [r,k]=location.hash.slice(1).split('/');if(pageGroup(r)>=0)openPage(r,k,false);else if(routeNow)hideDesk(false,false)}
@@ -1364,7 +1763,12 @@ function softList(items){
 }
 function mediaView(r){
  const d=mewcWeb,partner=d+'community/mewc-partners',org=d+'about-us/what-is-mewc',join=d+'about-us/get-involved',contact=d+'about-us/contact-us'
- const to=(slug,label)=>pageJump(slug,label),pict=i=>`<img class=featurePhoto src="${deskPhotos[i]}" alt="">`
+ const photoAlt=[
+   T('A woman in a purple shirt uses a laptop with a blue keyboard.','Une femme en chemise violette utilise un ordinateur portable au clavier bleu.'),
+   T('Three people laugh together at a table with two laptops and notebooks.','Trois personnes rient autour d’une table avec deux ordinateurs portables et des carnets.'),
+   T('A group works around a wooden table with laptops, one displaying a chart.','Un groupe travaille autour d’une table en bois avec des ordinateurs portables. Un écran affiche un graphique.')
+ ]
+ const to=(slug,label)=>pageJump(slug,label),pict=i=>`<img class=featurePhoto src="${deskPhotos[i]}" alt="${siteEsc(photoAlt[i])}">`
  const intro=(a,b,c)=>`<div class=deskIntro>${pageTitle(a,b)}<p>${c}</p></div>`
  const btn=(call,label)=>`<button class=moreLink onclick="${call}">${label} ↗</button>`
  const lead=(a,b,c,actions,visual)=>`<div class=spread><div class=mediaTitle>${pageTitle(a,b)}<p>${c}</p><div class=deskActions>${actions}</div></div>${visual}</div>`
@@ -1379,7 +1783,7 @@ function mediaView(r){
  `<div class=bookHead><h2>${T('From the newsroom','À la une')}</h2>${sourceList(d+'news-1',T('MEWC news','Actualités du MEWC'))}</div>`+
  softList([[T('Ghana elected its first woman vice-president','Le Ghana élit sa première vice-présidente'),T('In December 2024, Naana Jane Opoku-Agyemang made history. MEWC’s election analysis also follows the women who stood for parliament.','En décembre 2024, Naana Jane Opoku-Agyemang est entrée dans l’histoire. Le MEWC a aussi suivi les candidates aux élections législatives.'),gh,'MEWC · Ghana'],...articles.slice(1)])+
  `<div class=deskActions>${sourceList(d+'blog-main',T('Read the blog','Lire le blog'))}${to('audio',T('Podcasts & film','Podcasts et film'))}</div>`
- case 'features':return lead(T('Her first','Son premier'),T('line of code','programme'),stories[0][3],sourceList(stories[0][4],stories[0][5]),pict(0))+
+ case 'features':return lead(T('Her first','Sa première'),T('line of code','ligne de code'),stories[0][3],sourceList(stories[0][4],stories[0][5]),pict(0))+
  `<div class=bookHead><h2>${T('A workshop for a school club','Un atelier pour un club scolaire')}</h2><span class=eyebrow>${T('Activity idea','Idée d’activité')}</span></div>`+softList([
  [T('Listen first','Commencer par écouter'),T('Ask girls to identify a problem they see on the way to school or in their classroom. Pick one the group can explore safely.','Invitez les filles à décrire une difficulté rencontrée en classe ou sur le chemin de l’école. Choisissez un sujet que le groupe peut explorer en sécurité.')],
  [T('Sketch the first screen','Dessiner le premier écran'),T('Give each team paper and pencils. A classmate should be able to try out the idea by pointing to the next step on the page.','Distribuez du papier et des crayons. Une camarade doit pouvoir tester le projet en montrant du doigt la prochaine étape sur la feuille.')],
@@ -1398,13 +1802,13 @@ function mediaView(r){
  [T('School or charity','École ou association'),projects[0][1],to('features',T('Workshop idea','Idée d’atelier'))],
  [T('University or research team','Université ou équipe de recherche'),T('Compare data definitions across two election reports. Document the source and date of every figure before sharing it.','Comparez les définitions de deux rapports électoraux. Documentez la date et la source de chaque chiffre avant de le diffuser.'),to('archive',T('Open the archive','Ouvrir les archives'))],
  [T('Women’s network','Réseau de femmes'),T('Invite advocates in two countries to discuss a shared concern and choose one action they could take together.','Invitez des militantes de deux pays à parler d’un enjeu commun et à choisir une action conjointe.'),to('partners',T('Partner directory','Annuaire'))]])
- case 'about':return lead(T('Make every','Make every'), 'woman count',T('Since 2010, Make Every Woman Count has documented women’s rights across Africa. Its research helps communities ask what their governments have promised and what has changed.','Depuis 2010, Make Every Woman Count documente les droits des femmes en Afrique. Ses recherches aident les communautés à examiner les engagements publics et les progrès accomplis.'),watch+sourceList(org,T('About MEWC','À propos du MEWC')),illustration)+softList([[T('Follow the evidence','Suivre les données'),T('Start with one election, compare countries, then trace changes over time.','Commencez par une élection, comparez les pays et suivez leur évolution.'),to('work',T('Explore the work','Voir les travaux'))]])
+ case 'about':return lead(T('Make every','Chaque femme'),T('woman count','compte'),T('Since 2010, Make Every Woman Count has documented women’s rights across Africa. Its research helps communities ask what their governments have promised and what has changed.','Depuis 2010, Make Every Woman Count documente les droits des femmes en Afrique. Ses recherches aident les communautés à examiner les engagements publics et les progrès accomplis.'),watch+sourceList(org,T('About MEWC','À propos du MEWC')),illustration)+softList([[T('Follow the evidence','Suivre les données'),T('Start with one election, compare countries, then trace changes over time.','Commencez par une élection, comparez les pays et suivez leur évolution.'),to('work',T('Explore the work','Voir les travaux'))]])
  case 'work':return intro(T('Our','Notre'),T('work','travail'),T('MEWC follows political participation and the rights of women across 55 African countries.','Le MEWC suit la participation politique et les droits des femmes dans 55 pays africains.'))+softList([
  [T('Monitor elections','Suivi électoral'),T('Track candidates, parliamentary representation and electoral changes through the original reports.','Consultez les rapports sur les candidatures, la représentation parlementaire et les réformes électorales.'),to('archive',T('Find a report','Trouver un rapport'))],
  [T('Make comparisons','Comparaisons'),T('See how women’s representation varies across countries on the same date.','Comparez la représentation des femmes dans différents pays à la même date.'),to('observatory',T('Data Observatory','Observatoire'))],
  [T('Support advocacy','Appui au plaidoyer'),T('Take a country brief, a source and a chart into the next conversation.','Apportez à votre prochaine réunion une fiche, une source et un graphique.'),to('resources',T('Open the toolkit','Ouvrir les outils'))]])
  case 'partners':return intro(T('Working','Nos'),T('partners','partenaires'),T('Organisations featured in MEWC’s published directory and coalition network.','Organisations citées dans l’annuaire du MEWC et dans son réseau de coalitions.'))+softList([
- ['NUWA · Tanzania',T('Njombe Usawa Women Association works with rural communities on health and women’s rights to property and inheritance.','Njombe Usawa Women Association travaille avec les communautés rurales sur la santé et les droits de propriété et de succession des femmes.'),partnerLink],
+ ['NUWA · '+nameOf('TZ'),T('Njombe Usawa Women Association works with rural communities on health and women’s rights to property and inheritance.','Njombe Usawa Women Association travaille avec les communautés rurales sur la santé et les droits de propriété et de succession des femmes.'),partnerLink],
  ['AFPDE · '+nameOf('CD'),T('The Association des femmes pour la Promotion et le Développement Endogène supports women and girls in South Kivu.','L’Association des femmes pour la Promotion et le Développement Endogène soutient les femmes et les filles au Sud-Kivu.'),partnerLink],
  ['SOAWR',T('Explore the coalition working on the rights of women in Africa.','Découvrez la coalition pour les droits des femmes en Afrique.'),'https://soawr.org/soawr-members/make-every-woman-count-mewc/',T('MEWC member profile','Fiche du MEWC')]])
  case 'contact':return lead(T('Get in','Nous'),T('touch','contacter'),T('Use MEWC’s official contact page for organisational enquiries. For a question about a figure, include its country, date and source.','Utilisez la page de contact officielle pour toute demande. Si votre question porte sur un chiffre, précisez le pays, la date et la source.'),sourceList(contact,T('Contact MEWC','Contacter le MEWC'))+to('network',T('Partnership ideas','Idées de partenariat')),illustration)
@@ -1720,7 +2124,7 @@ const mewcChat=(()=>{
    }
    return {keys:[...new Set(matched.sort((a,b)=>a[0]-b[0]).map(a=>a[1]))],rest:norm(text)}
  }
- function initial(){return {k:typeof argNow!=='undefined'&&ids.includes(argNow)?argNow:selected,previous:null,lastKeys:[],year:'2024'}}
+ function initial(){return {k:typeof argNow!=='undefined'&&ids.includes(argNow)?argNow:selected,previous:null,lastKeys:[],year:'2024',evidence:null}}
  function observations(){
    if(typeof surveyYears!=='undefined')return surveyYears
    return {...(typeof pastSnapshots!=='undefined'?pastSnapshots:{}),2024:{date:'2024-12-01',source:ipu,counts:Object.fromEntries(ids.map(k=>[k,value(k)]))}}
@@ -1746,8 +2150,35 @@ const mewcChat=(()=>{
    const c=nameOf(k),b=nameOf(k==='RW'?'GH':'RW')
    return [L('Women in parliament in '+c+'?',c+' · Quelle part de femmes au parlement ?'),L('Compare '+c+' and '+b,'Comparer '+c+' et '+b),L('Which countries had the highest representation?','Quels pays avaient la plus forte représentation ?'),L('Find election reports for '+c,'Rapports électoraux · '+c)]
  }
+ const greeting=/^(hi|hello|bonjour|salut|hey|help|aide|what can you do|merci|thanks|thank you)( mewc)?$/
+ // Only an unqualified citation request can reuse a previous answer. Keep
+ // country names, dates and measures intact when someone asks for a new source.
+ function sourceTopic(q){
+   const cue=/\b(sources?|citations?|references?|evidence|cite|citer|where did you (?:get|find)|where (?:did|do|does)(?= .+ come from)|d ou (?:vient|viennent|provient|proviennent|tirez vous))\b/g
+   const topic=norm(q.replace(cue,' ').replace(/ come from$/,''))
+   if(topic===q)return q
+   const filler=/\b(what|s|is|are|please|can|could|you|give|me|show|provide|tell|get|find|the|this|that|these|those|your|it|for|of|a|figures?|numbers?|data|answer|quelles?|est|sont|la|le|les|une?|de|du|des|ce|ces|cette|pour|chiffres?|reponse|donnees?|voir|afficher|merci|svp|s il vous plait)\b/g
+   if(!norm(topic.replace(filler,' ')))return ''
+   return topic.replace(/^(?:(?:what is|what s|what are|please|show|quelle est|quelles sont|voir|the|for|of|on|la|le|les|de|des|du|pour|sur) )+/,'')
+ }
  function query(s,state){
-   const q=norm(s), {keys,rest}=countrySearch(q),years=q.match(/\b(?:19|20)\d\d\b/g)||[]
+   const q=norm(s),topic=sourceTopic(q)
+   if(!topic&&q){
+     const prior=state.evidence
+     if(!prior)return {message:L('Which figure or report would you like a source for?','Pour quel chiffre ou rapport souhaitez-vous une source ?'),links:[],rows:[],next:suggestions(state.k).slice(0,2)}
+     // Rebuild the same dated answer in the current language, without
+     // changing the live conversation or chaining earlier citations.
+     const cited=lookup(prior.topic,{...prior.context})
+     const links=cited.links.map(([label,url])=>[url===gh?L('MEWC · Ghana election report','MEWC · Rapport électoral du Ghana'):label,url])
+     return {...cited,links,next:[]}
+   }
+   const {evidence,...context}=state
+   const result=lookup(topic,state)
+   if(!greeting.test(q))state.evidence=result.links.length?{topic,context}:null
+   return result
+ }
+ function lookup(q,state){
+   const {keys,rest}=countrySearch(q),years=q.match(/\b(?:19|20)\d\d\b/g)||[]
    const k=keys[0]||state.k
    const records=typeof archiveData!=='undefined'?archiveData.reports||[]:[]
    const obs=observations(),yearsAvailable=Object.keys(obs).sort(),base=years[0]||state.year||'2024'
@@ -1770,28 +2201,33 @@ const mewcChat=(()=>{
    const seats=/\b(wom[ae]n|parliament\w*|parlement\w*|legislature|mp[s]?|seat[s]?|share|percent\w*|depute\w*|femmes?|sieges?|representation|proportion|pourcentage|chambre|chamber|seats?|how many|combien|figure[s]?|stat[s]?)\b/.test(q)
    const unknown=()=>answer(L('I couldn’t find a supported answer in this offline collection. I can look up a country’s parliamentary figures or find election reports by year.','Cette collection hors ligne ne permet pas de répondre. Je peux chercher la part des femmes au parlement ou des rapports électoraux par année.'),{next:suggestions(k).slice(0,2)})
    const dated=()=>answer(L('I can’t verify that date. This collection has '+yearsAvailable.length+' dated parliamentary snapshots. For '+year+', the available date is '+date()+'.','Je ne peux pas confirmer cette date. Je dispose de '+yearsAvailable.length+' relevés parlementaires datés. Pour '+year+', la date disponible est le '+date()+'.'),{links:[ipuSrc],timeline:k,next:[nameOf(k)+' · '+year]})
-   if(/^(hi|hello|bonjour|salut|hey|help|aide|what can you do|merci|thanks|thank you)( mewc)?$/.test(q))return answer(L('I can compare countries, check parliamentary seats and help you find election reports. Which country interests you?','Je peux comparer les pays, vérifier les sièges parlementaires et trouver des rapports électoraux. Quel pays vous intéresse ?'),{next:suggestions(k).slice(0,2)})
+   if(greeting.test(q))return answer(L('I can compare countries, check parliamentary seats and help you find election reports. Which country interests you?','Je peux comparer les pays, vérifier les sièges parlementaires et trouver des rapports électoraux. Quel pays vous intéresse ?'),{next:suggestions(k).slice(0,2)})
    if(!keys.length&&/\bcongo\b/.test(q))return answer(L('Which Congo did you mean?','De quel Congo s’agit-il ?'),{next:[nameOf('CG'),nameOf('CD')]})
    if(keys.length&&k!==state.k){state.previous=state.k;state.k=k}
    if(!comparison&&/\b(reports?|archives?|publications?|rapports?|documents?|articles?)\b/.test(q)&&(!seats||/^(find|show|browse|search|list|trouver|chercher|voir|consulter)\b/.test(q)))return archive(keys[0]||((!years.length||/\b(its|their|that country|ce pays|ses)\b/.test(q))?state.k:null),years[0])
-   if(/\b(source[s]?|citation[s]?|reference[s]?|where did|evidence|where does)\b/.test(q)&&!current&&!post&&obs[base])return answer(L('The figures use filled seats in the lower or only chamber on '+date()+'. Shares are calculated directly from counts and rounded once.','Les chiffres portent sur les sièges pourvus de la chambre basse ou unique au '+date()+'. Les pourcentages sont calculés à partir des effectifs puis arrondis une fois.'),{links:is2024&&(k==='GH'||state.lastKeys.includes('GH'))?[ipuSrc,ghanaSrc]:[ipuSrc]})
    if(years.length>1||/\b(trend\w*|histoire|historique|evolution|tendance\w*|timeline|over time|au fil du temps|progression|progress)\b/.test(q)){
      return answer(L('The country timeline shows each dated count separately. Follow the dates and source links to compare years.','La chronologie du pays affiche chaque relevé séparément. Consultez les dates et les sources pour comparer les années.'),{timeline:k})
    }
    if(current||!obs[base]||/\b(yesterday|hier|last year|this year|projection\w*|demain|tomorrow|cette annee)\b/.test(rest))return dated()
-   if(mismatchedDate(rest,stamp)&&!(is2024&&k==='GH'&&/\b(elections?|scrutin|candidat\w*)\b/.test(rest)&&/\b(7|23|07)\b/.test(rest)))return dated()
+   if(mismatchedDate(rest,stamp)){
+     const election=post||/\b(elections?|scrutin|candidat\w*|registered voters|electrices inscrites)\b/.test(rest)
+     const onPollingDay=election&&!mismatchedDate(rest,'2024-12-07')
+     const atCutoff=post&&!mismatchedDate(rest,'2024-12-23')
+     if(!is2024||k!=='GH'||keys.length>1||!(onPollingDay||atCutoff))return dated()
+   }
    if(years[0])state.year=year
    if(/\b(which candidates|who was elected|who won|names|noms|quels candidats|quelles candidates)\b/.test(q))return unknown()
    const evidence=localNotes(q,keys,year,k)
    if(evidence)return answer(evidence.message,evidence)
    if(/\b(upper|gender pay|girls|girl|filles?|weather|rain|meteo|grocery|sector|transport|hours?|prices?|barriers?|vaccin\w*|conflict\w*|senat\w*|presiden\w*|cabinet|minister\w*|ministre\w*|population|votes?|voters?|votants?|fund\w*|finance\w*|sports?|why|pourquoi|education|technology|health|literacy|city|town|capital|flag|econom\w*|gdp|pib|population|income|salary|salaire|parties|political party|partis?)\b/.test(rest))return unknown()
    if(is2024&&k==='GH'&&keys.length<2&&!seats&&/\b(when|date|quand|quel jour)\b/.test(q)&&/\b(elections?|scrutin)\b/.test(q))return answer(L('Ghana held its presidential and parliamentary elections on 7 December 2024.','Les élections présidentielle et législatives ont eu lieu le 7 décembre 2024 au Ghana.'),{links:[ghanaSrc],profile:k})
-   if(!post&&is2024&&k==='GH'&&keys.length<2&&/\b(candidates?|candidats?)\b/.test(q))return answer(L('In Ghana’s 7 December 2024 parliamentary election, 119 of 801 candidates were women. This figure covers parliamentary candidacies.','Au scrutin législatif ghanéen du 7 décembre 2024, 119 des 801 candidatures étaient féminines. Ce chiffre porte sur les candidatures.'),{links:[ghanaSrc],profile:k})
-   if(is2024&&post&&k==='GH'&&keys.length<2&&(seats||/\b(elections?|scrutin|results?|resultats?|after|apres)\b/.test(q)))return answer(L('Ghana’s incoming parliament had 276 seats. As of 23 December 2024, MEWC was awaiting the official list of members. This report can’t confirm how many women won seats.','Le nouveau Parlement du Ghana comptait 276 sièges. Le 23 décembre 2024, MEWC attendait encore la liste officielle des membres. Le rapport ne confirme pas le nombre de femmes élues.'),{links:[ghanaSrc],next:[L('And before the election?','Et avant les élections ?')],profile:k})
+   if(!post&&is2024&&k==='GH'&&keys.length<2&&/\b(candidates?|candidats?|candidatures?)\b/.test(q))return answer(L('In Ghana’s 7 December 2024 parliamentary election, 119 of 801 candidates were women. This figure covers parliamentary candidacies.','Au scrutin législatif ghanéen du 7 décembre 2024, 119 des 801 candidatures étaient féminines. Ce chiffre porte sur les candidatures.'),{links:[ghanaSrc],profile:k})
+   if(is2024&&post&&k==='GH'&&keys.length<2&&(seats||/\b(elections?|scrutin|results?|resultats?|after|apres|elected|elu\w*)\b/.test(q)))return answer(L('Ghana’s incoming parliament had 276 seats. As of 23 December 2024, MEWC was awaiting the official list of members. This report can’t confirm how many women won seats.','Le nouveau Parlement du Ghana comptait 276 sièges. Le 23 décembre 2024, MEWC attendait encore la liste officielle des membres. Le rapport ne confirme pas le nombre de femmes élues.'),{links:[ghanaSrc],next:[L('And before the election?','Et avant les élections ?')],profile:k})
    if(post||/\b(candidat\w*|electors?|turnout)\b/.test(q))return dated()
    if(/\b(africa|afrique|world|monde|regional|region)\b/.test(rest)&&!rank&&!keys.length)return answer(L('On '+date()+', I have counts for '+ids.filter(value).length+' of the '+ids.length+' profiles. Missing counts limit continental comparisons.','Au '+date()+', je dispose de chiffres pour '+ids.filter(value).length+' des '+ids.length+' profils. Les données manquantes limitent les comparaisons continentales.'),{links:[ipuSrc],next:[suggestions(k)[2]]})
    const followYear=years.length===1&&/^(and |et |en |what about |how about |in |pour |au |for |le )*(?:19|20)\d\d$/.test(q)
-   if(!keys.length&&!comparison&&!rank&&!followYear&&!/^(and |what about |how about |et |avant |before )?(the |les |la )?(elections?|scrutin|before( the elections?)?|avant( les elections?)?|how many|combien|its share|what percentage|percentage|share|what percent|pourcentage|proportion|what about it|what about them|what about that|women in parliament|femmes au parlement|parliament|parlement|how many seats|how many women|seats|sieges|1 december 2024|2024)$/.test(q))return unknown()
+   const beforeSeats=seats&&/\b(pre election|before (the )?(elections?|vote|ballot)|avant (le |les |l )?(elections?|scrutin|vote)|parlement sortant|outgoing parliament)\b/.test(q)
+   if(!keys.length&&!comparison&&!rank&&!followYear&&!beforeSeats&&!/^(and |what about |how about |et |avant |before )?(the |les |la )?(elections?|scrutin|before( the elections?)?|avant( les elections?)?|how many|combien|its share|what percentage|percentage|share|what percent|pourcentage|proportion|what about it|what about them|what about that|women in parliament|femmes au parlement|parliament|parlement|how many seats|how many women|seats|sieges|1 december 2024|2024)$/.test(q))return unknown()
    if(keys.length===1&&!seats&&!comparison&&!rank&&rest){
      const residual=rest.replace(/\b(the|what|how|is|that|this|about|et|and|of|tell|me|show|in|for|what|vs|do|dans|au|auquel|de|en|pour|du|nous|voir|parle|moi|la|des|le|l|les|before|avant|pre|elections?|scrutin|(?:19|20)\d\d|data|figures?|stats?|chiffres?|donnees|december|decembre|1|1er|did|it|fare|please|qu|est|il|qu'en|parliamentary)\b/g,'').trim()
      if(residual)return unknown()
@@ -1933,6 +2369,23 @@ const mewcChat=(()=>{
    input.style.height='auto'
    input.style.height=Math.min(100,input.scrollHeight)+'px'
  }
+ function fitViewport(){
+   if(!box.open)return
+   const v=window.visualViewport
+   // Keep pinch zoom native. A keyboard can pan Safari as well as shrink its view.
+   const keyboard=!!v&&Math.abs(v.scale-1)<.01&&innerHeight-v.height>80
+   box.toggleAttribute('data-keyboard',keyboard)
+   box.toggleAttribute('data-tight',(keyboard?v.height:innerHeight)<250)
+   if(keyboard){
+     box.style.setProperty('--mc-top',Math.max(0,v.offsetTop)+'px')
+     box.style.setProperty('--mc-height',Math.floor(v.height)+'px')
+   }
+ }
+ function resumeChat(){
+   // Selecting a suggestion or sending a question should leave the answer visible.
+   const target=matchMedia('(pointer:fine) and (min-width:961px)').matches?input:log
+   target.focus({preventScroll:true})
+ }
  function reply(q){
    q=q.trim().slice(0,500)
    if(!q)return
@@ -1942,7 +2395,7 @@ const mewcChat=(()=>{
    const turn=drawAnswer(q,query(q,session))
    chatHistory.push({q,prev})
    if(chatHistory.length>60){chatHistory.shift();log.firstElementChild.remove()}
-   input.value='';draft='';update();input.focus({preventScroll:true})
+   input.value='';draft='';update();resumeChat()
    log.scrollTop+=Math.min(turn.getBoundingClientRect().top-log.getBoundingClientRect().top-14,log.scrollHeight-log.clientHeight-log.scrollTop)
    $('chatClear').hidden=false
  }
@@ -1976,6 +2429,9 @@ const mewcChat=(()=>{
    })
    box.onclose=()=>{
      if(box.open)return
+     window.visualViewport?.removeEventListener('resize',fitViewport)
+     window.visualViewport?.removeEventListener('scroll',fitViewport)
+     window.removeEventListener('resize',fitViewport)
      stopSpeech();stopMic();draft=input.value
      if(focusBack?.isConnected)focusBack.focus({preventScroll:true})
      focusBack=null
@@ -2002,19 +2458,23 @@ const mewcChat=(()=>{
        <div id="chatStatus" role="status" hidden></div>
        <form class="mc-input">
          <button id="chatMic" type="button" title="${mic}" aria-label="${mic}" aria-pressed="false">${icon('M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8')}</button>
-         <textarea rows="1" autocapitalize="sentences" maxlength="500" aria-label="${L('Your question','Votre question')}" placeholder="${L('Ask about the data…','Votre question…')}"></textarea>
+         <textarea rows="1" enterkeyhint="send" autocapitalize="sentences" maxlength="500" aria-label="${L('Your question','Votre question')}" placeholder="${L('Ask about the data…','Votre question…')}"></textarea>
          <button id="chatSend" type="submit" aria-label="${submit}" title="${submit}" disabled>${icon('M12 20V4M5 11l7-7 7 7')}</button>
        </form>
        <div class="mc-note">${L('Local lookup · Check linked sources','Recherche locale · Vérifiez les sources')}</div>
      </div>`
    log=box.querySelector('.mc-body');input=box.querySelector('textarea');send=$('chatSend')
-   $('chatClear').onclick=()=>{reset();input.focus()}
+   $('chatClear').onclick=()=>{reset();resumeChat()}
    $('chatClose').onclick=()=>box.close()
    $('chatMic').onclick=dictate
    box.querySelector('form').onsubmit=e=>{e.preventDefault();reply(input.value)}
    input.oninput=update
    input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();reply(input.value)}}
    box.showModal()
+   fitViewport()
+   window.visualViewport?.addEventListener('resize',fitViewport)
+   window.visualViewport?.addEventListener('scroll',fitViewport)
+   window.addEventListener('resize',fitViewport)
    const oldDraft=draft
    if(chatHistory.length){
      for(const {q,prev} of chatHistory)drawAnswer(q,query(q,{...prev}))
@@ -2022,7 +2482,7 @@ const mewcChat=(()=>{
    }else reset()
    input.value=oldDraft;update()
    if(typeof seed==='string'&&seed.trim()){session=initial();reply(seed)}
-   else if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true})
+   else if(matchMedia('(pointer:fine) and (min-width:961px)').matches)input.focus({preventScroll:true})
    else $('chatClose').focus({preventScroll:true})
    window.speechSynthesis?.getVoices()
  }

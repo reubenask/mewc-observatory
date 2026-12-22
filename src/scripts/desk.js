@@ -31,7 +31,7 @@ function renderMast(){
  mast.innerHTML=`<button class=brand aria-label="Make Every Woman Count" onclick="goScene(-1)">${logo}<span>Make Every<br>Woman<br>Count</span></button>
  <nav id=topTabs aria-label="${T('Chapters','Chapitres')}">${order.map(i=>`<div data-pos=${i} class="splitTab ${i===6?'extraData':''}"  onpointerenter="hoverTab(event,${i})" onpointerleave="leaveTab(event)"><button class=chapter onclick="${i===6?"openPage('observatory')":'goScene('+(i-1)+')'}">${labels[i]}</button><button class=chev id=chev${i} aria-label="${labels[i]} · ${navHint(i)} · Menu" aria-expanded="false" aria-controls=fly${i} onclick="swapFly(${i})">${downMark}</button>
  <div class="flyout ${i>=4?'atEnd':''}" id=fly${i} hidden><div>${navHint(i)}</div>${menuItems(i)}</div></div>`).join('')}</nav>
- <div class=tools><div class=line><button lang=en aria-pressed="${!fr}" onclick="siteLang(false)">EN</button><i></i><button lang=fr aria-pressed="${fr}" onclick="siteLang(true)">FR</button></div>
+ <div class=tools><div class=line><button lang=en aria-label="English" aria-pressed="${!fr}" onclick="siteLang(false)">EN</button><i></i><button lang=fr aria-label="Français" aria-pressed="${fr}" onclick="siteLang(true)">FR</button></div>
  <button class="pill askTop" onclick="startAsk()">${dotMark()} ${T('Ask MEWC','Question')}</button>
  <button class=menuKey id=menuKey aria-expanded=false aria-controls=mobileNav aria-label="Menu" onclick="toggleMobile()"><svg width=24 height=20 viewBox="0 0 24 20" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 4h20M2 10h20M2 16h20"/></svg></button></div>
  <div hidden id=mobileNav><div class=mobHead>${T('Explore MEWC','Explorer MEWC')}<button aria-label="${T('Close','Fermer')}" onclick="closeMenus(true)">×</button></div>${order.map(i=>`<details name=mobile-chapter><summary>${labels[i]}<small>${navHint(i)}</small>${downMark}</summary>${i===6?'':`<button onclick="goScene(${i-1})">${T('Go to chapter','Voir le chapitre')} ↗</button>`}${menuItems(i)}</details>`).join('')}</div>`
@@ -72,6 +72,7 @@ function toggleMobile(){
  closeMenus();mobileOpen=true;$('mobileNav').hidden=false;$('mobileNav').scrollTop=0;$('menuKey').setAttribute('aria-expanded','true')
 }
 function startAsk(){closeMenus();ask()}
+function storyTitle(){return T('Make Every Woman Count · Africa in Session','Chaque femme compte · L’Afrique en séance · MEWC')}
 function siteLang(lang){
  closeMenus()
  if(fr===lang)return
@@ -79,6 +80,7 @@ function siteLang(lang){
  for(let k of ['directoryQ','directoryR','bookQ','bookC','bookR','bookT','bookY','odYear','odDRegion','odDCountry','odHas','odArea'])if($(k))stash[k]=$(k).type==='checkbox'?$(k).checked:$(k).value
  fr=lang;content()
  if(routeNow)renderDesk()
+ else document.title=storyTitle()
  for(let [k,x] of Object.entries(stash)){let el=$(k);if(!el)continue;if(el.type==='checkbox')el.checked=x;else el.value=x;el.dispatchEvent(new Event(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input'))}
 }
 function goScene(n,k){
@@ -95,7 +97,7 @@ function hideDesk(focus=true,save=true){
  for(let i of ['intro','art','text'])$(i).removeAttribute('inert')
  $('pageContent').replaceChildren()
  if(save&&location.hash){try{history.replaceState(null,'',location.href.split('#')[0])}catch{location.hash=''}}
- document.title='Make Every Woman Count · Africa in Session'
+ document.title=storyTitle()
  scrollTo(0,Math.round(storyPosition*limit()))
  paint();syncMast();resetEyes()
  if(focus)(lastFocus?.isConnected&&!lastFocus.closest('[hidden]')?lastFocus:document.querySelector('.chapter[aria-current=true]'))?.focus({preventScroll:true})
@@ -126,10 +128,19 @@ function renderDesk(){
  if(routeNow==='archive')updateArchive()
  if(routeNow==='profiles')updateDirectory()
  $('deskScroll').scrollTop=0
- const tab=document.querySelector('#deskTabs [aria-current=true]')
- if(tab)tab.parentElement.scrollLeft=Math.max(0,tab.offsetLeft-tab.parentElement.offsetLeft-18)
+ revealDeskTab()
  $('pageContent').focus({preventScroll:true})
  syncMast()
+}
+function revealDeskTab(){
+ const tab=document.querySelector('#deskTabs [aria-current=true]')
+ if(!tab)return
+ const rail=tab.parentElement
+ // offsetLeft is relative to the scrollable rail. Keep the active tab
+ // fully readable after a tablet rotates or its split view changes size.
+ if(tab.offsetLeft<rail.scrollLeft)rail.scrollLeft=tab.offsetLeft
+ else if(tab.offsetLeft+tab.offsetWidth>rail.scrollLeft+rail.clientWidth)
+   rail.scrollLeft=tab.offsetLeft+tab.offsetWidth-rail.clientWidth
 }
 function bootDesk(){
  const readHash=()=>{let [r,k]=location.hash.slice(1).split('/');if(pageGroup(r)>=0)openPage(r,k,false);else if(routeNow)hideDesk(false,false)}

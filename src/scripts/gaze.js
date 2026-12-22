@@ -5,8 +5,10 @@ const eyes=[
  {cx:704,cy:491.1,r:20.9,lid:[[654,513,514,524],[661,508,512,525],[670,502,512,527],[678,496.5,512,529],[688,491,511,530],[699,488,511,530],[710,487,510,529],[720,487,508,528],[728,488,505,526],[738,491,501,522],[748,493,494,518]]}
 ]
 const crop={x:372,y:435,w:432,h:144}
-const gc=$('glance').getContext('2d',{willReadFrequently:true})
-let openPixels,closedPixels,output,eyeReady=false,aimX=0,aimY=0,gx=0,gy=0,blinkAt=Infinity,glanceAt=Infinity,lookFrame,prevTime=0,watching=false,lookTimer
+let gc,openPixels,closedPixels,output,eyeReady=false
+let gx=0,gy=0,aimX=0,aimY=0,prevTime=0,lookTimer,lookFrame=null
+let blinkAt=Infinity,glanceAt=Infinity,idleAt=Infinity,idleSide=-1
+let blinkLayer,irisLayers
 const idxAt=(x,y)=>4*((y-crop.y)*crop.w+x-crop.x)
 function prepareEye(e){
  const row=e.lid
@@ -56,10 +58,16 @@ function gaze(e,tx,ty){
 }
 function renderEyes(x,y,blink){
  if(!eyeReady)return
+ if(blinkLayer)blinkLayer.style.opacity=blink
+ if(irisLayers){
+  // Native image layers also work when pixel readback is unavailable.
+  for(let iris of irisLayers)iris.style.transform='translate('+percent(Math.sin(x*.33)*43)+','+percent(y*3.35)+')'
+  return
+ }
  output.data.set(openPixels)
  for(let e of eyes){
   if(Math.abs(x)+Math.abs(y)>.003)gaze(e,x,y)
-  if(blink>.001){
+  if(closedPixels&&blink>.001){
    for(let {o,weight,top,bottom,y} of e.blink){
      let threshold=mix(top-2,bottom+6,blink)
      let cover=weight*Math.max(smooth((blink-.61)/.34),smooth(blink*2.8)*(1-smooth((y-threshold+7)/15)))
@@ -69,48 +77,133 @@ function renderEyes(x,y,blink){
  }
  gc.putImageData(output,0,0)
 }
+
+// Match the source portrait's 1254 x 1254 coordinate system at any screen size.
+const percent=n=>100*n/1254+'%'
+function portraitLayer(img){
+ const layer=img?img.cloneNode(false):document.createElement('div')
+ layer.removeAttribute('id');layer.hidden=false;layer.setAttribute('aria-hidden','true')
+ if(img)layer.alt=''
+ Object.assign(layer.style,{position:'absolute',inset:'0',pointerEvents:'none'})
+ $('portraitVisual').appendChild(layer)
+ return layer
+}
+function useNativeIrises(){
+ $('glance').hidden=true
+ irisLayers=eyes.map(e=>{
+  const point=(x,y)=>percent(x)+' '+percent(y)
+  const rim=[...e.lid.map(v=>point(v[0],v[1])),...e.lid.slice().reverse().map(v=>point(v[0],v[2]))]
+  const aperture=portraitLayer()
+  aperture.style.clipPath='polygon('+rim.join(',')+')'
+  aperture.style.background='radial-gradient(ellipse 4% 2.2% at '+point(e.cx,e.cy+14)+',#b0a096,#554036)'
+  const iris=portraitLayer($('face'))
+  aperture.appendChild(iris)
+  iris.style.clipPath='circle('+percent(e.r)+' at '+point(e.cx,e.cy)+')'
+  return iris
+ })
+}
+function useNativeBlink(){
+ blinkLayer=portraitLayer($('shut'))
+ const mask=eyes.map(e=>'radial-gradient(ellipse 7% 4.3% at '+percent(e.cx)+' '+percent(e.cy)+', #000 57%, transparent 99%)').join(',')
+ Object.assign(blinkLayer.style,{opacity:0,webkitMaskImage:mask,maskImage:mask})
+}
+function eyesActive(){
+ return eyeReady&&!quiet&&!document.hidden&&active===-1&&!inPage()
+}
+function queueLook(){
+ clearTimeout(lookTimer)
+ if(lookFrame===null&&eyesActive())lookFrame=requestAnimationFrame(updateLook)
+}
 function resetEyes(){
- cancelAnimationFrame(lookFrame);clearTimeout(lookTimer)
+ if(!eyeReady)return
+ cancelAnimationFrame(lookFrame);lookFrame=null;clearTimeout(lookTimer)
  gx=gy=aimX=aimY=0;prevTime=0
+ const awake=eyesActive()
+ $('glance').style.opacity=awake?'1':'0'
+ if(irisLayers)for(const iris of irisLayers)iris.parentNode.hidden=!awake
  renderEyes(0,0,0)
- $('glance').style.opacity=quiet?'0':'1'
- blinkAt=performance.now()+1900+Math.random()*1900;glanceAt=Infinity
- if(eyeReady&&watching&&!quiet&&!document.hidden)lookFrame=requestAnimationFrame(updateLook)
+ const now=performance.now()
+ blinkAt=now+1200+Math.random()*300
+ idleAt=now+440;idleSide=-1;glanceAt=Infinity
+ queueLook()
 }
 function updateLook(now){
- if(quiet||!watching||document.hidden||inPage())return
- const dt=prevTime?Math.min(50,now-prevTime):16;prevTime=now
- let t=now-blinkAt,blink=t<0?0:t<99?smooth(t/99):t<132?1:t<291?1-smooth((t-132)/159):0
- if(t>291)blinkAt=now+3050+Math.random()*3300
- if(now>glanceAt){aimX=aimY=0;glanceAt=Infinity}
- let ease=1-Math.exp(-dt/59)
+ lookFrame=null
+ if(!eyesActive())return
+ const dt=prevTime?Math.max(1,Math.min(50,now-prevTime)):16;prevTime=now
+ const t=now-blinkAt
+ if(t>291)blinkAt=now+3000+Math.random()*2400
+ const blink=t<0?0:t<99?smooth(t/99):t<140?1:1-smooth((t-140)/151)
+ if(now>=idleAt){
+  aimX=idleSide*.72;aimY=.09;idleSide*=-1
+  glanceAt=now+680;idleAt=now+5100+Math.random()*3300
+ }
+ if(now>=glanceAt){aimX=aimY=0;glanceAt=Infinity}
+ const ease=1-Math.exp(-dt/59)
  gx=mix(gx,aimX,ease);gy=mix(gy,aimY,ease)
  renderEyes(gx,gy,blink)
- if(Math.abs(gx-aimX)+Math.abs(gy-aimY)>.003||t>=0)lookFrame=requestAnimationFrame(updateLook)
- else lookTimer=setTimeout(()=>{lookFrame=requestAnimationFrame(updateLook)},Math.max(8,Math.min(blinkAt,glanceAt)-now))
+ if(Math.abs(gx-aimX)+Math.abs(gy-aimY)>.003||t>=0)queueLook()
+ else lookTimer=setTimeout(queueLook,Math.max(8,Math.min(blinkAt,glanceAt,idleAt)-now))
 }
 function followPointer(ev){
- if(!eyeReady||quiet||!watching||document.querySelector('dialog[open]')||inPage())return
- aimX=Math.max(-1,Math.min(1,2*ev.clientX/innerWidth-1));aimY=Math.max(-1,Math.min(1,2*ev.clientY/innerHeight-.85))
- glanceAt=performance.now()+(ev.pointerType==='touch'?1300:4200)
- clearTimeout(lookTimer);cancelAnimationFrame(lookFrame);lookFrame=requestAnimationFrame(updateLook)
+ if(!eyesActive()||document.querySelector('dialog[open]'))return
+ const p=ev.touches?ev.touches[0]:ev
+ if(!p||ev.isPrimary===false)return
+ const rect=$('face').getBoundingClientRect()
+ if(!rect.width||!rect.height)return
+ const bound=x=>Math.max(-1,Math.min(1,x))
+ aimX=bound(((p.clientX-rect.left)/rect.width-.471)/.29)
+ aimY=bound(((p.clientY-rect.top)/rect.height-.398)/.4)
+ const now=performance.now(),touch=ev.pointerType==='touch'||!!ev.touches
+ glanceAt=now+(touch?1450:4400)
+ idleAt=touch?now+6350:Infinity
+ queueLook()
 }
-async function setupEyes(){
- const node=$('glance')
+function leavePortrait(ev){
+ // Touch screens fire pointerleave immediately after a tap. Hold that glance.
+ if(ev.pointerType&&ev.pointerType!=='mouse')return
+ aimX=aimY=0;glanceAt=Infinity;queueLook()
+}
+function whenLoaded(img,ready){
+ // load works on cold visits, naturalWidth covers cached and inline images.
+ if(img.naturalWidth)ready()
+ else img.addEventListener('load',ready,{once:true})
+}
+function setupEyes(){
+ const node=$('glance'),face=$('face'),shut=$('shut')
  node.width=crop.w;node.height=crop.h
- Object.assign(node.style,{left:crop.x/12.54+'%',top:crop.y/12.54+'%',width:crop.w/12.54+'%',height:crop.h/12.54+'%'})
- await Promise.all([$('face').decode(),$('shut').decode()])
+ Object.assign(node.style,{left:percent(crop.x),top:percent(crop.y),width:percent(crop.w),height:percent(crop.h)})
  function pixels(img){
-   gc.drawImage(img,crop.x,crop.y,crop.w,crop.h,0,0,crop.w,crop.h)
-   return gc.getImageData(0,0,crop.w,crop.h).data
+  // Never draw a closed eye to the visible canvas while it is loading.
+  const buffer=document.createElement('canvas')
+  buffer.width=crop.w;buffer.height=crop.h
+  const context=buffer.getContext('2d',{willReadFrequently:true})
+  context.drawImage(img,crop.x,crop.y,crop.w,crop.h,0,0,crop.w,crop.h)
+  const bytes=context.getImageData(0,0,crop.w,crop.h).data
+  if(bytes[3]!==255||bytes[bytes.length-1]!==255)throw new Error('Unreadable portrait')
+  return bytes
  }
- closedPixels=pixels($('shut'));openPixels=pixels($('face'));output=gc.createImageData(crop.w,crop.h)
- eyes.forEach(prepareEye);eyeReady=true
- addEventListener('pointermove',followPointer,{passive:true})
- addEventListener('pointerdown',followPointer,{passive:true})
- document.addEventListener('visibilitychange',resetEyes)
- document.documentElement.addEventListener('pointerleave',()=>{aimX=aimY=0;clearTimeout(lookTimer);cancelAnimationFrame(lookFrame);lookFrame=requestAnimationFrame(updateLook)})
- new IntersectionObserver(e=>{watching=e[0].isIntersecting;resetEyes()},{threshold:0}).observe($('intro'))
- resetEyes()
+ whenLoaded(face,()=>{
+  try{
+   gc=node.getContext('2d')
+   openPixels=pixels(face);output=gc.createImageData(crop.w,crop.h)
+   eyes.forEach(prepareEye)
+  }catch{useNativeIrises()}
+  eyeReady=true
+  if('PointerEvent' in window){
+   for(const event of ['pointermove','pointerdown'])addEventListener(event,followPointer,{passive:true})
+   document.documentElement.addEventListener('pointerleave',leavePortrait)
+  }else{
+   for(const event of ['mousemove','touchstart','touchmove'])addEventListener(event,followPointer,{passive:true})
+   document.documentElement.addEventListener('mouseleave',leavePortrait)
+  }
+  document.addEventListener('visibilitychange',resetEyes)
+  addEventListener('pageshow',e=>{if(e.persisted)resetEyes()})
+  resetEyes()
+  whenLoaded(shut,()=>{
+   if(irisLayers){useNativeBlink();return}
+   try{closedPixels=pixels(shut)}catch{useNativeBlink()}
+  })
+ })
 }
 
